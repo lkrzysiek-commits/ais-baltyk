@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cały Bałtyk – VesselFinder</title>
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#aad3df}</style>
+</head>
+<body>
+<script>
+  // Konfiguracja darmowej mapy VesselFinder (parametry z adresu: ?lat=&lon=&z=)
+  var p=new URLSearchParams(location.search);
+  var width="100%";
+  var height=String(window.innerHeight||600);
+  var latitude=p.get('lat')||"55.0";
+  var longitude=p.get('lon')||"16.5";
+  var zoom=p.get('z')||"7";
+  var names=true;
+  document.write('<script src="https://www.vesselfinder.com/aismap.js"><\/script>');
+</script>
+</body>
+</html>

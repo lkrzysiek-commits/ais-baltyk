@@ -42,6 +42,7 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 #wxc{display:none;gap:8px;align-items:center;flex-wrap:wrap}
 #wxs{width:120px}#wxt{font-weight:600;min-width:84px}
 #note a{color:inherit}
+#vf{position:fixed;left:0;right:0;bottom:0;width:100%;border:0;z-index:998;background:#aad3df}
 @media(max-width:600px){#panel{right:8px;left:8px;bottom:8px;width:auto}h1{font-size:17px}
   #chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chip{flex:none}
   #note{bottom:4px;font-size:11px;right:60px}#wx{bottom:44px}}
@@ -55,8 +56,10 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
   <div id="chips"></div>
 </header>
 <div id="map"></div>
+<iframe id="vf" title="Mapa VesselFinder" hidden></iframe>
 <div id="wx">
   <button id="wxb" aria-pressed="false">Radar opadów</button>
+  <button id="vfb" aria-pressed="false">Cały Bałtyk (VesselFinder)</button>
   <span id="wxc">
     <button id="wxp" aria-label="Odtwarzaj animację">▶</button>
     <input id="wxs" type="range" min="0" max="0" value="0" aria-label="Klatka radaru">
@@ -304,6 +307,14 @@ wxs.oninput=()=>{play(false);show(+wxs.value)};
 wxo.oninput=()=>{wx.op=wxo.value/100;show(wx.i)};
 setInterval(()=>{if(wx.on)wxLoad()},5*60e3);
 try{if(localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
+
+/* --- full Baltic via VesselFinder free embed --- */
+const vfb=document.getElementById('vfb'),vf=document.getElementById('vf');
+function vfTop(){vf.style.top=document.querySelector('header').offsetHeight+'px';vf.style.height=(innerHeight-document.querySelector('header').offsetHeight)+'px'}
+vfb.onclick=()=>{const o=vf.hidden;vfb.setAttribute('aria-pressed',o);
+  if(o){const c=map.getCenter();vfTop();vf.src='vf.html?lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3)+'&z='+Math.min(Math.max(map.getZoom(),3),17);vf.hidden=false}
+  else{vf.hidden=true;vf.src='about:blank'}};
+addEventListener('resize',()=>{if(!vf.hidden)vfTop()});
 
 snapshot().finally(()=>{dirty=true;connect()});
 }
