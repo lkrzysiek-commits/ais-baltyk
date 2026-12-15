@@ -34,6 +34,16 @@ h1{font:600 20px/1.1 Outfit,sans-serif;margin:0;white-space:nowrap}
 #pclose{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut)}
 #pfoot{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:13px;align-items:center}
 #pfoot a{color:#0a6a8a}
+#panel{max-height:62vh;overflow:auto}
+#cpabox{margin-top:10px;border-top:1px solid #e2e8ee;padding-top:8px;font-size:13px}
+#cpabox select{font:13px Inter,sans-serif;padding:4px;border-radius:6px;border:1px solid #c9d4dc}
+#cpal{list-style:none;margin:6px 0 0;padding:0}
+#cpal li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:6px 4px;border-bottom:1px solid #eef2f5;cursor:pointer}
+#cpal li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cpal li span{color:var(--mut)}#cpal li.r b::before{content:"● ";color:#d62f2f}#cpal li.o b::before{content:"● ";color:#ff7a1a}
+#mtc,#icec{display:none;gap:8px;align-items:center;flex-wrap:wrap;width:100%}
+#mts{width:140px}#mtt{font-weight:600}
+#icel{display:flex;flex-wrap:wrap;gap:4px 10px}#icel button{min-height:30px;padding:3px 8px;font-weight:600}
 label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 #note{position:fixed;z-index:999;left:8px;bottom:22px;font-size:12px;background:#ffffffd9;padding:3px 8px;border-radius:6px;color:var(--mut)}
 #wx{position:fixed;z-index:1000;left:8px;bottom:48px;background:#fff;border-radius:10px;box-shadow:0 4px 16px #0004;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;max-width:calc(100% - 70px)}
@@ -59,6 +69,8 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 <iframe id="vf" title="Mapa VesselFinder" hidden></iframe>
 <div id="wx">
   <button id="wxb" aria-pressed="false">Radar opadów</button>
+  <button id="mtb" aria-pressed="false">Wiatr i fala</button>
+  <button id="iceb" aria-pressed="false">Lód</button>
   <button id="vfb" aria-pressed="false">Cały Bałtyk (VesselFinder)</button>
   <span id="wxc">
     <button id="wxp" aria-label="Odtwarzaj animację">▶</button>
@@ -66,8 +78,13 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
     <span id="wxt">–</span>
     <label class="f">Krycie <input id="wxo" type="range" min="20" max="100" value="70" style="width:70px" aria-label="Krycie radaru"></label>
   </span>
+  <span id="mtc"><span>Prognoza:</span>
+    <input id="mts" type="range" min="0" max="48" step="3" value="0" aria-label="Godzina prognozy">
+    <span id="mtt">teraz</span></span>
+  <span id="icec"><span id="icet">Lodołamacze: szukam…</span><span id="icel"></span>
+    <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener">Mapa lodowa FMI</a></span>
 </div>
-<div id="note">AIS: Digitraffic / Fintraffic (CC BY 4.0), zasięg głównie północny Bałtyk · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a></div>
+<div id="note">AIS: Digitraffic / Fintraffic (CC BY 4.0), zasięg głównie północny Bałtyk · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wiatr/fala: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
 <section id="panel" aria-live="polite">
   <button id="pclose" aria-label="Zamknij">×</button>
   <h2 id="pname"></h2>
@@ -77,6 +94,14 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
     <label class="f"><input type="checkbox" id="follow"> Śledź</label>
     <a id="lmt" href="#" target="_blank" rel="noopener">MarineTraffic</a>
     <a id="lvf" href="#" target="_blank" rel="noopener">VesselFinder</a>
+  </div>
+  <div id="cpabox">
+    <label class="f"><input type="checkbox" id="cpaon"> <b>CPA / TCPA</b></label>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px">
+      <label>CPA &lt; <select id="cpalim"><option>0.5</option><option selected>1</option><option>2</option><option>3</option></select> Mm</label>
+      <label>TCPA &lt; <select id="tcpalim"><option>15</option><option selected>30</option><option>60</option></select> min</label>
+    </div>
+    <ul id="cpal"></ul>
   </div>
 </section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -154,10 +179,12 @@ function ahead(s,min){const d=s.sog*min/60,a=s.cog*Math.PI/180;
 function draw(){
   dirty=false;const W=cv.clientWidth,H=cv.clientHeight,z=map.getZoom(),now=Date.now();
   ctx.clearRect(0,0,W,H);
+  drawMet();
   const b=map.getBounds().pad(0.05),sz=z>=12?10:z>=9?7:z>=7?5:3;
   let n=0,labels=[];
   if(sel&&sel.trail.length>1){ctx.beginPath();sel.trail.forEach((p,i)=>{const q=map.latLngToContainerPoint(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});
     ctx.strokeStyle='#ff7a1a';ctx.lineWidth=2.5;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}
+  drawCpa();
   for(const s of ships.values()){
     if(!visible(s,now))continue;n++;
     if(!b.contains([s.lat,s.lon]))continue;
@@ -168,7 +195,8 @@ function draw(){
     if(z<7||a==null||!mov&&z<10){ctx.beginPath();ctx.arc(p.x,p.y,s===sel?sz+3:Math.max(2,sz*0.6),0,7);ctx.fill();if(z>=7||s===sel)ctx.stroke()}
     else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a*Math.PI/180);ctx.beginPath();
       ctx.moveTo(0,-sz*1.6);ctx.lineTo(sz*0.8,sz);ctx.lineTo(0,sz*0.5);ctx.lineTo(-sz*0.8,sz);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
-    if(z>=11&&s.name&&labels.length<400)labels.push([s.name,p.x+sz+4,p.y+4]);
+    if(ice.on&&isIB(s)){ctx.beginPath();ctx.arc(p.x,p.y,sz+7,0,7);ctx.strokeStyle='#00b8d9';ctx.lineWidth=3;ctx.stroke();if(s.name&&z>=6)labels.push([s.name,p.x+sz+9,p.y+4]);}
+    else if(z>=11&&s.name&&labels.length<400)labels.push([s.name,p.x+sz+4,p.y+4]);
   }
   if(labels.length){ctx.font='600 12px Inter,sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#fffd';ctx.fillStyle='#10223a';
     for(const[t,x,y]of labels){ctx.strokeText(t,x,y);ctx.fillText(t,x,y)}}
@@ -189,7 +217,7 @@ setInterval(()=>{dirty=true},5000);
 map.on('click',e=>{const p=e.containerPoint;let best=null,bd=14*14;
   for(const s of ships.values()){if(s.px==null||!visible(s,Date.now()))continue;const d=(s.px-p.x)**2+(s.py-p.y)**2;if(d<bd){bd=d;best=s}}
   select(best)});
-function select(s){sel=s;dirty=true;document.getElementById('panel').style.display=s?'block':'none';if(s)fillPanel()}
+function select(s){sel=s;dirty=true;cpaList=[];document.getElementById('panel').style.display=s?'block':'none';if(s){fillPanel();if(typeof cpaTick==='function')cpaTick()}}
 document.getElementById('pclose').onclick=()=>select(null);
 function fmtEta(e){if(e==null)return null;const mo=(e>>16)&15,d=(e>>11)&31,h=(e>>6)&31,mi=e&63;
   if(!mo||!d||h>23||mi>59)return null;return String(d).padStart(2,'0')+'.'+String(mo).padStart(2,'0')+' '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' UTC'}
@@ -316,7 +344,150 @@ vfb.onclick=()=>{const o=vf.hidden;vfb.setAttribute('aria-pressed',o);
   else{vf.hidden=true;vf.src='about:blank'}};
 addEventListener('resize',()=>{if(!vf.hidden)vfTop()});
 
-snapshot().finally(()=>{dirty=true;connect()});
+
+/* ================= CPA / TCPA ================= */
+let cpaList=[];
+const cpaon=document.getElementById('cpaon'),cpalim=document.getElementById('cpalim'),tcpalim=document.getElementById('tcpalim'),cpal=document.getElementById('cpal');
+function vel(s){if(s.sog==null||s.sog>=102.3||s.cog==null||s.cog>=360||s.sog<0.3)return[0,0];const a=s.cog*Math.PI/180;return[s.sog*Math.sin(a),s.sog*Math.cos(a)]}
+function calcCpa(){
+  cpaList=[];if(!sel||!cpaon.checked||sel.lat==null)return;
+  const now=Date.now(),lim=+cpalim.value,tl=+tcpalim.value/60,k=Math.cos(sel.lat*Math.PI/180),vo=vel(sel);
+  for(const s of ships.values()){
+    if(s===sel||s.lat==null||now-s.t>15*60e3)continue;
+    const rx=(s.lon-sel.lon)*60*k,ry=(s.lat-sel.lat)*60,rng=Math.hypot(rx,ry);if(rng>40)continue;
+    const vt=vel(s),vx=vt[0]-vo[0],vy=vt[1]-vo[1],v2=vx*vx+vy*vy;
+    let t=v2<1e-6?0:-(rx*vx+ry*vy)/v2;
+    const cpa=Math.hypot(rx+vx*Math.max(t,0),ry+vy*Math.max(t,0));
+    if(t<0||t>tl||cpa>lim)continue;
+    const brg=(Math.atan2(rx,ry)*180/Math.PI+360)%360;
+    cpaList.push({s,cpa,t:t*60,rng,brg});
+  }
+  cpaList.sort((a,b)=>a.t-b.t);
+}
+function renderCpa(){
+  cpal.replaceChildren();if(!sel||!cpaon.checked)return;
+  if(!vel(sel)[0]&&!vel(sel)[1]&&sel.sog<0.3){}
+  if(!cpaList.length){const li=document.createElement('li');li.textContent='Brak zagrożeń w tych limitach';li.style.cursor='default';cpal.append(li);return}
+  const lim=+cpalim.value;
+  for(const c of cpaList.slice(0,15)){
+    const li=document.createElement('li');li.className=c.cpa<lim/2?'r':'o';
+    const b=document.createElement('b');b.textContent=c.s.name||('MMSI '+c.s.mmsi);
+    const r=document.createElement('span');r.textContent='CPA '+c.cpa.toFixed(2)+' Mm';
+    const d=document.createElement('span');d.textContent='Nam. '+c.brg.toFixed(0)+'° · '+c.rng.toFixed(1)+' Mm';
+    const t=document.createElement('span');t.textContent='TCPA '+c.t.toFixed(0)+' min';
+    li.append(b,r,d,t);li.onclick=()=>{map.panTo([c.s.lat,c.s.lon])};cpal.append(li)}
+}
+function drawCpa(){
+  if(!sel||!cpaon.checked||sel.lat==null||!cpaList.length)return;
+  const p=map.latLngToContainerPoint([sel.lat,sel.lon]),lim=+cpalim.value;
+  for(const c of cpaList){const q=map.latLngToContainerPoint([c.s.lat,c.s.lon]);
+    ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=c.cpa<lim/2?'#d62f2fcc':'#ff7a1acc';ctx.lineWidth=2;ctx.setLineDash([3,4]);ctx.stroke();ctx.setLineDash([]);
+    ctx.beginPath();ctx.arc(q.x,q.y,13,0,7);ctx.lineWidth=2.5;ctx.stroke()}
+}
+function cpaTick(){calcCpa();renderCpa();dirty=true}
+setInterval(()=>{if(sel&&cpaon.checked)cpaTick()},3000);
+[cpaon,cpalim,tcpalim].forEach(e=>e.onchange=cpaTick);
+document.getElementById('pclose').addEventListener('click',()=>{cpaList=[]});
+
+/* ================= WIND & WAVES (Open-Meteo) ================= */
+const met={on:false,cache:new Map(),pts:[],h:0,base:0,busy:false};
+const mtb=document.getElementById('mtb'),mtc=document.getElementById('mtc'),mts=document.getElementById('mts'),mtt=document.getElementById('mtt');
+function metGrid(){
+  const z=map.getZoom(),b=map.getBounds();let sp=Math.min(2,Math.max(0.25,Math.pow(2,6-z)));
+  const k=Math.cos(map.getCenter().lat*Math.PI/180);let pts;
+  for(;;){const sx=sp/Math.max(k,0.2);pts=[];
+    for(let la=Math.ceil(b.getSouth()/sp)*sp;la<=b.getNorth();la+=sp)
+      for(let lo=Math.ceil(b.getWest()/sx)*sx;lo<=b.getEast();lo+=sx)pts.push([+la.toFixed(3),+lo.toFixed(3)]);
+    if(pts.length<=110||sp>=4)break;sp*=2}
+  return pts;
+}
+async function metFetch(){
+  if(!met.on||met.busy)return;met.pts=metGrid();
+  const need=met.pts.filter(p=>!met.cache.has(p.join(',')));
+  if(!need.length){dirty=true;return}
+  met.busy=true;mtt.textContent='ładuję…';
+  try{
+    for(let i=0;i<need.length;i+=60){
+      const ch=need.slice(i,i+60),la=ch.map(p=>p[0]).join(','),lo=ch.map(p=>p[1]).join(',');
+      const q='latitude='+la+'&longitude='+lo+'&timezone=GMT&forecast_days=3';
+      const [w,m]=await Promise.all([
+        fetch('https://api.open-meteo.com/v1/forecast?'+q+'&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m&wind_speed_unit=kn').then(r=>r.ok?r.json():null).catch(()=>null),
+        fetch('https://marine-api.open-meteo.com/v1/marine?'+q+'&hourly=wave_height,wave_direction,wave_period').then(r=>r.ok?r.json():null).catch(()=>null)]);
+      const wa=w?(Array.isArray(w)?w:[w]):[],ma=m?(Array.isArray(m)?m:[m]):[];
+      ch.forEach((p,j)=>{const wh=wa[j]&&wa[j].hourly,mh=ma[j]&&ma[j].hourly;if(!wh&&!mh)return;
+        met.cache.set(p.join(','),{t0:wh?Date.parse(wh.time[0]+'Z'):Date.parse(mh.time[0]+'Z'),ws:wh&&wh.wind_speed_10m,wd:wh&&wh.wind_direction_10m,wg:wh&&wh.wind_gusts_10m,hs:mh&&mh.wave_height,hd:mh&&mh.wave_direction,tp:mh&&mh.wave_period})});
+      if(!wa.length&&!ma.length)throw new Error('brak odpowiedzi');
+    }
+  }catch(e){console.warn('met',e);mtt.textContent='Pogoda niedostępna'}
+  met.busy=false;metLabel();dirty=true;
+}
+function metIdx(c){return Math.floor((Date.now()+met.h*3600e3-c.t0)/3600e3)}
+function metLabel(){const d=new Date(Date.now()+met.h*3600e3);d.setMinutes(0);
+  mtt.textContent=met.h?('+'+met.h+' h · '+d.toLocaleString('pl-PL',{weekday:'short',hour:'2-digit',minute:'2-digit'})):'teraz'}
+function barb(x,y,spd,dir){
+  // staff points to where wind comes FROM
+  const L=24,a=(dir-180)*Math.PI/180;
+  ctx.save();ctx.translate(x,y);ctx.rotate(a+Math.PI);
+  ctx.strokeStyle='#123';ctx.fillStyle='#123';ctx.lineWidth=1.6;
+  if(spd<2.5){ctx.beginPath();ctx.arc(0,0,4,0,7);ctx.stroke();ctx.restore();return}
+  ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-L);ctx.stroke();
+  let v=Math.round(spd/5)*5,py=-L;
+  while(v>=50){ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(10,py+3);ctx.lineTo(0,py+7);ctx.fill();py+=9;v-=50}
+  while(v>=10){ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(11,py-4);ctx.stroke();py+=5;v-=10}
+  if(v>=5){if(py===-L)py+=5;ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(6,py-2);ctx.stroke()}
+  ctx.restore();
+}
+function drawMet(){
+  if(!met.on)return;ctx.font='600 11px Inter,sans-serif';
+  for(const p of met.pts){const c=met.cache.get(p.join(','));if(!c)continue;const i=metIdx(c);
+    const q=map.latLngToContainerPoint(p);
+    if(c.ws&&c.ws[i]!=null){barb(q.x,q.y,c.ws[i],c.wd[i]);
+      ctx.fillStyle='#123';ctx.strokeStyle='#fffc';ctx.lineWidth=3;const t=Math.round(c.ws[i])+(c.wg&&c.wg[i]!=null?'/'+Math.round(c.wg[i]):'')+' kn';ctx.strokeText(t,q.x+6,q.y+12);ctx.fillText(t,q.x+6,q.y+12)}
+    if(c.hs&&c.hs[i]!=null){const t=c.hs[i].toFixed(1)+' m'+(c.tp&&c.tp[i]!=null?' '+c.tp[i].toFixed(0)+'s':'');
+      ctx.fillStyle='#0a5bd6';ctx.strokeStyle='#fffc';ctx.lineWidth=3;ctx.strokeText(t,q.x+6,q.y+25);ctx.fillText(t,q.x+6,q.y+25)}
+  }
+}
+let metT;map.on('moveend',()=>{if(met.on){clearTimeout(metT);metT=setTimeout(metFetch,500)}});
+mtb.onclick=()=>{met.on=!met.on;mtb.setAttribute('aria-pressed',met.on);mtc.style.display=met.on?'flex':'none';
+  try{localStorage.setItem('aisb-met',met.on?'1':'0')}catch(e){}
+  if(met.on){metLabel();metFetch()}dirty=true};
+mts.oninput=()=>{met.h=+mts.value;metLabel();dirty=true};
+setInterval(()=>{met.cache.clear();if(met.on)metFetch()},60*60e3);
+try{if(localStorage.getItem('aisb-met')==='1')mtb.click()}catch(e){}
+
+/* ================= ICE & ICEBREAKERS ================= */
+const IB=new Set(['POLARIS','URHO','SISU','OTSO','KONTIO','VOIMA','FENNICA','NORDICA','ATLE','FREJ','YMER','ODEN','ALE','IDUN','VIDAR VIKING','TOR VIKING','BALDER VIKING','TARMO','BOTNICA','SUURTOLL','EVA-316','MERIKARHU','THETIS','PANDA','ZEUS','HEROS','APU','JASKARI','SEILI','LOUHI']);
+const IBX=new Set(['ALE','APU','ZEUS','PANDA','HEROS','THETIS','JASKARI','SEILI','LOUHI','MERIKARHU']); // short names: count only when type is tug/special
+const ice={on:false,mmsi:new Set(),layer:null};
+function isIB(s){if(ice.mmsi.has(s.mmsi))return true;if(!s.name)return false;const n=s.name.toUpperCase().trim();
+  if(!IB.has(n))return false;if(IBX.has(n))return [31,32,33,51,52,53,54,55,58,90,99].includes(s.type)||s.type==null;return true}
+const iceb=document.getElementById('iceb'),icec=document.getElementById('icec'),icet=document.getElementById('icet'),icel=document.getElementById('icel');
+async function iceLoad(){
+  const W='https://meri.digitraffic.fi/api/winter-navigation/v2/';
+  try{const r=await fetch(W+'dirways');if(r.ok){const j=await r.json();
+      if(ice.layer)map.removeLayer(ice.layer);
+      ice.layer=L.geoJSON(j,{style:{color:'#00b8d9',weight:3,dashArray:'8 6'},
+        onEachFeature:(f,l)=>{const p=f.properties||{};const t=document.createElement('div');t.textContent='Trasa lodowa: '+(p.name||p.dirwayName||p.id||'');l.bindPopup(t)}});
+      if(ice.on)ice.layer.addTo(map);ice.dirways=(j.features||[]).length}}catch(e){console.warn('dirways',e)}
+  try{const r=await fetch(W+'vessels');if(r.ok){const j=await r.json();
+      for(const v of(j.vessels||j||[])){const m=v.mmsi??v.vesselMmsi;const isI=/icebreak/i.test(JSON.stringify(v.type||v.vesselType||v.shipType||''))||v.icebreaker===true;if(m&&isI)ice.mmsi.add(+m)}}}catch(e){console.warn('wn vessels',e)}
+  iceList();
+}
+function iceList(){
+  if(!ice.on)return;const now=Date.now(),list=[...ships.values()].filter(s=>s.lat!=null&&now-s.t<6*3600e3&&isIB(s));
+  icet.textContent='Lodołamacze w zasięgu: '+list.length+(ice.dirways?(' · trasy lodowe: '+ice.dirways):' · brak opublikowanych tras lodowych');
+  icel.replaceChildren();
+  for(const s of list.sort((a,b)=>(a.name||'').localeCompare(b.name||''))){const b=document.createElement('button');
+    b.textContent=s.name+(s.sog>=0.5?' ▸':'');b.onclick=()=>{map.setView([s.lat,s.lon],Math.max(map.getZoom(),9));select(s)};icel.append(b)}
+}
+iceb.onclick=()=>{ice.on=!ice.on;iceb.setAttribute('aria-pressed',ice.on);icec.style.display=ice.on?'flex':'none';
+  try{localStorage.setItem('aisb-ice',ice.on?'1':'0')}catch(e){}
+  if(ice.on){if(ice.layer)ice.layer.addTo(map);iceLoad()}else if(ice.layer)map.removeLayer(ice.layer);dirty=true};
+setInterval(()=>{if(ice.on)iceList()},15000);
+setInterval(()=>{if(ice.on)iceLoad()},15*60e3);
+try{if(localStorage.getItem('aisb-ice')==='1')iceb.click()}catch(e){}
+
+snapshot().finally(()=>{dirty=true;connect();if(ice.on)iceList()});
 }
 </script>
 </body>
