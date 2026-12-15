@@ -124,8 +124,16 @@ let view={c:[59.8,22.5],z:6};
 try{const v=JSON.parse(localStorage.getItem('aisb-view')||'null');if(v)view=v}catch(e){}
 const map=L.map('map',{zoomControl:false,worldCopyJump:true}).setView(view.c,view.z);
 L.control.zoom({position:'bottomright'}).addTo(map);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
-L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',{maxZoom:18,minZoom:9,attribution:'© OpenSeaMap'}).addTo(map);
+const bases={
+  'Mapa (OSM)':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+  'Ocean (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:13,attribution:'Tiles © Esri, GEBCO, NOAA'}),
+  'Satelita (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Tiles © Esri, Maxar, Earthstar'})
+};
+let baseName='Mapa (OSM)';try{const b=localStorage.getItem('aisb-base');if(bases[b])baseName=b}catch(e){}
+bases[baseName].addTo(map);
+const seamarks=L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',{maxZoom:18,minZoom:9,attribution:'© OpenSeaMap'}).addTo(map);
+L.control.layers(bases,{'Znaki nawigacyjne (OpenSeaMap)':seamarks},{position:'bottomright',collapsed:true}).addTo(map);
+map.on('baselayerchange',e=>{try{localStorage.setItem('aisb-base',e.name)}catch(x){}});
 const cv=document.createElement('canvas');cv.id='cv';map.getContainer().appendChild(cv);
 const ctx=cv.getContext('2d');
 function size(){const r=map.getContainer().getBoundingClientRect(),d=devicePixelRatio||1;
