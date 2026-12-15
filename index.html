@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIS Bałtyk live</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bar:#0b3a4a;--ink:#10223a;--acc:#ff7a1a;--card:#fff;--mut:#5b6b7a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;font:15px/1.45 Inter,system-ui,sans-serif;color:var(--ink);overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:fixed;inset:0 0 auto 0;z-index:1000;background:var(--bar);color:#fff;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+h1{font:600 20px/1.1 Outfit,sans-serif;margin:0;white-space:nowrap}
+#stat{font-size:13px;opacity:.9;white-space:nowrap}
+#dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#999;margin-right:5px}
+#sbox{position:relative;flex:1 1 220px;max-width:360px}
+#q{width:100%;font:16px Inter,sans-serif;padding:8px 10px;border-radius:8px;border:0}
+#res{position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 6px 20px #0004;margin-top:4px;max-height:50vh;overflow:auto;display:none}
+#res button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;font:14px Inter,sans-serif;cursor:pointer;color:inherit}
+#res button:hover,#res button:focus{background:#eef4f7}
+#chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.chip{border:1px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:4px 10px 4px 8px;font:13px Inter,sans-serif;cursor:pointer;min-height:30px}
+.chip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.chip[aria-pressed=false]{opacity:.45}
+#map{position:fixed;inset:0;background:#aad3df}
+#cv{position:absolute;inset:0;z-index:450;pointer-events:none}
+#panel{position:fixed;z-index:1001;right:12px;bottom:12px;width:330px;max-width:calc(100% - 24px);background:var(--card);border-radius:12px;box-shadow:0 8px 30px #0005;padding:14px 16px;display:none}
+#panel h2{font:600 20px/1.15 Outfit,sans-serif;margin:0 30px 2px 0}
+#ptype{color:var(--mut);font-size:13px;margin-bottom:8px}
+#panel dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:0;font-size:14px}
+#panel dt{color:var(--mut)}#panel dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#pclose{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;background:none;font-size:22px;cursor:pointer;color:var(--mut)}
+#pfoot{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px;font-size:13px;align-items:center}
+#pfoot a{color:#0a6a8a}
+label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
+#note{position:fixed;z-index:999;left:8px;bottom:22px;font-size:12px;background:#ffffffd9;padding:3px 8px;border-radius:6px;color:var(--mut)}
+#wx{position:fixed;z-index:1000;left:8px;bottom:48px;background:#fff;border-radius:10px;box-shadow:0 4px 16px #0004;padding:8px 10px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;max-width:calc(100% - 70px)}
+#wx button{font:600 13px Inter,sans-serif;border:1px solid #c9d4dc;background:#fff;border-radius:8px;padding:6px 10px;cursor:pointer;min-height:34px;color:var(--ink)}
+#wx button[aria-pressed=true]{background:var(--bar);color:#fff;border-color:var(--bar)}
+#wxc{display:none;gap:8px;align-items:center;flex-wrap:wrap}
+#wxs{width:120px}#wxt{font-weight:600;min-width:84px}
+#note a{color:inherit}
+@media(max-width:600px){#panel{right:8px;left:8px;bottom:8px;width:auto}h1{font-size:17px}
+  #chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chip{flex:none}
+  #note{bottom:4px;font-size:11px;right:60px}#wx{bottom:44px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>AIS Bałtyk live</h1>
+  <span id="stat"><span id="dot"></span><span id="st">Łączenie…</span></span>
+  <div id="sbox"><input id="q" type="search" placeholder="Szukaj: nazwa lub MMSI" autocomplete="off" aria-label="Szukaj statku"><div id="res" role="listbox"></div></div>
+  <div id="chips"></div>
+</header>
+<div id="map"></div>
+<div id="wx">
+  <button id="wxb" aria-pressed="false">Radar opadów</button>
+  <span id="wxc">
+    <button id="wxp" aria-label="Odtwarzaj animację">▶</button>
+    <input id="wxs" type="range" min="0" max="0" value="0" aria-label="Klatka radaru">
+    <span id="wxt">–</span>
+    <label class="f">Krycie <input id="wxo" type="range" min="20" max="100" value="70" style="width:70px" aria-label="Krycie radaru"></label>
+  </span>
+</div>
+<div id="note">AIS: Digitraffic / Fintraffic (CC BY 4.0), zasięg głównie północny Bałtyk · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a></div>
+<section id="panel" aria-live="polite">
+  <button id="pclose" aria-label="Zamknij">×</button>
+  <h2 id="pname"></h2>
+  <div id="ptype"></div>
+  <dl id="pdl"></dl>
+  <div id="pfoot">
+    <label class="f"><input type="checkbox" id="follow"> Śledź</label>
+    <a id="lmt" href="#" target="_blank" rel="noopener">MarineTraffic</a>
+    <a id="lvf" href="#" target="_blank" rel="noopener">VesselFinder</a>
+  </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const API='https://meri.digitraffic.fi/api/ais/v1/';
+const MQTT_URL='wss://meri.digitraffic.fi:443/mqtt';
+const STALE=2*3600e3, TRAIL=300;
+
+const CATS=[
+  {k:'cargo',n:'Cargo',c:'#2e9e44',t:c=>c>=70&&c<80},
+  {k:'tanker',n:'Tankowce',c:'#d62f2f',t:c=>c>=80&&c<90},
+  {k:'pass',n:'Pasażerskie',c:'#2f6fd6',t:c=>c>=60&&c<70||c>=40&&c<50},
+  {k:'serv',n:'Holowniki / służby',c:'#17a3a3',t:c=>[31,32,33,34,35,50,51,52,53,54,55,58].includes(c)},
+  {k:'fish',n:'Rybackie',c:'#e0a100',t:c=>c===30},
+  {k:'yacht',n:'Jachty',c:'#c04fc0',t:c=>c===36||c===37},
+  {k:'other',n:'Inne / brak',c:'#8a96a3',t:()=>true}
+];
+const NAV=['W drodze (silnik)','Na kotwicy','Bez napędu (NUC)','Ogranicz. manewr. (RAM)','Ogranicz. zanurzeniem','Zacumowany','Na mieliźnie','Połów','W drodze (żagle)','','','Holowanie (rufą)','Pchanie / holowanie burtą','','AIS-SART','Nieokreślony'];
+const TYPES={30:'Rybacki',31:'Holownik',32:'Holownik (duży zestaw)',33:'Pogłębiarka',34:'Prace podwodne',35:'Wojskowy',36:'Żaglowiec',37:'Jacht',50:'Pilotówka',51:'SAR',52:'Holownik',53:'Tender portowy',54:'Zwalczanie zanieczyszczeń',55:'Policja / straż',58:'Medyczny'};
+function typeName(c){if(c==null)return 'Typ nieznany';if(TYPES[c])return TYPES[c];
+  if(c>=40&&c<50)return 'Szybka jednostka (HSC)';if(c>=60&&c<70)return 'Pasażerski';
+  if(c>=70&&c<80)return 'Drobnicowiec / cargo';if(c>=80&&c<90)return 'Tankowiec';return 'Typ '+c}
+function catOf(c){for(const x of CATS)if(c!=null&&x.t(c))return x;return CATS[CATS.length-1]}
+
+const ships=new Map();
+let on={};CATS.forEach(c=>on[c.k]=true);
+let sel=null, dirty=true, lastMsg=0, msgCount=0;
+try{const s=JSON.parse(localStorage.getItem('aisb-cats')||'null');if(s)on={...on,...s}}catch(e){}
+
+function ms(t){if(t==null)return Date.now();return t<1e12?t*1000:t}
+function ship(m){let s=ships.get(m);if(!s){s={mmsi:m,trail:[]};ships.set(m,s)}return s}
+function setPos(m,p){
+  if(p.lat==null||p.lon==null||Math.abs(p.lat)>90||Math.abs(p.lon)>180)return;
+  const s=ship(m);Object.assign(s,p);
+  const tr=s.trail, l=tr[tr.length-1];
+  if(!l||l[0]!==p.lat||l[1]!==p.lon){tr.push([p.lat,p.lon]);if(tr.length>TRAIL)tr.shift()}
+  dirty=true;
+}
+function setMeta(m,d){const s=ship(m);
+  if(d.name)s.name=String(d.name).trim();
+  const ty=d.shipType??d.type; if(ty!=null)s.type=ty;
+  for(const k of['destination','eta','draught','callSign','imo'])if(d[k]!=null)s[k]=d[k];
+  dirty=true}
+
+/* --- map --- */
+let view={c:[59.8,22.5],z:6};
+try{const v=JSON.parse(localStorage.getItem('aisb-view')||'null');if(v)view=v}catch(e){}
+const map=L.map('map',{zoomControl:false,worldCopyJump:true}).setView(view.c,view.z);
+L.control.zoom({position:'bottomright'}).addTo(map);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:18,subdomains:'abcd',attribution:'© OpenStreetMap, © CARTO'}).addTo(map);
+L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',{maxZoom:18,minZoom:9,attribution:'© OpenSeaMap'}).addTo(map);
+const cv=document.createElement('canvas');cv.id='cv';map.getContainer().appendChild(cv);
+const ctx=cv.getContext('2d');
+function size(){const r=map.getContainer().getBoundingClientRect(),d=devicePixelRatio||1;
+  cv.width=r.width*d;cv.height=r.height*d;cv.style.width=r.width+'px';cv.style.height=r.height+'px';ctx.setTransform(d,0,0,d,0,0);dirty=true}
+size();addEventListener('resize',size);
+map.on('move zoom viewreset resize',()=>dirty=true);
+map.on('moveend',()=>{try{const c=map.getCenter();localStorage.setItem('aisb-view',JSON.stringify({c:[c.lat,c.lng],z:map.getZoom()}))}catch(e){}});
+map.on('dragstart',()=>{document.getElementById('follow').checked=false});
+
+function visible(s,now){return s.lat!=null&&now-s.t<STALE&&on[catOf(s.type).k]}
+function angle(s){if(s.heading!=null&&s.heading<360)return s.heading;if(s.cog!=null&&s.cog<360&&s.sog>0.5)return s.cog;return null}
+function ahead(s,min){const d=s.sog*min/60,a=s.cog*Math.PI/180;
+  return[s.lat+d*Math.cos(a)/60,s.lon+d*Math.sin(a)/(60*Math.cos(s.lat*Math.PI/180))]}
+
+function draw(){
+  dirty=false;const W=cv.clientWidth,H=cv.clientHeight,z=map.getZoom(),now=Date.now();
+  ctx.clearRect(0,0,W,H);
+  const b=map.getBounds().pad(0.05),sz=z>=12?10:z>=9?7:z>=7?5:3;
+  let n=0,labels=[];
+  if(sel&&sel.trail.length>1){ctx.beginPath();sel.trail.forEach((p,i)=>{const q=map.latLngToContainerPoint(p);i?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y)});
+    ctx.strokeStyle='#ff7a1a';ctx.lineWidth=2.5;ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([])}
+  for(const s of ships.values()){
+    if(!visible(s,now))continue;n++;
+    if(!b.contains([s.lat,s.lon]))continue;
+    const p=map.latLngToContainerPoint([s.lat,s.lon]),col=catOf(s.type).c,a=angle(s),mov=s.sog>=0.5;
+    s.px=p.x;s.py=p.y;
+    if(z>=10&&mov&&s.cog<360){const q=map.latLngToContainerPoint(ahead(s,6));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke()}
+    ctx.fillStyle=col;ctx.strokeStyle=s===sel?'#ff7a1a':'#0008';ctx.lineWidth=s===sel?3:1;
+    if(z<7||a==null||!mov&&z<10){ctx.beginPath();ctx.arc(p.x,p.y,s===sel?sz+3:Math.max(2,sz*0.6),0,7);ctx.fill();if(z>=7||s===sel)ctx.stroke()}
+    else{ctx.save();ctx.translate(p.x,p.y);ctx.rotate(a*Math.PI/180);ctx.beginPath();
+      ctx.moveTo(0,-sz*1.6);ctx.lineTo(sz*0.8,sz);ctx.lineTo(0,sz*0.5);ctx.lineTo(-sz*0.8,sz);ctx.closePath();ctx.fill();ctx.stroke();ctx.restore()}
+    if(z>=11&&s.name&&labels.length<400)labels.push([s.name,p.x+sz+4,p.y+4]);
+  }
+  if(labels.length){ctx.font='600 12px Inter,sans-serif';ctx.lineWidth=3;ctx.strokeStyle='#fffd';ctx.fillStyle='#10223a';
+    for(const[t,x,y]of labels){ctx.strokeText(t,x,y);ctx.fillText(t,x,y)}}
+  setStat(n);
+  if(sel&&document.getElementById('follow').checked&&sel.lat!=null){const c=map.getCenter();if(Math.abs(c.lat-sel.lat)+Math.abs(c.lng-sel.lon)>1e-5)map.panTo([sel.lat,sel.lon],{animate:false})}
+}
+function loop(){if(dirty)draw();if(sel&&sel._upd){sel._upd=false;fillPanel()}requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+
+/* --- status --- */
+let conn='Łączenie…',connOk=null;
+function setStat(n){const dot=document.getElementById('dot');
+  dot.style.background=connOk===true?(Date.now()-lastMsg<30e3?'#4cd964':'#ffcc00'):connOk===false?'#ff3b30':'#999';
+  document.getElementById('st').textContent=(n!=null?n.toLocaleString('pl-PL')+' statków · ':'')+conn}
+setInterval(()=>{dirty=true},5000);
+
+/* --- click / panel --- */
+map.on('click',e=>{const p=e.containerPoint;let best=null,bd=14*14;
+  for(const s of ships.values()){if(s.px==null||!visible(s,Date.now()))continue;const d=(s.px-p.x)**2+(s.py-p.y)**2;if(d<bd){bd=d;best=s}}
+  select(best)});
+function select(s){sel=s;dirty=true;document.getElementById('panel').style.display=s?'block':'none';if(s)fillPanel()}
+document.getElementById('pclose').onclick=()=>select(null);
+function fmtEta(e){if(e==null)return null;const mo=(e>>16)&15,d=(e>>11)&31,h=(e>>6)&31,mi=e&63;
+  if(!mo||!d||h>23||mi>59)return null;return String(d).padStart(2,'0')+'.'+String(mo).padStart(2,'0')+' '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' UTC'}
+function ago(t){const s=Math.round((Date.now()-t)/1000);return s<60?s+' s temu':s<3600?Math.round(s/60)+' min temu':Math.round(s/3600)+' h temu'}
+function fillPanel(){const s=sel;if(!s)return;
+  document.getElementById('pname').textContent=s.name||'MMSI '+s.mmsi;
+  document.getElementById('ptype').textContent=typeName(s.type);
+  const rows=[['MMSI',s.mmsi],['IMO',s.imo||null],['Znak wywoł.',s.callSign||null],
+    ['SOG',s.sog!=null&&s.sog<102.3?s.sog.toFixed(1)+' kn':null],['COG',s.cog!=null&&s.cog<360?s.cog.toFixed(1)+'°':null],
+    ['HDG',s.heading!=null&&s.heading<360?s.heading+'°':null],['Status',s.navStat!=null?NAV[s.navStat]||String(s.navStat):null],
+    ['Port docel.',s.destination||null],['ETA',fmtEta(s.eta)],['Zanurzenie',s.draught?(s.draught/10).toFixed(1)+' m':null],
+    ['Pozycja',s.lat!=null?s.lat.toFixed(4)+'°, '+s.lon.toFixed(4)+'°':null],['Aktualizacja',s.t?ago(s.t):null]];
+  const dl=document.getElementById('pdl');dl.replaceChildren();
+  for(const[k,v]of rows){if(v==null||v==='')continue;const dt=document.createElement('dt'),dd=document.createElement('dd');dt.textContent=k;dd.textContent=v;dl.append(dt,dd)}
+  document.getElementById('lmt').href='https://www.marinetraffic.com/en/ais/details/ships/mmsi:'+encodeURIComponent(s.mmsi);
+  document.getElementById('lvf').href='https://www.vesselfinder.com/vessels/details/'+encodeURIComponent(s.mmsi);
+}
+setInterval(()=>{if(sel)fillPanel()},10000);
+
+/* --- filters --- */
+const chips=document.getElementById('chips');
+for(const c of CATS){const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',on[c.k]);
+  const i=document.createElement('i');i.style.background=c.c;b.append(i,c.n);
+  b.onclick=()=>{on[c.k]=!on[c.k];b.setAttribute('aria-pressed',on[c.k]);dirty=true;try{localStorage.setItem('aisb-cats',JSON.stringify(on))}catch(e){}};
+  chips.append(b)}
+
+/* --- search --- */
+const q=document.getElementById('q'),res=document.getElementById('res');
+function search(){const v=q.value.trim().toUpperCase();res.replaceChildren();if(v.length<2){res.style.display='none';return}
+  const out=[];for(const s of ships.values()){if(s.lat==null)continue;
+    if(String(s.mmsi).startsWith(v)||(s.name&&s.name.toUpperCase().includes(v)))out.push(s);if(out.length>=12)break}
+  for(const s of out){const b=document.createElement('button');b.textContent=(s.name||'—')+' · '+s.mmsi+' · '+typeName(s.type);
+    b.onclick=()=>{res.style.display='none';q.value=s.name||s.mmsi;map.setView([s.lat,s.lon],Math.max(map.getZoom(),11));select(s)};res.append(b)}
+  if(!out.length){const b=document.createElement('button');b.textContent='Brak wyników';b.disabled=true;res.append(b)}
+  res.style.display='block'}
+q.addEventListener('input',search);
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=res.querySelector('button:not([disabled])');if(f)f.click()}if(e.key==='Escape'){res.style.display='none'}});
+document.addEventListener('click',e=>{if(!document.getElementById('sbox').contains(e.target))res.style.display='none'});
+
+/* --- initial snapshot (REST) --- */
+async function snapshot(){
+  try{conn='Pobieranie danych…';
+    const [lr,vr]=await Promise.all([fetch(API+'locations'),fetch(API+'vessels')]);
+    if(lr.ok){const j=await lr.json();const fs=j.features||j;
+      for(const f of fs){const p=f.properties||f,g=f.geometry&&f.geometry.coordinates,m=f.mmsi??p.mmsi;if(m==null)continue;
+        setPos(m,{lat:g?g[1]:p.lat,lon:g?g[0]:p.lon,sog:p.sog,cog:p.cog,heading:p.heading,navStat:p.navStat,t:ms(p.timestampExternal??p.time)})}}
+    if(vr.ok){const j=await vr.json();for(const d of(Array.isArray(j)?j:j.vessels||[]))if(d.mmsi!=null)setMeta(d.mmsi,d)}
+  }catch(e){console.warn('REST',e)}
+}
+
+/* --- live stream: minimal MQTT 3.1.1 over WebSocket --- */
+const te=new TextEncoder(),td=new TextDecoder();
+function rl(n){const o=[];do{let b=n%128;n=Math.floor(n/128);if(n>0)b|=128;o.push(b)}while(n>0);return o}
+function str(s){const b=te.encode(s);return[b.length>>8,b.length&255,...b]}
+function pkt(h,body){return new Uint8Array([h,...rl(body.length),...body])}
+let ws,buf=new Uint8Array(0),ping,retry=1000;
+function connect(){
+  try{ws=new WebSocket(MQTT_URL,['mqtt'])}catch(e){fail();return}
+  ws.binaryType='arraybuffer';
+  ws.onopen=()=>{ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('aisbaltyk_'+Math.random().toString(36).slice(2,10))]))};
+  ws.onmessage=e=>{const d=new Uint8Array(e.data),n=new Uint8Array(buf.length+d.length);n.set(buf);n.set(d,buf.length);buf=n;parse()};
+  ws.onclose=fail;ws.onerror=()=>{};
+}
+function fail(){clearInterval(ping);connOk=false;conn='Brak połączenia – ponawiam…';dirty=true;setTimeout(connect,retry);retry=Math.min(retry*2,30000)}
+function parse(){
+  for(;;){if(buf.length<2)return;let m=1,len=0,i=1,b;
+    do{if(i>=buf.length)return;b=buf[i++];len+=(b&127)*m;m*=128}while(b&128);
+    if(buf.length<i+len)return;const h=buf[0],body=buf.subarray(i,i+len);buf=buf.slice(i+len);
+    const type=h>>4;
+    if(type===2){if(body[1]===0){ws.send(pkt(0x82,[0,1,...str('vessels-v2/#'),0]));connOk=true;conn='Na żywo';retry=1000;
+        clearInterval(ping);ping=setInterval(()=>{if(ws.readyState===1)ws.send(new Uint8Array([0xC0,0]))},30000)}
+      else{conn='Serwer odrzucił połączenie';connOk=false}}
+    else if(type===3){const qos=(h>>1)&3,tl=(body[0]<<8)|body[1],topic=td.decode(body.subarray(2,2+tl));let o=2+tl;
+      if(qos>0){const id=[body[o],body[o+1]];o+=2;ws.send(new Uint8Array([0x40,2,...id]))}
+      onMsg(topic,body.subarray(o))}
+  }
+}
+function onMsg(topic,payload){
+  const p=topic.split('/');if(p[0]!=='vessels-v2'||p.length<3)return;
+  let j;try{j=JSON.parse(td.decode(payload))}catch(e){return}
+  const m=Number(p[1]),k=p[2];lastMsg=Date.now();msgCount++;
+  if(k.startsWith('location'))setPos(m,{lat:j.lat,lon:j.lon,sog:j.sog,cog:j.cog,heading:j.heading,navStat:j.navStat,t:ms(j.time)});
+  else if(k==='metadata')setMeta(m,j);
+  if(sel&&sel.mmsi===m)sel._upd=true;
+}
+
+/* --- weather radar (RainViewer, free tier: past 2 h, zoom ≤7 native) --- */
+const wx={on:false,frames:[],host:'',layers:{},i:0,timer:null,op:0.7};
+const wxb=document.getElementById('wxb'),wxc=document.getElementById('wxc'),wxs=document.getElementById('wxs'),
+      wxt=document.getElementById('wxt'),wxp=document.getElementById('wxp'),wxo=document.getElementById('wxo');
+async function wxLoad(){
+  try{const r=await fetch('https://api.rainviewer.com/public/weather-maps.json');const j=await r.json();
+    wx.host=j.host;const f=(j.radar&&j.radar.past)||[];
+    const keep=new Set(f.map(x=>x.path));
+    for(const p in wx.layers)if(!keep.has(p)){map.removeLayer(wx.layers[p]);delete wx.layers[p]}
+    const atEnd=wx.i>=wx.frames.length-1;wx.frames=f;
+    wxs.max=Math.max(0,f.length-1);if(atEnd||wx.i>=f.length)wx.i=f.length-1;show(wx.i);
+  }catch(e){wxt.textContent='Radar niedostępny';console.warn('radar',e)}
+}
+function layer(fr){let l=wx.layers[fr.path];if(!l){
+  l=L.tileLayer(wx.host+fr.path+'/256/{z}/{x}/{y}/2/1_1.png',{opacity:0,maxNativeZoom:7,maxZoom:18,zIndex:300});
+  wx.layers[fr.path]=l;l.addTo(map)}return l}
+function show(i){if(!wx.on||!wx.frames.length)return;wx.i=i;wxs.value=i;
+  const fr=wx.frames[i],cur=layer(fr);
+  const nx=wx.frames[(i+1)%wx.frames.length];if(nx)layer(nx);
+  for(const p in wx.layers)wx.layers[p].setOpacity(p===fr.path?wx.op:0);
+  const d=new Date(fr.time*1000);wxt.textContent=d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})+(i===wx.frames.length-1?' (teraz)':'')}
+function play(go){clearInterval(wx.timer);wx.timer=null;wxp.textContent='▶';wxp.setAttribute('aria-label','Odtwarzaj animację');
+  if(go){wxp.textContent='❚❚';wxp.setAttribute('aria-label','Pauza');wx.timer=setInterval(()=>show((wx.i+1)%wx.frames.length),700)}}
+wxb.onclick=()=>{wx.on=!wx.on;wxb.setAttribute('aria-pressed',wx.on);wxc.style.display=wx.on?'flex':'none';
+  try{localStorage.setItem('aisb-wx',wx.on?'1':'0')}catch(e){}
+  if(wx.on){wxLoad()}else{play(false);for(const p in wx.layers){map.removeLayer(wx.layers[p])}wx.layers={}}};
+wxp.onclick=()=>play(!wx.timer);
+wxs.oninput=()=>{play(false);show(+wxs.value)};
+wxo.oninput=()=>{wx.op=wxo.value/100;show(wx.i)};
+setInterval(()=>{if(wx.on)wxLoad()},5*60e3);
+try{if(localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
+
+snapshot().finally(()=>{dirty=true;connect()});
+}
+</script>
+</body>
+</html>
