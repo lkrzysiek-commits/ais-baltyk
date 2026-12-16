@@ -2,6 +2,7 @@
   "name": "ais-baltyk",
   "compatibility_date": "2026-12-16",
   "assets": {
-    "directory": "./"
+    "directory": "./",
+    "html_handling": "auto-trailing-slash"
   }
 }

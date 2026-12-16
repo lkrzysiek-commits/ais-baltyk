@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Baltic AIS 2.0",
   "short_name": "Baltic AIS",
-  "start_url": "./",
+  "start_url": "./map",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b3a4a",

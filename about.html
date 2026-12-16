@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Baltic AIS – Data Sources, Coverage &amp; Ship Eco</title>
+<meta name="description" content="Learn about Baltic AIS's data sources, AIS coverage and the low-data Ship Eco mode for limited internet connections at sea.">
+<link rel="canonical" href="https://ais-baltyk.l-krzysiek.workers.dev/about">
+<meta name="theme-color" content="#092f40">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baltic AIS">
+<meta property="og:title" content="About Baltic AIS – Data Sources, Coverage &amp; Ship Eco">
+<meta property="og:description" content="Learn about Baltic AIS's data sources, AIS coverage and the low-data Ship Eco mode for limited internet connections at sea.">
+<meta property="og:url" content="https://ais-baltyk.l-krzysiek.workers.dev/about">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="stylesheet" href="./portal.css">
+
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="./"><img src="./icon.svg" width="34" height="34" alt="">Baltic AIS</a><nav aria-label="Main navigation"><a href="./">Home</a><a href="./map">AIS map</a><a href="./ports">Ports</a><a href="./weather">Weather</a><a href="./ice">Ice</a><a href="./about" aria-current="page">About</a></nav></div></header>
+<main id="content"><section class="page-intro"><div class="wrap"><h1>About Baltic AIS</h1><p class="lead">A free web-based maritime information project focused on the Baltic region and easy access on phones and computers.</p></div></section><section class="wrap section readable"><h2 id="eco">Ship Eco mode</h2><p>Ship Eco switches the main AIS feed from continuous MQTT updates to regional REST snapshots, normally refreshed every 60 seconds when the map is visible. It also throttles certain weather requests and starts with fewer active map layers.</p><p>The API/MQTT counter estimates decoded API response data and incoming MQTT message bytes. It does not measure total network traffic: map tiles, other embedded services, compression and connection overhead are excluded.</p><h2>Data sources and coverage</h2><ul class="source-list"><li><a href="https://www.digitraffic.fi/en/marine-traffic/">Fintraffic Digitraffic</a> — main AIS and winter navigation feed, primarily the northern Baltic (CC BY 4.0).</li><li><a href="https://www.vesselfinder.com/">VesselFinder</a> — optional broader third-party embedded map. Availability and terms are controlled by VesselFinder.</li><li><a href="https://open-meteo.com/">Open-Meteo</a> — wind and marine forecast data.</li><li><a href="https://www.rainviewer.com/">RainViewer</a> — precipitation radar.</li><li><a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://www.openseamap.org/">OpenSeaMap</a> and Esri — map layers. Attribution appears in the map.</li><li><a href="https://service.unece.org/trade/locode/">UNECE</a> — port location codes.</li></ul><h2>Privacy and data use</h2><p>The portal pages do not automatically load live map services. When you open the map, your browser connects to external data and map providers. Those services may receive connection information such as your IP address. Map preferences are saved locally in your browser.</p><h2>Project and feedback</h2><p>Visit the <a href="https://github.com/lkrzysiek-commits/ais-baltyk">Baltic AIS source repository</a> to review the project or report an issue through GitHub.</p><h2>Limitations</h2><p>Coverage is incomplete, positions or forecasts may be delayed, and third-party services may change. This project is for informational use only, not navigation or collision avoidance.</p><a class="button" href="./map">Open AIS map <span aria-hidden="true">→</span></a></section></main>
+<footer><div class="wrap footer-inner"><div><strong>Baltic AIS</strong><p>Free maritime information for the Baltic region.</p></div><div><a href="./about">Data sources &amp; limitations</a><a href="https://github.com/lkrzysiek-commits/ais-baltyk">GitHub project</a></div><p class="disclaimer">For informational use only. Not for navigation.</p></div></footer>
+</body>
+</html>
