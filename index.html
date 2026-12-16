@@ -57,6 +57,11 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 @media(max-width:600px){#panel{right:8px;left:8px;bottom:8px;width:auto}h1{font-size:17px}
   #chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:2px}.chip{flex:none}
   #note{bottom:4px;font-size:11px;right:60px}#wx{bottom:44px}}
+#iceinfo[hidden]{display:none!important}
+#icec{position:relative;padding:8px 44px 8px 8px;box-sizing:border-box;max-height:30vh;overflow-y:auto;overscroll-behavior:contain}
+#iceclose{position:absolute;right:2px;top:2px;min-width:44px;min-height:44px;font-size:22px}
+#iceinfo{min-height:44px}
+@media(max-width:600px){#icec{max-height:25dvh;font-size:12px;gap:5px}#icel button{min-height:44px}#iced{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
@@ -71,7 +76,7 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 <div id="wx">
   <button id="wxb" aria-pressed="false">Precipitation radar</button>
   <button id="mtb" aria-pressed="false">Wind &amp; waves</button>
-  <button id="iceb" aria-pressed="false">Ice</button>
+  <button id="iceb" aria-pressed="false">Ice</button><button id="iceinfo" hidden aria-controls="icec" aria-expanded="false">Ice info</button>
   <button id="vfb" aria-pressed="false">Whole Baltic (VesselFinder)</button>
   <span id="wxc">
     <button id="wxp" aria-label="Play animation">▶</button>
@@ -82,7 +87,7 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
   <span id="mtc"><span>Forecast:</span>
     <input id="mts" type="range" min="0" max="48" step="3" value="0" aria-label="Forecast hour">
     <span id="mtt">now</span></span>
-  <span id="icec"><span id="icet">Icebreakers: searching…</span><span id="iced" role="status"></span><span id="icel"></span>
+  <span id="icec"><button id="iceclose" aria-label="Close ice information">×</button><span id="icet">Icebreakers: searching…</span><span id="iced" role="status"></span><span id="icel"></span>
     <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener">Official FMI ice chart</a><span>Informational only — not for navigation</span></span>
 </div>
 <div id="note">Informational only — not for navigation · AIS: Digitraffic / Fintraffic (CC BY 4.0), coverage mainly northern Baltic · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wind/waves: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
@@ -526,7 +531,12 @@ function iceList(){
   for(const s of list.sort((a,b)=>(a.name||'').localeCompare(b.name||''))){const b=document.createElement('button');
     b.textContent=s.name+(s.sog>=0.5?' ▸':'');b.onclick=()=>{map.setView([s.lat,s.lon],Math.max(map.getZoom(),9));select(s)};icel.append(b)}
 }
-iceb.onclick=()=>{ice.on=!ice.on;iceb.setAttribute('aria-pressed',ice.on);icec.style.display=ice.on?'flex':'none';
+const iceinfo=document.getElementById('iceinfo'),iceclose=document.getElementById('iceclose');
+function showIceInfo(open){const visible=ice.on&&open;icec.style.display=visible?'flex':'none';iceinfo.setAttribute('aria-expanded',String(visible));}
+iceinfo.onclick=()=>showIceInfo(iceinfo.getAttribute('aria-expanded')!=='true');
+iceclose.onclick=()=>{showIceInfo(false);iceinfo.focus()};
+map.on('click',()=>showIceInfo(false));
+iceb.onclick=()=>{ice.on=!ice.on;iceb.setAttribute('aria-pressed',ice.on);iceinfo.hidden=!ice.on;showIceInfo(ice.on);
   try{localStorage.setItem('aisb-ice',ice.on?'1':'0')}catch(e){}
   if(ice.on){iceLoad()}else if(ice.layer)map.removeLayer(ice.layer);dirty=true};
 setInterval(()=>{if(ice.on)iceList()},15000);
