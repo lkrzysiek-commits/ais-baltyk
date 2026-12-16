@@ -82,8 +82,8 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
   <span id="mtc"><span>Forecast:</span>
     <input id="mts" type="range" min="0" max="48" step="3" value="0" aria-label="Forecast hour">
     <span id="mtt">now</span></span>
-  <span id="icec"><span id="icet">Icebreakers: searching…</span><span id="icel"></span>
-    <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener">FMI ice chart</a></span>
+  <span id="icec"><span id="icet">Icebreakers: searching…</span><span id="iced" role="status"></span><span id="icel"></span>
+    <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener">Official FMI ice chart</a><span>Informational only — not for navigation</span></span>
 </div>
 <div id="note">Informational only — not for navigation · AIS: Digitraffic / Fintraffic (CC BY 4.0), coverage mainly northern Baltic · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wind/waves: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
 <section id="panel" aria-live="polite">
@@ -470,24 +470,56 @@ try{if(!eco&&localStorage.getItem('aisb-met')==='1')mtb.click()}catch(e){}
 /* ================= ICE & ICEBREAKERS ================= */
 const IB=new Set(['POLARIS','URHO','SISU','OTSO','KONTIO','VOIMA','FENNICA','NORDICA','ATLE','FREJ','YMER','ODEN','ALE','IDUN','VIDAR VIKING','TOR VIKING','BALDER VIKING','TARMO','BOTNICA','SUURTOLL','EVA-316','MERIKARHU','THETIS','PANDA','ZEUS','HEROS','APU','JASKARI','SEILI','LOUHI']);
 const IBX=new Set(['ALE','APU','ZEUS','PANDA','HEROS','THETIS','JASKARI','SEILI','LOUHI','MERIKARHU']); // short names: count only when type is tug/special
-const ice={on:false,mmsi:new Set(),layer:null};
+const ice={on:false,mmsi:new Set(),layer:null,dirways:0,routeState:'loading',lastRoutesAt:null,loading:false};
 function isIB(s){if(ice.mmsi.has(s.mmsi))return true;if(!s.name)return false;const n=s.name.toUpperCase().trim();
   if(!IB.has(n))return false;if(IBX.has(n))return [31,32,33,51,52,53,54,55,58,90,99].includes(s.type)||s.type==null;return true}
-const iceb=document.getElementById('iceb'),icec=document.getElementById('icec'),icet=document.getElementById('icet'),icel=document.getElementById('icel');
+const iceb=document.getElementById('iceb'),icec=document.getElementById('icec'),icet=document.getElementById('icet'),icel=document.getElementById('icel'),iced=document.getElementById('iced');
+function iceRouteStatus(){
+  const ts=ice.lastRoutesAt===null?'':new Date(ice.lastRoutesAt).toISOString().slice(0,16).replace('T',' ')+' UTC';
+  const msg=ice.routeState==='error'?'Ice-route data unavailable':
+    ice.routeState==='loading'?'Loading ice routes…':
+    ice.dirways>0?'Ice routes reported: '+ice.dirways:'No ice routes reported by source';
+  const label=msg+(ts?' · Last successful fetch: '+ts:'');
+  if(iced.textContent!==label)iced.textContent=label;
+}
 async function iceLoad(){
+  if(ice.loading)return;
+  ice.loading=true;
   const W='https://meri.digitraffic.fi/api/winter-navigation/v2/';
-  try{const r=await fetch(W+'dirways');if(r.ok){const j=await r.json();
-      if(ice.layer)map.removeLayer(ice.layer);
-      ice.layer=L.geoJSON(j,{style:{color:'#00b8d9',weight:3,dashArray:'8 6'},
-        onEachFeature:(f,l)=>{const p=f.properties||{};const t=document.createElement('div');t.textContent='Ice dirway: '+(p.name||p.dirwayName||p.id||'');l.bindPopup(t)}});
-      if(ice.on)ice.layer.addTo(map);ice.dirways=(j.features||[]).length}}catch(e){console.warn('dirways',e)}
-  try{const r=await fetch(W+'vessels');if(r.ok){const j=await r.json();
-      for(const v of(j.vessels||j||[])){const m=v.mmsi??v.vesselMmsi;const isI=/icebreak/i.test(JSON.stringify(v.type||v.vesselType||v.shipType||''))||v.icebreaker===true;if(m&&isI)ice.mmsi.add(+m)}}}catch(e){console.warn('wn vessels',e)}
+  const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  iceRouteStatus();
+  try{
+    const r=await fetch(W+'dirways',{signal:ctrl.signal,cache:'no-store'});
+    if(!r.ok)throw Error('HTTP '+r.status);
+    const j=await r.json();
+    if(j?.type!=='FeatureCollection'||!Array.isArray(j.features))throw Error('Invalid ice route feed');
+    const layer=L.geoJSON(j,{style:{color:'#00b8d9',weight:3,dashArray:'8 6'},
+      onEachFeature:(f,l)=>{const p=f.properties||{};const t=document.createElement('div');t.textContent='Ice dirway: '+(p.name||p.dirwayName||p.id||'');l.bindPopup(t)}});
+    if(ice.layer)map.removeLayer(ice.layer);
+    ice.layer=layer;
+    if(ice.on)layer.addTo(map);
+    ice.dirways=j.features.length;
+    ice.lastRoutesAt=Date.now();
+    ice.routeState='ready';
+  }catch(e){
+    if(ice.layer)map.removeLayer(ice.layer);
+    ice.layer=null;
+    ice.dirways=0;
+    ice.routeState='error';
+    console.warn('dirways',e);
+  }finally{
+    clearTimeout(timer);
+    iceRouteStatus();
+  }
+  const vesselsCtrl=new AbortController(),vesselsTimer=setTimeout(()=>vesselsCtrl.abort(),12000);
+  try{const r=await fetch(W+'vessels',{signal:vesselsCtrl.signal});if(r.ok){const j=await r.json();
+      for(const v of(j.vessels||j||[])){const m=v.mmsi??v.vesselMmsi;const isI=/icebreak/i.test(JSON.stringify(v.type||v.vesselType||v.shipType||''))||v.icebreaker===true;if(m&&isI)ice.mmsi.add(+m)}}}catch(e){console.warn('wn vessels',e)}finally{clearTimeout(vesselsTimer);ice.loading=false;}
   iceList();
 }
 function iceList(){
   if(!ice.on)return;const now=Date.now(),list=[...ships.values()].filter(s=>s.lat!=null&&now-s.t<6*3600e3&&isIB(s));
-  icet.textContent='Icebreakers in range: '+list.length+(ice.dirways?(' · dirways: '+ice.dirways):' · no dirways published');
+  icet.textContent='Icebreakers in range: '+list.length;
+  iceRouteStatus();
   icel.replaceChildren();
   for(const s of list.sort((a,b)=>(a.name||'').localeCompare(b.name||''))){const b=document.createElement('button');
     b.textContent=s.name+(s.sog>=0.5?' ▸':'');b.onclick=()=>{map.setView([s.lat,s.lon],Math.max(map.getZoom(),9));select(s)};icel.append(b)}
