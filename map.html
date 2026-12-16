@@ -65,16 +65,63 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 #iceclose{position:absolute;right:2px;top:2px;min-width:44px;min-height:44px;font-size:22px}
 #iceinfo{min-height:44px}
 @media(max-width:600px){#icec{max-height:25dvh;font-size:12px;gap:5px}#icel button{min-height:44px}#iced{overflow-wrap:anywhere}}
+
+:root{--bar:#07192e;--edge:#ccdce6;--sea:#006584;--glow:#ffc04b}
+body.night{--card:#091d32;--ink:#edf6ff;--mut:#acc1d7;--edge:#29445e;--sea:#54def4}
+.night .chart-base{filter:invert(1) hue-rotate(180deg) saturate(1.45) brightness(.66)}
+.night #map{background:#061829}
+header{z-index:1010;gap:7px 12px;border-bottom:1px solid #31526d;box-shadow:0 4px 18px #00192f33}
+h1:before{content:"≈";color:#47def7;margin-right:7px;font-size:1.3em}
+header button.home-link{background:#102942;cursor:pointer}
+#fleetToggle[aria-expanded=true],#eco[aria-pressed=true]{background:#47def7;color:#05192c}
+#eco{opacity:1}
+#chips{flex-wrap:nowrap;overflow:auto;scrollbar-width:thin}
+#chips button{flex:none}
+#map{top:var(--head,110px)}
+#fleet,#panel,#wx,#note,#res{background:var(--card);color:var(--ink);border:1px solid var(--edge);box-shadow:0 8px 28px #00132640}
+#fleet,#panel{position:fixed;top:calc(var(--head) + 12px);bottom:auto;max-height:calc(100dvh - var(--head) - 160px);border-radius:14px;overflow:auto;overscroll-behavior:contain}
+#fleet{left:12px;width:256px;z-index:1000;padding:0 13px}
+#fleet h2{position:sticky;top:0;background:var(--card);font-size:15px;padding:14px 0;margin:0;color:var(--sea)}
+#fleetList button{display:flex;align-items:center;gap:9px;background:none;color:inherit;width:100%;min-height:44px;border:0;border-top:1px solid var(--edge);cursor:pointer;text-align:left;font-weight:600}
+#fleetList span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#fleetList small{font-variant-numeric:tabular-nums;color:var(--mut)}
+#fleetList button:is(:hover,[aria-current=true]),#res button:hover,#res button:focus{background:var(--edge)}
+#panel dd{text-align:right;font-variant-numeric:tabular-nums}
+#panel dl{gap:6px 10px}
+#pfoot a,#ptype,#pclose{color:var(--sea)}
+#pname{border-left:4px solid var(--glow);padding-left:9px;overflow-wrap:anywhere}
+#speed{margin:12px 0;font-size:12px;color:var(--mut)}
+#speed svg{display:block;width:100%;height:44px;color:var(--sea)}
+.night #speed svg{color:var(--glow)}
+#wx button,#q{background:var(--card);border:1px solid var(--edge);color:var(--ink)}
+#wx button[aria-pressed=true]{background:#075978;color:white}
+#q::placeholder{color:var(--mut)}
+#note{bottom:19px;font-size:11px;right:65px;width:fit-content}
+#wx{bottom:var(--dock,60px);max-height:35dvh;overflow:auto}
+@media(max-width:900px),(max-height:560px){
+ header{padding:5px 8px;gap:4px 6px}
+ header .home-link{padding:4px 7px;min-height:38px}
+ #traffic,#stat{font-size:10px;white-space:normal}
+ #stat{flex:1 1 140px}
+ #sbox{flex-basis:100%;max-width:none}
+ #fleet,#panel{top:auto;left:8px;right:8px;width:auto;bottom:18px;max-width:none;max-height:min(49dvh,calc(100dvh - var(--head) - 32px));z-index:1003}
+ #wx{padding:4px;gap:4px}
+ #wx button{font-size:11px;padding:5px}
+ #note{font-size:10px;line-height:1.2}
+}
+@media(max-height:560px){#sbox{flex:1 1 160px}#wx{max-height:20dvh}}
+@media(max-width:480px){header{column-gap:5px}header .home-link{font-size:12px}#eco{order:1}#traffic{order:2}#stat{order:3}#sbox{order:4}#chips{order:5}h1{font-size:15px}}
 </style>
 </head>
 <body>
 <header>
-  <h1>Baltic AIS 2.0</h1><a class="home-link" href="./" aria-label="Baltic AIS portal home">← Home</a><button class="chip" id="eco" aria-pressed="false">Ship Eco</button><span id="traffic" title="Session estimate: decoded API JSON and incoming MQTT bytes only; excludes maps, iframe and overhead">API/MQTT: 0 kB</span>
+  <h1>Baltic AIS</h1><a class="home-link" href="./" aria-label="Baltic AIS portal home">← Home</a><button class="home-link" id="fleetToggle" aria-controls="fleet" aria-expanded="false">Fleet</button><button class="home-link" id="nightToggle">Night</button><button class="chip" id="eco" aria-pressed="false">Ship Eco</button><span id="traffic" title="Session estimate: decoded API JSON and incoming MQTT bytes only; excludes maps, iframe and overhead">API/MQTT: 0 kB</span>
   <span id="stat"><span id="dot"></span><span id="st">Connecting…</span></span>
   <div id="sbox"><input id="q" type="search" placeholder="Search: name or MMSI" autocomplete="off" aria-label="Search vessel"><div id="res" role="listbox"></div></div>
   <div id="chips"></div>
 </header>
 <div id="map"></div>
+<aside id="fleet" hidden><h2 id="fleetTitle">Fleet</h2><div id="fleetList"></div></aside>
 <iframe id="vf" title="VesselFinder map" hidden></iframe>
 <div id="wx">
   <button id="wxb" aria-pressed="false">Precipitation radar</button>
@@ -98,7 +145,7 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
   <button id="pclose" aria-label="Close">×</button>
   <h2 id="pname"></h2>
   <div id="ptype"></div>
-  <dl id="pdl"></dl>
+  <div id="speed"></div><dl id="pdl"></dl>
   <div id="pfoot">
     <label class="f"><input type="checkbox" id="follow"> Follow</label>
     <a id="lmt" href="#" target="_blank" rel="noopener">MarineTraffic</a>
@@ -154,6 +201,11 @@ function ship(m){let s=ships.get(m);if(!s){s={mmsi:m,trail:[]};ships.set(m,s)}re
 function setPos(m,p){
   if(p.lat==null||p.lon==null||Math.abs(p.lat)>90||Math.abs(p.lon)>180)return;
   const s=ship(m);if(!p.t||p.t>Date.now()+60000||(s.t&&p.t<s.t))return;Object.assign(s,p);
+  if(Number.isFinite(p.sog)&&p.sog>=0&&p.sog<102.3&&p.t!==s.speedTime){
+    s.speedTime=p.t;
+    const samples=s.speeds||(s.speeds=[]);
+    samples.push(p.sog);if(samples.length>30)samples.shift();
+  }
   const tr=s.trail, l=tr[tr.length-1];
   if(!l||l[0]!==p.lat||l[1]!==p.lon){tr.push([p.lat,p.lon]);if(tr.length>TRAIL)tr.shift()}
   dirty=true;
@@ -176,7 +228,7 @@ if(['lat','lon','z'].every(k=>portalParams.has(k)&&portalParams.get(k).trim()!==
 const map=L.map('map',{zoomControl:false,worldCopyJump:true}).setView(view.c,view.z);
 L.control.zoom({position:'bottomright'}).addTo(map);
 const bases={
-  'Map (OSM)':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}),
+  'Map (OSM)':L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{className:"chart-base",maxZoom:19,attribution:'© OpenStreetMap'}),
   'Ocean (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Ocean/World_Ocean_Base/MapServer/tile/{z}/{y}/{x}',{maxZoom:18,maxNativeZoom:13,attribution:'Tiles © Esri, GEBCO, NOAA'}),
   'Satellite (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Tiles © Esri, Maxar, Earthstar'})
 };
@@ -211,7 +263,7 @@ function draw(){
   for(const s of ships.values()){
     if(!visible(s,now))continue;n++;
     if(!b.contains([s.lat,s.lon]))continue;
-    const p=map.latLngToContainerPoint([s.lat,s.lon]),col=catOf(s.type).c,a=angle(s),mov=s.sog>=0.5;
+    const p=map.latLngToContainerPoint([s.lat,s.lon]),col=s===sel&&document.body.classList.contains('night')?'#ffc04b':catOf(s.type).c,a=angle(s),mov=s.sog>=0.5;
     s.px=p.x;s.py=p.y;
     if(z>=10&&mov&&s.cog<360){const q=map.latLngToContainerPoint(ahead(s,6));ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke()}
     ctx.fillStyle=col;ctx.strokeStyle=s===sel?'#ff7a1a':'#0008';ctx.lineWidth=s===sel?3:1;
@@ -240,12 +292,14 @@ setInterval(()=>{dirty=true},5000);
 map.on('click',e=>{const p=e.containerPoint;let best=null,bd=14*14;
   for(const s of ships.values()){if(s.px==null||!visible(s,Date.now()))continue;const d=(s.px-p.x)**2+(s.py-p.y)**2;if(d<bd){bd=d;best=s}}
   select(best)});
-function select(s){sel=s;dirty=true;cpaList=[];document.getElementById('panel').style.display=s?'block':'none';if(s){fillPanel();if(typeof cpaTick==='function')cpaTick()}}
+function select(s){if(s&&compact.matches)setFleet(false);sel=s;
+  refreshFleet();dirty=true;cpaList=[];document.getElementById('panel').style.display=s?'block':'none';if(s){fillPanel();if(typeof cpaTick==='function')cpaTick()}}
 document.getElementById('pclose').onclick=()=>select(null);
 function fmtEta(e){if(e==null)return null;const mo=(e>>16)&15,d=(e>>11)&31,h=(e>>6)&31,mi=e&63;
   if(!mo||!d||h>23||mi>59)return null;return String(d).padStart(2,'0')+'.'+String(mo).padStart(2,'0')+' '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' UTC'}
 function ago(t){const s=Math.round((Date.now()-t)/1000);return s<60?s+' s ago':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'}
 function fillPanel(){const s=sel;if(!s)return;
+  speedGraph(s);
   document.getElementById('pname').textContent=s.name||'MMSI '+s.mmsi;
   document.getElementById('ptype').textContent=typeName(s.type);
   const rows=[['MMSI',s.mmsi],['IMO',s.imo||null],['Call sign',s.callSign||null],
@@ -364,7 +418,7 @@ try{if(!eco&&localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
 /* --- full Baltic via VesselFinder free embed --- */
 const vfb=document.getElementById('vfb'),vf=document.getElementById('vf');
 function vfTop(){vf.style.top=document.querySelector('header').offsetHeight+'px';vf.style.height=(innerHeight-document.querySelector('header').offsetHeight)+'px'}
-vfb.onclick=()=>{const o=vf.hidden;vfb.setAttribute('aria-pressed',o);
+vfb.onclick=()=>{const o=vf.hidden;vfb.setAttribute('aria-pressed',o);if(o){setFleet(false);select(null)}fleetButton.disabled=o;
   if(o){const c=map.getCenter();vfTop();vf.src='vf.html?lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3)+'&z='+Math.min(Math.max(map.getZoom(),3),17);vf.hidden=false}
   else{vf.hidden=true;vf.src='about:blank'}};
 addEventListener('resize',()=>{if(!vf.hidden)vfTop()});
@@ -552,7 +606,73 @@ setInterval(()=>{if(ice.on)iceList()},15000);
 setInterval(()=>{if(ice.on&&!document.hidden)iceLoad()},(eco?60:15)*60e3);
 try{if(!eco&&localStorage.getItem('aisb-ice')==='1')iceb.click()}catch(e){}
 
-async function ecoPoll(meta=false){if(document.hidden&&!meta)return;const ok=await snapshot(meta);if(ok===null)return;connOk=ok;conn=ok?'Eco · local snapshot (60 s)':'Eco · update failed';dirty=true}
+
+const byId=id=>document.getElementById(id);
+const compact=matchMedia('(max-width:900px),(max-height:560px)');
+const fleetPane=byId('fleet'),fleetButton=byId('fleetToggle'),nightButton=byId('nightToggle');
+function applyNight(active){
+  document.body.classList.toggle('night',active);
+  nightButton.setAttribute('aria-label',active?'Switch to day mode':'Switch to night mode');
+  nightButton.textContent=active?'☀ Day':'☾ Night';
+}
+let night=true;
+try{night=localStorage.getItem('aisb-night')!=='0'}catch{}
+applyNight(night);
+nightButton.onclick=()=>{
+  night=!night;applyNight(night);
+  try{localStorage.setItem('aisb-night',night?'1':'0')}catch{}
+};
+function speedGraph(s){
+  const box=byId('speed'),values=s.speeds||[];
+  box.textContent='Speed · waiting for AIS samples';
+  if(values.length<2)return;
+  const peak=Math.max(1,...values);
+  box.textContent='Speed · last '+values.length+' reports · max '+Math.max(...values).toFixed(1)+' kn';
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 280 44');
+  svg.setAttribute('preserveAspectRatio','none');
+  const line=document.createElementNS(svg.namespaceURI,'polyline');
+  line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');line.setAttribute('stroke-width','2');
+  line.setAttribute('points',values.map((v,i)=>280*i/(values.length-1)+','+(42-40*v/peak)).join(' '));
+  svg.append(line);box.append(svg);
+}
+function refreshFleet(){
+  if(fleetPane.hidden||document.hidden)return;
+  const bounds=map.getBounds(),now=Date.now(),list=byId('fleetList'),rows=[];
+  for(const s of ships.values())if(visible(s,now)&&bounds.contains([s.lat,s.lon]))rows.push(s);
+  rows.sort((a,b)=>String(a.name||a.mmsi).localeCompare(String(b.name||b.mmsi)));
+  byId('fleetTitle').textContent='Fleet in view · '+(rows.length>100?'100 / ':'')+rows.length;
+  if(list.contains(document.activeElement)&&document.activeElement.matches(':focus-visible'))return;
+  list.replaceChildren();
+  if(!rows.length)list.textContent='No AIS positions in this area.';
+  for(const s of rows.slice(0,100)){
+    const button=document.createElement('button'),name=document.createElement('span'),speed=document.createElement('small'),icon=document.createElement('i');
+    name.textContent=s.name||s.mmsi;
+    icon.textContent='▲';icon.style.color=catOf(s.type).c;
+    speed.textContent=Number.isFinite(s.sog)&&s.sog<102.3?s.sog.toFixed(1)+' kn':'—';
+    button.setAttribute('aria-current',String(sel===s));
+    button.append(icon,name,speed);
+    button.onclick=()=>{select(s);map.panTo([s.lat,s.lon]);byId('pclose').focus({preventScroll:true});refreshFleet()};
+    list.append(button);
+  }
+}
+function setFleet(open){
+  if(open&&compact.matches)select(null);
+  fleetPane.hidden=!open;fleetButton.setAttribute('aria-expanded',String(open));refreshFleet();
+}
+fleetButton.onclick=()=>setFleet(fleetPane.hidden);
+compact.onchange=()=>setFleet(!compact.matches&&vf.hidden);
+setFleet(!compact.matches);
+map.on('moveend',refreshFleet);
+setInterval(refreshFleet,5000);
+byId('chips').addEventListener('click',refreshFleet);
+const headerBox=document.querySelector('header');
+new ResizeObserver(()=>{
+  document.body.style.setProperty('--head',headerBox.offsetHeight+'px');
+  map.invalidateSize();size();if(!vf.hidden)vfTop();
+}).observe(headerBox);
+new ResizeObserver(()=>document.body.style.setProperty('--dock',(byId('note').offsetHeight+24)+'px')).observe(byId('note'));
+
 if(eco){ecoPoll(true);let ticks=0;setInterval(()=>{if(!document.hidden&&navigator.onLine)ecoPoll(++ticks%30===0)},60000);let ecoMove;map.on('moveend',()=>{clearTimeout(ecoMove);ecoMove=setTimeout(()=>{if(!document.hidden&&navigator.onLine)ecoPoll(false)},5000)});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)ecoPoll(false)});addEventListener('online',()=>ecoPoll(false))}
 else snapshot().finally(()=>{dirty=true;connect();if(ice.on)iceList()});
 }
