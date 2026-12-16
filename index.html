@@ -60,7 +60,7 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 </head>
 <body>
 <header>
-  <h1>Baltic AIS live</h1>
+  <h1>Baltic AIS 2.0</h1><button class="chip" id="eco" aria-pressed="false">Ship Eco</button><span id="traffic" title="Session estimate: decoded API JSON and incoming MQTT bytes only; excludes maps, iframe and overhead">API/MQTT: 0 kB</span>
   <span id="stat"><span id="dot"></span><span id="st">Connecting…</span></span>
   <div id="sbox"><input id="q" type="search" placeholder="Search: name or MMSI" autocomplete="off" aria-label="Search vessel"><div id="res" role="listbox"></div></div>
   <div id="chips"></div>
@@ -110,6 +110,14 @@ label.f{display:flex;gap:6px;align-items:center;cursor:pointer}
 const API='https://meri.digitraffic.fi/api/ais/v1/';
 const MQTT_URL='wss://meri.digitraffic.fi:443/mqtt';
 const STALE=2*3600e3, TRAIL=300;
+let eco=false;try{eco=localStorage.getItem('aisb-eco')==='1'}catch(e){}
+let bytes=0;const traffic=document.getElementById('traffic'),eb=document.getElementById('eco');
+function count(n){bytes+=n}
+setInterval(()=>{traffic.textContent='API/MQTT ~'+(bytes>=1e6?(bytes/1e6).toFixed(2)+' MB':(bytes/1000).toFixed(1)+' kB')},1000);
+async function fetch(...args){const r=await window.fetch(...args);r.json=async()=>{const t=await r.text();count(new TextEncoder().encode(t).length);return JSON.parse(t)};return r}
+eb.textContent=eco?'Ship Eco: ON':'Ship Eco: OFF';eb.setAttribute('aria-pressed',String(eco));
+eb.onclick=()=>{try{localStorage.setItem('aisb-eco',eco?'0':'1');location.reload()}catch(e){alert('Storage unavailable')}};
+
 
 const CATS=[
   {k:'cargo',n:'Cargo',c:'#2e9e44',t:c=>c>=70&&c<80},
@@ -158,7 +166,7 @@ const bases={
   'Satellite (Esri)':L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',{maxZoom:19,maxNativeZoom:18,attribution:'Tiles © Esri, Maxar, Earthstar'})
 };
 let baseName='Map (OSM)';try{const b=localStorage.getItem('aisb-base');if(bases[b])baseName=b}catch(e){}
-bases[baseName].addTo(map);
+if(eco)baseName='Map (OSM)';bases[baseName].addTo(map);
 const seamarks=L.tileLayer('https://tiles.openseamap.org/seamark/{z}/{x}/{y}.png',{maxZoom:18,minZoom:9,attribution:'© OpenSeaMap'}).addTo(map);
 L.control.layers(bases,{'Sea marks (OpenSeaMap)':seamarks},{position:'bottomright',collapsed:true}).addTo(map);
 map.on('baselayerchange',e=>{try{localStorage.setItem('aisb-base',e.name)}catch(x){}});
@@ -258,14 +266,15 @@ q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=res.querySelector('
 document.addEventListener('click',e=>{if(!document.getElementById('sbox').contains(e.target))res.style.display='none'});
 
 /* --- initial snapshot (REST) --- */
-async function snapshot(){
+let snapshotBusy=false;
+async function snapshot(withMeta=true){if(snapshotBusy)return null;snapshotBusy=true;let ok=false;
   try{conn='Loading data…';
-    const [lr,vr]=await Promise.all([fetch(API+'locations'),fetch(API+'vessels')]);
-    if(lr.ok){const j=await lr.json();const fs=j.features||j;
+    const [lr,vr]=await Promise.all([fetch(API+'locations'),withMeta?fetch(API+'vessels'):Promise.resolve(null)]);
+    if(lr.ok){const j=await lr.json();ok=true;lastMsg=Date.now();const fs=j.features||j;
       for(const f of fs){const p=f.properties||f,g=f.geometry&&f.geometry.coordinates,m=f.mmsi??p.mmsi;if(m==null)continue;
         setPos(m,{lat:g?g[1]:p.lat,lon:g?g[0]:p.lon,sog:p.sog,cog:p.cog,heading:p.heading,navStat:p.navStat,t:ms(p.timestampExternal??p.time)})}}
-    if(vr.ok){const j=await vr.json();for(const d of(Array.isArray(j)?j:j.vessels||[]))if(d.mmsi!=null)setMeta(d.mmsi,d)}
-  }catch(e){console.warn('REST',e)}
+    if(vr&&vr.ok){const j=await vr.json();for(const d of(Array.isArray(j)?j:j.vessels||[]))if(d.mmsi!=null)setMeta(d.mmsi,d)}
+  }catch(e){console.warn('REST',e)}finally{snapshotBusy=false}return ok;
 }
 
 /* --- live stream: minimal MQTT 3.1.1 over WebSocket --- */
@@ -278,7 +287,7 @@ function connect(){
   try{ws=new WebSocket(MQTT_URL,['mqtt'])}catch(e){fail();return}
   ws.binaryType='arraybuffer';
   ws.onopen=()=>{ws.send(pkt(0x10,[...str('MQTT'),4,2,0,60,...str('aisbaltyk_'+Math.random().toString(36).slice(2,10))]))};
-  ws.onmessage=e=>{const d=new Uint8Array(e.data),n=new Uint8Array(buf.length+d.length);n.set(buf);n.set(d,buf.length);buf=n;parse()};
+  ws.onmessage=e=>{count(e.data.byteLength);const d=new Uint8Array(e.data),n=new Uint8Array(buf.length+d.length);n.set(buf);n.set(d,buf.length);buf=n;parse()};
   ws.onclose=fail;ws.onerror=()=>{};
 }
 function fail(){clearInterval(ping);connOk=false;conn='No connection – retrying…';dirty=true;setTimeout(connect,retry);retry=Math.min(retry*2,30000)}
@@ -322,7 +331,7 @@ function layer(fr){let l=wx.layers[fr.path];if(!l){
   wx.layers[fr.path]=l;l.addTo(map)}return l}
 function show(i){if(!wx.on||!wx.frames.length)return;wx.i=i;wxs.value=i;
   const fr=wx.frames[i],cur=layer(fr);
-  const nx=wx.frames[(i+1)%wx.frames.length];if(nx)layer(nx);
+  const nx=wx.frames[(i+1)%wx.frames.length];if(nx&&!eco)layer(nx);
   for(const p in wx.layers)wx.layers[p].setOpacity(p===fr.path?wx.op:0);
   const d=new Date(fr.time*1000);wxt.textContent=d.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+(i===wx.frames.length-1?' (now)':'')}
 function play(go){clearInterval(wx.timer);wx.timer=null;wxp.textContent='▶';wxp.setAttribute('aria-label','Play animation');
@@ -333,8 +342,8 @@ wxb.onclick=()=>{wx.on=!wx.on;wxb.setAttribute('aria-pressed',wx.on);wxc.style.d
 wxp.onclick=()=>play(!wx.timer);
 wxs.oninput=()=>{play(false);show(+wxs.value)};
 wxo.oninput=()=>{wx.op=wxo.value/100;show(wx.i)};
-setInterval(()=>{if(wx.on)wxLoad()},5*60e3);
-try{if(localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
+setInterval(()=>{if(wx.on&&!document.hidden)wxLoad()},(eco?15:5)*60e3);
+try{if(!eco&&localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
 
 /* --- full Baltic via VesselFinder free embed --- */
 const vfb=document.getElementById('vfb'),vf=document.getElementById('vf');
@@ -385,7 +394,7 @@ function drawCpa(){
     ctx.beginPath();ctx.arc(q.x,q.y,13,0,7);ctx.lineWidth=2.5;ctx.stroke()}
 }
 function cpaTick(){calcCpa();renderCpa();dirty=true}
-setInterval(()=>{if(sel&&cpaon.checked)cpaTick()},3000);
+setInterval(()=>{if(sel&&cpaon.checked)cpaTick()},eco?10000:3000);
 [cpaon,cpalim,tcpalim].forEach(e=>e.onchange=cpaTick);
 document.getElementById('pclose').addEventListener('click',()=>{cpaList=[]});
 
@@ -452,8 +461,8 @@ mtb.onclick=()=>{met.on=!met.on;mtb.setAttribute('aria-pressed',met.on);mtc.styl
   try{localStorage.setItem('aisb-met',met.on?'1':'0')}catch(e){}
   if(met.on){metLabel();metFetch()}dirty=true};
 mts.oninput=()=>{met.h=+mts.value;metLabel();dirty=true};
-setInterval(()=>{met.cache.clear();if(met.on)metFetch()},60*60e3);
-try{if(localStorage.getItem('aisb-met')==='1')mtb.click()}catch(e){}
+setInterval(()=>{met.cache.clear();if(met.on&&!document.hidden)metFetch()},(eco?120:60)*60e3);
+try{if(!eco&&localStorage.getItem('aisb-met')==='1')mtb.click()}catch(e){}
 
 /* ================= ICE & ICEBREAKERS ================= */
 const IB=new Set(['POLARIS','URHO','SISU','OTSO','KONTIO','VOIMA','FENNICA','NORDICA','ATLE','FREJ','YMER','ODEN','ALE','IDUN','VIDAR VIKING','TOR VIKING','BALDER VIKING','TARMO','BOTNICA','SUURTOLL','EVA-316','MERIKARHU','THETIS','PANDA','ZEUS','HEROS','APU','JASKARI','SEILI','LOUHI']);
@@ -484,10 +493,12 @@ iceb.onclick=()=>{ice.on=!ice.on;iceb.setAttribute('aria-pressed',ice.on);icec.s
   try{localStorage.setItem('aisb-ice',ice.on?'1':'0')}catch(e){}
   if(ice.on){if(ice.layer)ice.layer.addTo(map);iceLoad()}else if(ice.layer)map.removeLayer(ice.layer);dirty=true};
 setInterval(()=>{if(ice.on)iceList()},15000);
-setInterval(()=>{if(ice.on)iceLoad()},15*60e3);
-try{if(localStorage.getItem('aisb-ice')==='1')iceb.click()}catch(e){}
+setInterval(()=>{if(ice.on&&!document.hidden)iceLoad()},(eco?60:15)*60e3);
+try{if(!eco&&localStorage.getItem('aisb-ice')==='1')iceb.click()}catch(e){}
 
-snapshot().finally(()=>{dirty=true;connect();if(ice.on)iceList()});
+async function ecoPoll(meta=false){if(document.hidden&&!meta)return;const ok=await snapshot(meta);if(ok===null)return;connOk=ok;conn=ok?'Eco · snapshot (60 s)':'Eco · update failed';dirty=true}
+if(eco){ecoPoll(true);let ticks=0;setInterval(()=>{if(!document.hidden)ecoPoll(++ticks%30===0)},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)ecoPoll(false)})}
+else snapshot().finally(()=>{dirty=true;connect();if(ice.on)iceList()});
 }
 </script>
 </body>
