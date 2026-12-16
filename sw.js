@@ -1,0 +1,4 @@
+const CACHE='baltic-ais-shell-v3';const ROOT=new URL('./',self.location.href);
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['offline.html','manifest.webmanifest','icon.svg']))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('baltic-ais-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==ROOT.origin||!u.pathname.startsWith(ROOT.pathname))return;if(e.request.mode==='navigate'){e.respondWith(fetch(e.request).catch(()=>caches.match('offline.html')));return}if(['manifest.webmanifest','icon.svg','offline.html'].some(p=>u.href===new URL(p,ROOT).href))e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
