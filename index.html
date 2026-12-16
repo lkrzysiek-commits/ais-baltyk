@@ -479,7 +479,7 @@ function iceRouteStatus(){
   const msg=ice.routeState==='error'?'Ice-route data unavailable':
     ice.routeState==='loading'?'Loading ice routes…':
     ice.dirways>0?'Ice routes reported: '+ice.dirways:'No ice routes reported by source';
-  const label=msg+(ts?' · Last successful fetch: '+ts:'');
+  const label=msg+(ts?' · Last successful fetch (not source timestamp): '+ts:'');
   if(iced.textContent!==label)iced.textContent=label;
 }
 async function iceLoad(){
@@ -487,6 +487,8 @@ async function iceLoad(){
   ice.loading=true;
   const W='https://meri.digitraffic.fi/api/winter-navigation/v2/';
   const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),12000);
+  ice.routeState='loading';
+  if(ice.layer)map.removeLayer(ice.layer);
   iceRouteStatus();
   try{
     const r=await fetch(W+'dirways',{signal:ctrl.signal,cache:'no-store'});
@@ -513,7 +515,7 @@ async function iceLoad(){
   }
   const vesselsCtrl=new AbortController(),vesselsTimer=setTimeout(()=>vesselsCtrl.abort(),12000);
   try{const r=await fetch(W+'vessels',{signal:vesselsCtrl.signal});if(r.ok){const j=await r.json();
-      for(const v of(j.vessels||j||[])){const m=v.mmsi??v.vesselMmsi;const isI=/icebreak/i.test(JSON.stringify(v.type||v.vesselType||v.shipType||''))||v.icebreaker===true;if(m&&isI)ice.mmsi.add(+m)}}}catch(e){console.warn('wn vessels',e)}finally{clearTimeout(vesselsTimer);ice.loading=false;}
+      const rows=j.vessels||j;if(!Array.isArray(rows))throw Error('Invalid winter vessel feed');const next=new Set();for(const v of rows){const m=v.mmsi??v.vesselMmsi;const isI=/icebreak/i.test(JSON.stringify(v.type||v.vesselType||v.shipType||''))||v.icebreaker===true;if(m&&isI)next.add(+m)}ice.mmsi=next}else{ice.mmsi.clear()}}catch(e){ice.mmsi.clear();console.warn('wn vessels',e)}finally{clearTimeout(vesselsTimer);ice.loading=false;}
   iceList();
 }
 function iceList(){
@@ -526,7 +528,7 @@ function iceList(){
 }
 iceb.onclick=()=>{ice.on=!ice.on;iceb.setAttribute('aria-pressed',ice.on);icec.style.display=ice.on?'flex':'none';
   try{localStorage.setItem('aisb-ice',ice.on?'1':'0')}catch(e){}
-  if(ice.on){if(ice.layer)ice.layer.addTo(map);iceLoad()}else if(ice.layer)map.removeLayer(ice.layer);dirty=true};
+  if(ice.on){iceLoad()}else if(ice.layer)map.removeLayer(ice.layer);dirty=true};
 setInterval(()=>{if(ice.on)iceList()},15000);
 setInterval(()=>{if(ice.on&&!document.hidden)iceLoad()},(eco?60:15)*60e3);
 try{if(!eco&&localStorage.getItem('aisb-ice')==='1')iceb.click()}catch(e){}
