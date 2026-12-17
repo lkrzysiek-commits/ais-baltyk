@@ -673,6 +673,7 @@ new ResizeObserver(()=>{
 }).observe(headerBox);
 new ResizeObserver(()=>document.body.style.setProperty('--dock',(byId('note').offsetHeight+24)+'px')).observe(byId('note'));
 
+async function ecoPoll(meta=false){if(document.hidden&&!meta)return;const ok=await snapshot(meta);if(ok===null)return;connOk=ok;conn=ok?'Eco · local snapshot (60 s)':'Eco · update failed';dirty=true}
 if(eco){ecoPoll(true);let ticks=0;setInterval(()=>{if(!document.hidden&&navigator.onLine)ecoPoll(++ticks%30===0)},60000);let ecoMove;map.on('moveend',()=>{clearTimeout(ecoMove);ecoMove=setTimeout(()=>{if(!document.hidden&&navigator.onLine)ecoPoll(false)},5000)});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&navigator.onLine)ecoPoll(false)});addEventListener('online',()=>ecoPoll(false))}
 else snapshot().finally(()=>{dirty=true;connect();if(ice.on)iceList()});
 }
