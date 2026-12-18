@@ -6,7 +6,7 @@
 <title>Baltic AIS – Free Ship Tracking, Marine Weather &amp; Ice</title>
 <meta name="description" content="Explore AIS vessel positions in the Baltic region, marine weather, winter navigation information and Baltic ports with a free, low-data map.">
 <link rel="canonical" href="https://ais-baltyk.l-krzysiek.workers.dev/">
-<meta name="theme-color" content="#092f40">
+<meta name="theme-color" content="#faf8f5">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Baltic AIS">
 <meta property="og:title" content="Baltic AIS – Free Ship Tracking, Marine Weather &amp; Ice">
@@ -16,11 +16,12 @@
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="stylesheet" href="./portal.css">
+<script src="./theme.js"></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Baltic AIS","url":"https://ais-baltyk.l-krzysiek.workers.dev/","inLanguage":"en","description":"Free maritime information for the Baltic region."}</script>
 </head>
 <body>
 <a href="#content" class="skip">Skip to content</a>
-<header class="site-header"><div class="wrap header-inner"><a class="brand" href="./"><img src="./icon.svg" width="34" height="34" alt="">Baltic AIS</a><nav aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="./map">AIS map</a><a href="./ports">Ports</a><a href="./weather">Weather</a><a href="./ice">Ice</a><a href="./about">About</a></nav></div></header>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="./"><img src="./icon.svg" width="34" height="34" alt="">Baltic AIS</a><nav aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="./map">AIS map</a><a href="./ports">Ports</a><a href="./weather">Weather</a><a href="./ice">Ice</a><a href="./about">About</a></nav><button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to night mode">☾</button></div></header>
 <main id="content"><section class="hero"><div class="wrap hero-grid"><div><h1>The Baltic Sea.<br>In one place.</h1><p class="lead">Follow ship traffic, explore marine weather and check winter navigation information with Baltic AIS.</p><div class="actions"><a class="button" href="./map">Open AIS map <span aria-hidden="true">→</span></a><a class="button secondary" href="./ports">Explore ports</a></div><p class="hero-note">Free access · No account required · Ship Eco mode</p></div><aside class="hero-panel"><h2>Designed for life at sea</h2><dl><div><dt>Ship tracking</dt><dd>Search by vessel name or MMSI</dd></div><div><dt>Ship Eco mode</dt><dd>Reduce AIS updates on limited internet</dd></div><div><dt>Data coverage</dt><dd>Primary AIS feed focuses on the northern Baltic</dd></div></dl><a href="./about">Understand the data <span aria-hidden="true">→</span></a></aside></div></section>
 <section class="wrap section"><h2>Explore the Baltic region</h2><div class="cards"><article class="card"><h3>Ship tracking</h3><p>View available vessel positions, ship details and movement on the interactive map.</p><a class="text-link" href="./map">Open ship map <span aria-hidden="true">→</span></a></article><article class="card"><h3>Baltic ports</h3><p>Find selected port UN/LOCODEs and jump directly to their area on the map.</p><a class="text-link" href="./ports">Browse ports <span aria-hidden="true">→</span></a></article><article class="card"><h3>Marine weather</h3><p>Explore precipitation radar, forecast wind and wave layers in the map.</p><a class="text-link" href="./weather">View weather guide <span aria-hidden="true">→</span></a></article><article class="card"><h3>Sea ice & icebreakers</h3><p>Find winter navigation data and links to official ice charts.</p><a class="text-link" href="./ice">View ice information <span aria-hidden="true">→</span></a></article></div></section>
 <section class="wrap section split"><div><h2>Less data on board</h2><p>Enable Ship Eco mode in the map for regional AIS snapshots instead of continuous MQTT updates. Weather layers also use less frequent refreshes. The map includes an estimated API/MQTT data counter.</p><a class="text-link" href="./about#eco">Read about Ship Eco mode →</a></div><div><h2>Keep the map on your device</h2><p>On iPhone, open the AIS map in Safari and use Share → Add to Home Screen. On a compatible Mac, use Safari’s Add to Dock option. An internet connection is still needed for current data.</p><a class="text-link" href="./map">Open the web app →</a></div></section>
