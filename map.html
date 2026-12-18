@@ -111,6 +111,9 @@ header button.home-link{background:#102942;cursor:pointer}
 }
 @media(max-height:560px){#sbox{flex:1 1 160px}#wx{max-height:20dvh}}
 @media(max-width:480px){header{column-gap:5px}header .home-link{font-size:12px}#eco{order:1}#traffic{order:2}#stat{order:3}#sbox{order:4}#chips{order:5}h1{font-size:15px}}
+#wxhide{flex:none;min-width:44px;min-height:44px!important;font-size:16px!important}
+#wx.min{padding:3px;overflow:visible}
+#wx.min>:not(#wxhide){display:none!important}
 </style>
 </head>
 <body>
@@ -124,6 +127,7 @@ header button.home-link{background:#102942;cursor:pointer}
 <aside id="fleet" hidden><h2 id="fleetTitle">Fleet</h2><div id="fleetList"></div></aside>
 <iframe id="vf" title="VesselFinder map" hidden></iframe>
 <div id="wx">
+  <button id="wxhide" aria-controls="wx" aria-expanded="true" aria-label="Hide layer buttons" title="Hide/show layer buttons">▾</button>
   <button id="wxb" aria-pressed="false">Precipitation radar</button>
   <button id="mtb" aria-pressed="false">Wind &amp; waves</button>
   <button id="iceb" aria-pressed="false">Ice</button><button id="iceinfo" hidden aria-controls="icec" aria-expanded="false">Ice info</button>
@@ -677,6 +681,13 @@ if(eco){ecoPoll(true);let ticks=0;setInterval(()=>{if(!document.hidden&&navigato
 else snapshot().finally(()=>{dirty=true;connect();if(ice.on)iceList()});
 }
 </script>
-<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA',e))}</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(e=>console.warn('PWA',e))}
+/* --- collapsible bottom layer panel --- */
+(()=>{const w=document.getElementById('wx'),b=document.getElementById('wxhide');
+  const set=m=>{w.classList.toggle('min',m);b.textContent=m?'☰ Layers':'▾';b.setAttribute('aria-expanded',!m);
+    b.setAttribute('aria-label',m?'Show layer buttons':'Hide layer buttons');try{localStorage.setItem('aisb-wxmin',m?'1':'0')}catch(e){}};
+  let m=false;try{m=localStorage.getItem('aisb-wxmin')==='1'}catch(e){}
+  set(m);b.onclick=()=>set(!w.classList.contains('min'))})();
+</script>
 </body>
 </html>
