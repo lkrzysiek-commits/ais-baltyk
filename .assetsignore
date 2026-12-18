@@ -1,0 +1,6 @@
+# Files that Cloudflare must not publish as part of the site.
+.github
+tests
+node_modules
+README.md
+wrangler.jsonc
