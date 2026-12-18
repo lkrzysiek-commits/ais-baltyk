@@ -140,7 +140,7 @@ header button.home-link{background:#102942;cursor:pointer}
   <span id="icec"><button id="iceclose" aria-label="Close ice information">×</button><span id="icet">Icebreakers: searching…</span><span id="iced" role="status"></span><span id="icel"></span>
     <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener">Official FMI ice chart</a><span>Informational only — not for navigation</span></span>
 </div>
-<div id="note">Informational only — not for navigation · AIS: Digitraffic / Fintraffic (CC BY 4.0), coverage mainly northern Baltic · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wind/waves: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
+<div id="note">Informational only — not for navigation · AIS: Digitraffic / Fintraffic (CC BY 4.0) · South Baltic: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>, data: <a href="https://www.aishub.net" target="_blank" rel="noopener">AISHub contributors</a>; contains information from the Open Waters AIS volunteer database (ODbL) · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wind/waves: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
 <section id="panel" aria-live="polite">
   <button id="pclose" aria-label="Close">×</button>
   <h2 id="pname"></h2>
@@ -285,7 +285,7 @@ requestAnimationFrame(loop);
 let conn='Connecting…',connOk=null;
 function setStat(n){const dot=document.getElementById('dot');
   dot.style.background=connOk===true?(Date.now()-lastMsg<30e3?'#4cd964':'#ffcc00'):connOk===false?'#ff3b30':'#999';
-  document.getElementById('st').textContent=(n!=null?n.toLocaleString('en-GB')+' vessels · ':'')+conn}
+  document.getElementById('st').textContent=(n!=null?n.toLocaleString('en-GB')+' vessels · ':'')+conn+owLabel()}
 setInterval(()=>{dirty=true},5000);
 
 /* --- click / panel --- */
@@ -382,6 +382,52 @@ function onMsg(topic,payload){
   else if(k==='metadata')setMeta(m,j);
   if(sel&&sel.mmsi===m)sel._upd=true;
 }
+
+/* --- southern & central Baltic: Open Waters AIS (free, no key) ---
+   Digitraffic above stays the main feed. This stream only adds ships; if it is down, the map keeps working on Digitraffic alone. */
+const OW_URL='https://ais.openwaters.io/v1/stream';
+const OW_BOX='53.5,9.5,59.5,24.5'; // minLat,minLon,maxLat,maxLon: 6°×15° = 90 sq°, under the 100 sq° anonymous limit
+const ow={es:null,state:'off',last:0,retry:5000,timer:null};
+function owLabel(){if(ow.state==='off')return '';
+  return ' · South Baltic: '+(ow.state==='live'?(Date.now()-ow.last<120e3?'live':'waiting…'):ow.state==='connecting'?'connecting…':'unavailable')}
+function owTime(t){if(typeof t==='string'){const v=Date.parse(t);return Number.isFinite(v)?v:0}return ms(t)}
+function owText(v){return v==null?'':String(v).replace(/@+/g,' ').trim()}
+function owNum(v,bad){const n=Number(v);return v==null||v===''||!Number.isFinite(n)||n===bad?undefined:n}
+function owEvent(raw){
+  if(typeof raw!=='string')return;count(raw.length);
+  let j;try{j=JSON.parse(raw)}catch(e){return}
+  if(!j||j.type&&j.type!=='event')return;
+  const msg=j.message||{},m=Number(j.mmsi??msg.UserID);if(!Number.isInteger(m)||m<=0)return;
+  ow.last=lastMsg=Date.now();ow.state='live';
+  const lat=Number(j.lat??msg.Latitude),lon=Number(j.lon??msg.Longitude);
+  if(/Position/i.test(j.msg_type||'')&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180)
+    setPos(m,{lat,lon,sog:owNum(msg.Sog,102.3),cog:owNum(msg.Cog,360),heading:owNum(msg.TrueHeading,511),navStat:owNum(msg.NavigationalStatus),t:owTime(j.time)||Date.now()});
+  const ra=msg.ReportA||{},rb=msg.ReportB||{},d={};
+  const name=owText(msg.Name??ra.Name);if(name)d.name=name;
+  const ty=owNum(msg.Type??rb.ShipType);if(ty>0)d.shipType=ty;
+  const cs=owText(msg.CallSign??rb.CallSign);if(cs)d.callSign=cs;
+  const imo=owNum(msg.ImoNumber);if(imo>0)d.imo=imo;
+  const dest=owText(msg.Destination);if(dest)d.destination=dest;
+  const dr=owNum(msg.MaximumStaticDraught);if(dr>0)d.draught=Math.round(dr*10);
+  const e=msg.Eta;if(e&&e.Month&&e.Day)d.eta=(e.Month<<16)|(e.Day<<11)|((e.Hour??24)<<6)|(e.Minute??60);
+  if(Object.keys(d).length)setMeta(m,d);
+  if(sel&&sel.mmsi===m)sel._upd=true;
+}
+function owConnect(){
+  clearTimeout(ow.timer);if(ow.es)ow.es.close();ow.state='connecting';dirty=true;
+  let es;try{es=new EventSource(OW_URL+'?bbox='+OW_BOX+'&snapshot=1')}catch(e){owFail();return}
+  ow.es=es;
+  const h=e=>{ow.retry=5000;owEvent(e.data)};
+  es.onmessage=h;es.addEventListener('event',h);
+  es.onopen=()=>{ow.state='live';ow.last=Date.now();dirty=true};
+  // CLOSED means an HTTP error, a blocked request or a limit: the browser will not retry by itself.
+  es.onerror=()=>{if(es.readyState===2)owFail();else{ow.state='connecting';dirty=true}};
+}
+function owFail(){if(ow.es){ow.es.close();ow.es=null}ow.state='down';dirty=true;
+  clearTimeout(ow.timer);ow.timer=setTimeout(owConnect,ow.retry);ow.retry=Math.min(ow.retry*2,300e3)}
+// Reconnect if an open stream goes silent for 10 minutes.
+setInterval(()=>{if(ow.es&&ow.state==='live'&&Date.now()-ow.last>600e3)owConnect()},60e3);
+if(!eco&&typeof EventSource==='function')owConnect();
 
 /* --- weather radar (RainViewer, free tier: past 2 h, zoom ≤7 native) --- */
 const wx={on:false,frames:[],host:'',layers:{},i:0,timer:null,op:0.7};

@@ -6,6 +6,11 @@ The Cloudflare Workers static-assets build serves the portal at / and the existi
 
 The portal is plain HTML/CSS with no third-party requests until the map or external links are opened. Existing map features and data sources remain in map.html. Its URL supports latitude, longitude and integer zoom query parameters; port links use approximate locations. The manifest launches the map directly, retaining the existing PWA identity and scope.
 
+## AIS data sources
+- Digitraffic / Fintraffic (MQTT + REST): main feed, strongest in the northern Baltic.
+- Open Waters AIS (https://openwaters.io/ais/), anonymous `/v1/stream` over Server-Sent Events, no key: adds the southern and central Baltic (box 53.5–59.5°N, 9.5–24.5°E, under the 100 sq° anonymous limit). Free for non-commercial use. If it fails, the map keeps running on Digitraffic and retries in the background. Not used in Ship Eco mode.
+- aisstream.io is not used: it stopped issuing keys and shuts down on 31 December 2026.
+
 ## Deployment and testing
 - Branch: ais-v2. Keep main unchanged.
 - Cloudflare Workers static assets, using the existing wrangler.jsonc. No Vercel or new paid services.

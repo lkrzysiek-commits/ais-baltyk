@@ -4,5 +4,7 @@
   "assets": {
     "directory": "./",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  // Required by `wrangler preview`, which Cloudflare runs for pull request builds.
+  "previews": {}
 }
