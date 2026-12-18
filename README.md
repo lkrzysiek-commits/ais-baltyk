@@ -8,7 +8,7 @@ The portal is plain HTML/CSS with no third-party requests until the map or exter
 
 ## AIS data sources
 - Digitraffic / Fintraffic (MQTT + REST): main feed, strongest in the northern Baltic.
-- Open Waters AIS (https://openwaters.io/ais/), anonymous `/v1/stream` over Server-Sent Events, no key: adds the southern and central Baltic (box 53.5–59.5°N, 9.5–24.5°E, under the 100 sq° anonymous limit). Free for non-commercial use. If it fails, the map keeps running on Digitraffic and retries in the background. Not used in Ship Eco mode.
+- Open Waters AIS (https://openwaters.io/ais/), anonymous `/v1/stream` over Server-Sent Events, no key: adds ships anywhere in Europe (and worldwide) for the area in view. Anonymous subscriptions are limited to 100 sq°, so the box follows the map (padded view, shrunk to 96 sq° when zoomed out; when a zoomed-out view includes the Baltic it uses 53.5–59.5°N, 9.5–24.5°E). It reconnects only when the view leaves the box, at most once per 8 s. Free for non-commercial use. If it fails, the map keeps running on Digitraffic and retries in the background. Not used in Ship Eco mode.
 - aisstream.io is not used: it stopped issuing keys and shuts down on 31 December 2026.
 
 ## Deployment and testing

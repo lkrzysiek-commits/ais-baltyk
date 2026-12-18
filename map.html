@@ -140,7 +140,7 @@ header button.home-link{background:#102942;cursor:pointer}
   <span id="icec"><button id="iceclose" aria-label="Close ice information">×</button><span id="icet">Icebreakers: searching…</span><span id="iced" role="status"></span><span id="icel"></span>
     <a href="https://en.ilmatieteenlaitos.fi/ice-conditions" target="_blank" rel="noopener">Official FMI ice chart</a><span>Informational only — not for navigation</span></span>
 </div>
-<div id="note">Informational only — not for navigation · AIS: Digitraffic / Fintraffic (CC BY 4.0) · South Baltic: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>, data: <a href="https://www.aishub.net" target="_blank" rel="noopener">AISHub contributors</a>; contains information from the Open Waters AIS volunteer database (ODbL) · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wind/waves: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
+<div id="note">Informational only — not for navigation · AIS: Digitraffic / Fintraffic (CC BY 4.0) · Outside Finland: <a href="https://openwaters.io/ais/" target="_blank" rel="noopener">Open Waters AIS</a>, data: <a href="https://www.aishub.net" target="_blank" rel="noopener">AISHub contributors</a>; contains information from the Open Waters AIS volunteer database (ODbL) · <a href="https://www.rainviewer.com" target="_blank" rel="noopener">Weather data by RainViewer</a> · Wind/waves: <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a></div>
 <section id="panel" aria-live="polite">
   <button id="pclose" aria-label="Close">×</button>
   <h2 id="pname"></h2>
@@ -383,13 +383,24 @@ function onMsg(topic,payload){
   if(sel&&sel.mmsi===m)sel._upd=true;
 }
 
-/* --- southern & central Baltic: Open Waters AIS (free, no key) ---
+/* --- Europe and beyond: Open Waters AIS (free, no key) for the area in view ---
    Digitraffic above stays the main feed. This stream only adds ships; if it is down, the map keeps working on Digitraffic alone. */
 const OW_URL='https://ais.openwaters.io/v1/stream';
-const OW_BOX='53.5,9.5,59.5,24.5'; // minLat,minLon,maxLat,maxLon: 6°×15° = 90 sq°, under the 100 sq° anonymous limit
-const ow={es:null,state:'off',last:0,retry:5000,timer:null};
+const OW_AREA=96;  // anonymous streams allow 100 sq° per subscription
+const OW_GAP=8000; // anonymous: at most 10 new connections a minute
+const ow={es:null,state:'off',last:0,retry:5000,timer:null,move:null,box:null,opened:0,partial:false};
+// View box [south,west,north,east], padded, shrunk around its centre to fit OW_AREA.
+function owBox(pad){const b=map.getBounds(),c=map.getCenter();
+  let h=Math.min(b.getNorth()-b.getSouth(),170)*(1+pad),w=Math.min(b.getEast()-b.getWest(),360)*(1+pad);
+  const big=h*w>OW_AREA;
+  // Zoomed out over the Baltic: keep the southern/central Baltic (Digitraffic already covers the north). 6°×15° = 90 sq°.
+  if(big&&b.contains([56.5,17]))return {box:[53.5,9.5,59.5,24.5],big};
+  if(big){const k=Math.sqrt(OW_AREA/(h*w));h*=k;w*=k}
+  const s=Math.max(-85,c.lat-h/2),n=Math.min(85,c.lat+h/2),lon=((c.lng+540)%360)-180,we=Math.max(-180,lon-w/2),ea=Math.min(180,lon+w/2);
+  return {box:[s,we,n,ea].map(v=>+v.toFixed(2)),big}}
+function owInside(a,b){return a[0]>=b[0]&&a[1]>=b[1]&&a[2]<=b[2]&&a[3]<=b[3]}
 function owLabel(){if(ow.state==='off')return '';
-  return ' · South Baltic: '+(ow.state==='live'?(Date.now()-ow.last<120e3?'live':'waiting…'):ow.state==='connecting'?'connecting…':'unavailable')}
+  return ' · Europe AIS: '+(ow.state==='live'?(Date.now()-ow.last<120e3?'live':'waiting…'):ow.state==='connecting'?'connecting…':'unavailable')+(ow.partial&&ow.state==='live'?' (zoom in for more)':'')}
 function owTime(t){if(typeof t==='string'){const v=Date.parse(t);return Number.isFinite(v)?v:0}return ms(t)}
 function owText(v){return v==null?'':String(v).replace(/@+/g,' ').trim()}
 function owNum(v,bad){const n=Number(v);return v==null||v===''||!Number.isFinite(n)||n===bad?undefined:n}
@@ -414,8 +425,11 @@ function owEvent(raw){
   if(sel&&sel.mmsi===m)sel._upd=true;
 }
 function owConnect(){
-  clearTimeout(ow.timer);if(ow.es)ow.es.close();ow.state='connecting';dirty=true;
-  let es;try{es=new EventSource(OW_URL+'?bbox='+OW_BOX+'&snapshot=1')}catch(e){owFail();return}
+  clearTimeout(ow.timer);
+  const wait=ow.opened+OW_GAP-Date.now();if(wait>0){ow.timer=setTimeout(owConnect,wait);return}
+  if(ow.es)ow.es.close();ow.state='connecting';dirty=true;ow.opened=Date.now();
+  ow.box=owBox(0.3).box;ow.partial=owBox(0).big;
+  let es;try{es=new EventSource(OW_URL+'?bbox='+ow.box.join(',')+'&snapshot=1')}catch(e){owFail();return}
   ow.es=es;
   const h=e=>{ow.retry=5000;owEvent(e.data)};
   es.onmessage=h;es.addEventListener('event',h);
@@ -427,6 +441,9 @@ function owFail(){if(ow.es){ow.es.close();ow.es=null}ow.state='down';dirty=true;
   clearTimeout(ow.timer);ow.timer=setTimeout(owConnect,ow.retry);ow.retry=Math.min(ow.retry*2,300e3)}
 // Reconnect if an open stream goes silent for 10 minutes.
 setInterval(()=>{if(ow.es&&ow.state==='live'&&Date.now()-ow.last>600e3)owConnect()},60e3);
+// Follow the map: resubscribe when the visible area leaves the subscribed box.
+map.on('moveend',()=>{if(ow.state==='off')return;clearTimeout(ow.move);
+  ow.move=setTimeout(()=>{if(!ow.box||!owInside(owBox(0).box,ow.box)){ow.retry=5000;owConnect()}},1500)});
 if(!eco&&typeof EventSource==='function')owConnect();
 
 /* --- weather radar (RainViewer, free tier: past 2 h, zoom ≤7 native) --- */
