@@ -392,7 +392,7 @@ function onMsg(topic,payload){
 const OW_URL='https://ais.openwaters.io/v1/stream';
 const OW_AREA=96;  // anonymous streams allow 100 sq° per subscription
 const OW_GAP=8000; // anonymous: at most 10 new connections a minute
-const ow={es:null,state:'off',last:0,retry:5000,timer:null,move:null,box:null,opened:0,partial:false};
+const ow={es:null,state:eco?'eco':'off',last:0,retry:5000,timer:null,move:null,box:null,opened:0,partial:false,ships:new Set(),err:''};
 // View box [south,west,north,east], padded, shrunk around its centre to fit OW_AREA.
 function owBox(pad){const b=map.getBounds(),c=map.getCenter();
   let h=Math.min(b.getNorth()-b.getSouth(),170)*(1+pad),w=Math.min(b.getEast()-b.getWest(),360)*(1+pad);
@@ -403,9 +403,15 @@ function owBox(pad){const b=map.getBounds(),c=map.getCenter();
   const s=Math.max(-85,c.lat-h/2),n=Math.min(85,c.lat+h/2),lon=((c.lng+540)%360)-180,we=Math.max(-180,lon-w/2),ea=Math.min(180,lon+w/2);
   return {box:[s,we,n,ea].map(v=>+v.toFixed(2)),big}}
 function owInside(a,b){return a[0]>=b[0]&&a[1]>=b[1]&&a[2]<=b[2]&&a[3]<=b[3]}
-function owLabel(){if(ow.state==='off')return '';
-  return ' · Europe AIS: '+(ow.state==='live'?(Date.now()-ow.last<120e3?'live':'waiting…'):ow.state==='connecting'?'connecting…':'unavailable')+(ow.partial&&ow.state==='live'?' (zoom in for more)':'')}
-function owTime(t){if(typeof t==='string'){const v=Date.parse(t);return Number.isFinite(v)?v:0}return ms(t)}
+function owLabel(){if(ow.state==='off')return '';if(ow.state==='eco')return ' · Europe AIS: off in Ship Eco';
+  const n=ow.ships.size.toLocaleString('en-GB')+' ships';
+  return ' · Europe AIS: '+(ow.state==='live'?(Date.now()-ow.last<120e3?'live, '+n:'waiting…, '+n):ow.state==='connecting'?'connecting…':'unavailable'+(ow.err?' ('+ow.err+')':''))+(ow.partial&&ow.state==='live'?' (zoom in for more)':'')}
+// Accepts ISO strings and epoch seconds, ms, µs or ns; anything unusable or in the future becomes "now".
+function owTime(t){let v=0;
+  if(typeof t==='string'&&!/^\d+(\.\d+)?$/.test(t.trim()))v=Date.parse(t);
+  else{v=Number(t);if(v>1e17)v/=1e6;else if(v>1e14)v/=1e3;else if(v>1e9&&v<1e12)v*=1000}
+  const now=Date.now();return Number.isFinite(v)&&v>1e12&&v<=now+60e3?v:now}
+const OW_POS=new Set([1,2,3,18,19,27]);
 function owText(v){return v==null?'':String(v).replace(/@+/g,' ').trim()}
 function owNum(v,bad){const n=Number(v);return v==null||v===''||!Number.isFinite(n)||n===bad?undefined:n}
 function owEvent(raw){
@@ -415,8 +421,9 @@ function owEvent(raw){
   const msg=j.message||{},m=Number(j.mmsi??msg.UserID);if(!Number.isInteger(m)||m<=0)return;
   ow.last=lastMsg=Date.now();ow.state='live';
   const lat=Number(j.lat??msg.Latitude),lon=Number(j.lon??msg.Longitude);
-  if(/Position/i.test(j.msg_type||'')&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180)
-    setPos(m,{lat,lon,sog:owNum(msg.Sog,102.3),cog:owNum(msg.Cog,360),heading:owNum(msg.TrueHeading,511),navStat:owNum(msg.NavigationalStatus),t:owTime(j.time)||Date.now()});
+  const mt=j.msg_type??msg.MessageID,isPos=/Position/i.test(String(mt))||OW_POS.has(Number(mt))||msg.Sog!=null;
+  if(isPos&&Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&!(lat===0&&lon===0)){
+    setPos(m,{lat,lon,sog:owNum(msg.Sog,102.3),cog:owNum(msg.Cog,360),heading:owNum(msg.TrueHeading,511),navStat:owNum(msg.NavigationalStatus),t:owTime(j.time)});ow.ships.add(m)}
   const ra=msg.ReportA||{},rb=msg.ReportB||{},d={};
   const name=owText(msg.Name??ra.Name);if(name)d.name=name;
   const ty=owNum(msg.Type??rb.ShipType);if(ty>0)d.shipType=ty;
@@ -441,12 +448,16 @@ function owConnect(){
   // CLOSED means an HTTP error, a blocked request or a limit: the browser will not retry by itself.
   es.onerror=()=>{if(es.readyState===2)owFail();else{ow.state='connecting';dirty=true}};
 }
-function owFail(){if(ow.es){ow.es.close();ow.es=null}ow.state='down';dirty=true;
+// EventSource hides the reason for a failure, so ask once with fetch to show it in the header.
+async function owProbe(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+  try{const r=await window.fetch(url,{signal:c.signal,cache:'no-store'});ow.err=r.ok?'':'HTTP '+r.status}
+  catch(e){ow.err=e.name==='AbortError'?'timeout':'blocked or offline'}finally{clearTimeout(t);c.abort();dirty=true}}
+function owFail(){const url=ow.es&&ow.es.url;if(ow.es){ow.es.close();ow.es=null}ow.state='down';dirty=true;if(url)owProbe(url);
   clearTimeout(ow.timer);ow.timer=setTimeout(owConnect,ow.retry);ow.retry=Math.min(ow.retry*2,300e3)}
 // Reconnect if an open stream goes silent for 10 minutes.
 setInterval(()=>{if(ow.es&&ow.state==='live'&&Date.now()-ow.last>600e3)owConnect()},60e3);
 // Follow the map: resubscribe when the visible area leaves the subscribed box.
-map.on('moveend',()=>{if(ow.state==='off')return;clearTimeout(ow.move);
+map.on('moveend',()=>{if(ow.state==='off'||ow.state==='eco')return;clearTimeout(ow.move);
   ow.move=setTimeout(()=>{if(!ow.box||!owInside(owBox(0).box,ow.box)){ow.retry=5000;owConnect()}},1500)});
 if(!eco&&typeof EventSource==='function')owConnect();
 

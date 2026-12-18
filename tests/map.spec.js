@@ -55,3 +55,27 @@ for (const eco of [false, true]) {
     expect(errors).toEqual([]);
   });
 }
+
+test('Open Waters stream adds ships outside Finland', async ({ page }) => {
+  await page.addInitScript(() => {
+    // Stub EventSource: one numeric-type report with a nanosecond timestamp, one named report in epoch seconds.
+    window.EventSource = class {
+      constructor(url) {
+        this.url = url; this.readyState = 0;
+        setTimeout(() => {
+          this.readyState = 1; this.onopen && this.onopen();
+          const frames = [
+            { type: 'welcome' },
+            { type: 'event', mmsi: 232000001, msg_type: 1, lat: 50.6, lon: 0.5, time: Date.now() * 1e6, message: { Sog: 14, Cog: 200, TrueHeading: 201 } },
+            { type: 'event', mmsi: 232000002, msg_type: 'PositionReport', lat: 50.7, lon: 0.2, time: Math.floor(Date.now() / 1000), message: { Sog: 3 } },
+          ];
+          for (const f of frames) this.onmessage && this.onmessage({ data: JSON.stringify(f) });
+        }, 0);
+      }
+      addEventListener() {} close() { this.readyState = 2; }
+    };
+  });
+  const { errors } = await openMap(page, { eco: false });
+  await expect(page.locator('#st')).toContainText('Europe AIS: live, 2 ships', { timeout: 10_000 });
+  expect(errors).toEqual([]);
+});
