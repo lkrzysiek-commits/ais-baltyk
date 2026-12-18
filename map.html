@@ -24,6 +24,8 @@ h1{font:600 20px/1.1 Outfit,sans-serif;margin:0;white-space:nowrap}.home-link{co
 #res{position:absolute;top:100%;left:0;right:0;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 6px 20px #0004;margin-top:4px;max-height:50vh;overflow:auto;display:none}
 #res button{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;font:14px Inter,sans-serif;cursor:pointer;color:inherit}
 #res button:hover,#res button:focus{background:#eef4f7}
+#res .rinfo{color:var(--mut);font-size:13px;cursor:default}
+#res a{display:block;padding:10px 12px;font:14px Inter,sans-serif;color:inherit}
 #chips{display:flex;flex-wrap:wrap;gap:6px;width:100%}
 .chip{border:1px solid #ffffff55;background:none;color:#fff;border-radius:99px;padding:4px 10px 4px 8px;font:13px Inter,sans-serif;cursor:pointer;min-height:30px}
 .chip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
@@ -265,7 +267,7 @@ map.on('move zoom viewreset resize',()=>dirty=true);
 map.on('moveend',()=>{try{const c=map.getCenter();localStorage.setItem('aisb-view',JSON.stringify({c:[c.lat,c.lng],z:map.getZoom()}))}catch(e){}});
 map.on('dragstart',()=>{document.getElementById('follow').checked=false});
 
-function visible(s,now){return s.lat!=null&&now-s.t<STALE&&on[catOf(s.type).k]}
+function visible(s,now){return s.lat!=null&&(now-s.t<STALE||s===sel)&&on[catOf(s.type).k]}
 function angle(s){if(s.heading!=null&&s.heading<360)return s.heading;if(s.cog!=null&&s.cog<360&&s.sog>0.5)return s.cog;return null}
 function ahead(s,min){const d=s.sog*min/60,a=s.cog*Math.PI/180;
   return[s.lat+d*Math.cos(a)/60,s.lon+d*Math.sin(a)/(60*Math.cos(s.lat*Math.PI/180))]}
@@ -316,7 +318,7 @@ function select(s){if(s&&compact.matches)setFleet(false);sel=s;
 document.getElementById('pclose').onclick=()=>select(null);
 function fmtEta(e){if(e==null)return null;const mo=(e>>16)&15,d=(e>>11)&31,h=(e>>6)&31,mi=e&63;
   if(!mo||!d||h>23||mi>59)return null;return String(d).padStart(2,'0')+'.'+String(mo).padStart(2,'0')+' '+String(h).padStart(2,'0')+':'+String(mi).padStart(2,'0')+' UTC'}
-function ago(t){const s=Math.round((Date.now()-t)/1000);return s<60?s+' s ago':s<3600?Math.round(s/60)+' min ago':Math.round(s/3600)+' h ago'}
+function ago(t){const s=Math.round((Date.now()-t)/1000);return s<60?s+' s ago':s<3600?Math.round(s/60)+' min ago':s<172800?Math.round(s/3600)+' h ago':Math.round(s/86400)+' days ago'}
 function fillPanel(){const s=sel;if(!s)return;
   speedGraph(s);
   document.getElementById('pname').textContent=s.name||'MMSI '+s.mmsi;
@@ -341,14 +343,44 @@ for(const c of CATS){const b=document.createElement('button');b.className='chip'
   chips.append(b)}
 
 /* --- search --- */
+// Ships already on the map are listed at once. Open Waters AIS is then asked for the name or MMSI
+// worldwide (free, no key), so a ship outside the map view or far from the Baltic is found too.
 const q=document.getElementById('q'),res=document.getElementById('res');
-function search(){const v=q.value.trim().toUpperCase();res.replaceChildren();if(v.length<2){res.style.display='none';return}
+const SEARCH_URL='https://ais.openwaters.io/v1/vessels';
+const srch={timer:null,ctl:null,v:''};
+function resRow(text,click){const b=document.createElement('button');b.textContent=text;if(click)b.onclick=click;else b.disabled=true;res.append(b);return b}
+function goTo(s){res.style.display='none';q.value=s.name||s.mmsi;map.setView([s.lat,s.lon],Math.max(map.getZoom(),11));select(s)}
+function search(){const v=q.value.trim().toUpperCase();res.replaceChildren();clearTimeout(srch.timer);if(srch.ctl)srch.ctl.abort();srch.v=v;
+  if(v.length<2){res.style.display='none';return}
   const out=[];for(const s of ships.values()){if(s.lat==null)continue;
     if(String(s.mmsi).startsWith(v)||(s.name&&s.name.toUpperCase().includes(v)))out.push(s);if(out.length>=12)break}
-  for(const s of out){const b=document.createElement('button');b.textContent=(s.name||'—')+' · '+s.mmsi+' · '+typeName(s.type);
-    b.onclick=()=>{res.style.display='none';q.value=s.name||s.mmsi;map.setView([s.lat,s.lon],Math.max(map.getZoom(),11));select(s)};res.append(b)}
-  if(!out.length){const b=document.createElement('button');b.textContent='No results';b.disabled=true;res.append(b)}
-  res.style.display='block'}
+  for(const s of out)resRow((s.name||'—')+' · '+s.mmsi+' · '+typeName(s.type),()=>goTo(s));
+  const wait=resRow('Searching worldwide…');wait.className='rinfo';
+  res.style.display='block';
+  srch.timer=setTimeout(()=>searchWorld(v,new Set(out.map(s=>s.mmsi)),wait),400)}
+async function searchWorld(v,shown,wait){const ctl=new AbortController();srch.ctl=ctl;const t=setTimeout(()=>ctl.abort(),10000);
+  let feats=null,err='';
+  try{const r=await window.fetch(SEARCH_URL+'?'+new URLSearchParams({q:v}),{signal:ctl.signal});
+    if(r.ok){const j=await r.json();feats=Array.isArray(j&&j.features)?j.features:[]}else err=r.status===429?'too many searches, try again in a minute':'HTTP '+r.status}
+  catch(e){if(srch.v!==v)return;err=e.name==='AbortError'?'timeout':'offline or blocked'}
+  finally{clearTimeout(t)}
+  if(srch.v!==v)return;
+  wait.remove();let n=0;
+  for(const f of feats||[]){const s=owFeature(f);if(!s||shown.has(s.mmsi))continue;shown.add(s.mmsi);n++;
+    const p=f.properties||{},where=owText(typeof p.near==='object'&&p.near?p.near.name:p.near);
+    resRow((s.name||'—')+' · '+s.mmsi+(where?' · '+where:'')+' · '+ago(s.t),()=>goTo(s))}
+  if(err){const i=resRow('Worldwide search unavailable ('+err+')');i.className='rinfo'}
+  else if(!n&&!shown.size){const i=resRow('No results. The ship may be out of range of free AIS receivers.');i.className='rinfo'}
+  if(!shown.size||err){const a=document.createElement('a');a.href='https://www.vesselfinder.com/vessels?name='+encodeURIComponent(v);
+    a.target='_blank';a.rel='noopener';a.textContent='Search “'+v+'” on VesselFinder ↗';res.append(a)}
+}
+// A GeoJSON Feature from Open Waters AIS search → ship on the map (last known position, however old).
+function owFeature(f){const p=f&&f.properties||{},m=Number(p.mmsi??(f&&f.id));if(!Number.isInteger(m)||m<=0)return null;
+  const c=f.geometry&&f.geometry.coordinates;if(!Array.isArray(c))return null;
+  const lon=Number(c[0]),lat=Number(c[1]);if(!Number.isFinite(lat)||!Number.isFinite(lon)||Math.abs(lat)>90||Math.abs(lon)>180)return null;
+  const d={},name=owText(p.name),ty=owNum(p.type);if(name)d.name=name;if(ty>0)d.shipType=ty;if(Object.keys(d).length)setMeta(m,d);
+  setPos(m,{lat,lon,sog:owNum(p.sog,102.3),cog:owNum(p.cog,360),heading:owNum(p.heading,511),navStat:owNum(p.nav_status),t:owTime(p.seen)});
+  const s=ships.get(m);return s&&s.lat!=null?s:null}
 q.addEventListener('input',search);
 q.addEventListener('keydown',e=>{if(e.key==='Enter'){const f=res.querySelector('button:not([disabled])');if(f)f.click()}if(e.key==='Escape'){res.style.display='none'}});
 document.addEventListener('click',e=>{if(!document.getElementById('sbox').contains(e.target))res.style.display='none'});

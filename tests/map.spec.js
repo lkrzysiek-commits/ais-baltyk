@@ -80,3 +80,38 @@ for (const eco of [false, true]) test(`Open Waters adds ships outside Finland (S
   await expect(page.locator('#st')).toContainText(eco ? 'Europe AIS: Eco, 2 ships' : 'Europe AIS: live, 2 ships', { timeout: 10_000 });
   expect(errors).toEqual([]);
 });
+
+test('search finds a ship anywhere through Open Waters AIS and shows it', async ({ page }) => {
+  const { errors } = await openMap(page, { eco: false });
+  const queries = [];
+  // Registered after openMap, so it runs before the catch-all route there.
+  await page.route('https://ais.openwaters.io/v1/vessels?*', route => {
+    queries.push(new URL(route.request().url()).searchParams.get('q'));
+    route.fulfill({ contentType: 'application/json', headers: { 'Access-Control-Allow-Origin': '*' }, body: JSON.stringify({
+      type: 'FeatureCollection',
+      features: [{ type: 'Feature', id: 224000123, geometry: { type: 'Point', coordinates: [-0.45, 39.42] },
+        properties: { mmsi: 224000123, kind: 'vessel', name: 'TEST STAR', type: 70, sog: 0.1, cog: 12, heading: 511, nav_status: 1,
+          seen: new Date(Date.now() - 5 * 3600e3).toISOString(), near: 'Valencia' } }],
+    }) });
+  });
+  await page.fill('#q', 'test st');
+  const hit = page.locator('#res button', { hasText: 'TEST STAR' });
+  await expect(hit).toContainText('224000123 · Valencia · 5 h ago');
+  expect(queries).toEqual(['TEST ST']);
+  await hit.click();
+  await expect(page.locator('#panel')).toBeVisible();
+  await expect(page.locator('#pname')).toHaveText('TEST STAR');
+  await expect(page.locator('#pdl')).toContainText('39.4200°, -0.4500°');
+  // The map moved there: the saved view is centred on the ship.
+  const v = await page.evaluate(() => JSON.parse(localStorage.getItem('aisb-view')));
+  expect(v.c[0]).toBeCloseTo(39.42, 2); expect(v.c[1]).toBeCloseTo(-0.45, 2);
+  expect(errors).toEqual([]);
+});
+
+test('search says so when the worldwide lookup fails and offers VesselFinder', async ({ page }) => {
+  const { errors } = await openMap(page, { eco: false });
+  await page.fill('#q', 'nowhere');
+  await expect(page.locator('#res')).toContainText('Worldwide search unavailable');
+  await expect(page.locator('#res a')).toHaveAttribute('href', /vesselfinder\.com\/vessels\?name=NOWHERE/);
+  expect(errors).toEqual([]);
+});
