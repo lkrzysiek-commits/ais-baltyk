@@ -1,9 +1,259 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ais-baltyk.l-krzysiek.workers.dev/</loc></url>
-  <url><loc>https://ais-baltyk.l-krzysiek.workers.dev/map</loc></url>
-  <url><loc>https://ais-baltyk.l-krzysiek.workers.dev/ports</loc></url>
-  <url><loc>https://ais-baltyk.l-krzysiek.workers.dev/weather</loc></url>
-  <url><loc>https://ais-baltyk.l-krzysiek.workers.dev/ice</loc></url>
-  <url><loc>https://ais-baltyk.l-krzysiek.workers.dev/about</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/gdansk</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdansk"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdansk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdansk"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdansk</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdansk"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdansk"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdansk"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/gdynia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdynia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdynia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdynia"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdynia</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdynia"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdynia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/gdynia"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/szczecin</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/szczecin"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/szczecin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/szczecin"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/szczecin</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/szczecin"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/szczecin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/szczecin"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/swinoujscie</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/swinoujscie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/swinoujscie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/swinoujscie"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/swinoujscie</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/swinoujscie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/swinoujscie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/swinoujscie"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/kolobrzeg</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/kolobrzeg"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/kolobrzeg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/kolobrzeg"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/kolobrzeg</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/kolobrzeg"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/kolobrzeg"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/kolobrzeg"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/elblag</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/elblag"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/elblag"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/elblag"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/elblag</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/elblag"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/elblag"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/elblag"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/ustka</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/ustka"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ustka"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/ustka"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ustka</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/ustka"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ustka"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/ustka"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/wladyslawowo</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/wladyslawowo"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/wladyslawowo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/wladyslawowo"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/wladyslawowo</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/wladyslawowo"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/wladyslawowo"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/wladyslawowo"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/hel</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/hel"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/hel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/hel"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/hel</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/hel"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/hel"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/hel"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/helsinki</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/helsinki"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/helsinki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/helsinki"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/helsinki</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/helsinki"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/helsinki"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/helsinki"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/tallinn</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/tallinn"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/tallinn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/tallinn"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/tallinn</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/tallinn"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/tallinn"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/tallinn"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/riga</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/riga"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ryga"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/riga"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ryga</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/riga"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ryga"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/riga"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ports/klaipeda</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/klaipeda"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/klajpeda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/klaipeda"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/klajpeda</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/klaipeda"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/klajpeda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ports/klaipeda"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/weather</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/weather"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/pogoda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/weather"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/pogoda</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/weather"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/pogoda"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/weather"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/ice</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ice"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/lod"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ice"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/lod</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/ice"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/lod"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/ice"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/about</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/about"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/o-projekcie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/about"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/pl/o-projekcie</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ais-baltyk.l-krzysiek.workers.dev/about"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://ais-baltyk.l-krzysiek.workers.dev/pl/o-projekcie"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://ais-baltyk.l-krzysiek.workers.dev/about"/>
+  </url>
+  <url>
+    <loc>https://ais-baltyk.l-krzysiek.workers.dev/map</loc>
+    <lastmod>2026-12-18</lastmod>
+  </url>
 </urlset>

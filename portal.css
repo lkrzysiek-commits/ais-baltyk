@@ -103,3 +103,33 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
   .cards,.cards.two{grid-template-columns:1fr;gap:14px}.card{padding:22px}
   .page-intro{padding:44px 0 20px}.footer-inner{gap:14px}.actions .button{flex:1 1 auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* Language switch, breadcrumbs, port lists, FAQ (added for the PL/EN version) */
+.header-tools{display:flex;align-items:center;gap:8px;flex:none}
+.lang-switch{display:grid;place-items:center;min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-decoration:none}
+.lang-switch:hover{border-color:var(--muted)}
+.crumbs{padding-top:28px}.crumbs+.page-intro{padding-top:28px}
+.crumbs ol{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px;font-size:.88rem;color:var(--muted);width:min(1080px,calc(100% - 48px))}
+.crumbs li+li::before{content:"›";margin-right:8px}
+.crumbs a{color:var(--muted)}
+.page-intro .actions{margin-top:28px}
+.port-list{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.port-list li{border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex}
+.port-list a{flex:1;display:flex;flex-direction:column;padding:14px 18px;text-decoration:none;font-weight:600;color:var(--text);min-height:44px}
+.port-list li{position:relative}.port-list span{position:absolute;left:18px;bottom:10px;font-size:.82rem;color:var(--muted);pointer-events:none}
+.port-list a{padding-bottom:32px}
+.port-list li:hover{border-color:var(--muted)}
+.port-links{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 18px}
+.port-links a{display:inline-flex;min-height:44px;align-items:center}
+.facts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 32px}
+.facts-grid div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.facts-grid dt{font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.facts-grid dd{margin:2px 0 0;font-weight:600}
+.readable>h2{margin-top:36px}.readable>h2:first-child{margin-top:0}
+.faq{border-bottom:1px solid var(--line);padding:4px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.faq p{color:var(--muted);padding:0 0 14px}
+.footer-data{flex-basis:100%;margin:0}
+@media(max-width:650px){.facts-grid{grid-template-columns:1fr}.crumbs ol{width:calc(100% - 36px)}}
+.footer-inner .footer-data a{display:inline;margin:0}
+@media(max-width:650px){.port-list{grid-template-columns:repeat(2,minmax(0,1fr))}}

@@ -6,7 +6,7 @@
 <title>Baltic AIS Map – Ship Tracking &amp; Marine Weather</title>
 <meta name="description" content="Open the Baltic AIS interactive ship map with available vessel positions, Ship Eco mode, marine weather and winter navigation information.">
 <link rel="canonical" href="https://ais-baltyk.l-krzysiek.workers.dev/map">
-<meta property="og:type" content="website"><meta property="og:site_name" content="Baltic AIS"><meta property="og:title" content="Baltic AIS Map – Ship Tracking &amp; Marine Weather"><meta property="og:description" content="Interactive ship tracking and maritime information for the Baltic region."><meta property="og:url" content="https://ais-baltyk.l-krzysiek.workers.dev/map">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Baltic AIS"><meta property="og:title" content="Baltic AIS Map – Ship Tracking &amp; Marine Weather"><meta property="og:description" content="Interactive ship tracking and maritime information for the Baltic region."><meta property="og:url" content="https://ais-baltyk.l-krzysiek.workers.dev/map"><meta property="og:image" content="https://ais-baltyk.l-krzysiek.workers.dev/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#faf8f5"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
@@ -135,11 +135,12 @@ body.night #fleet,body.night #panel,body.night #wx,body.night #res{box-shadow:0 
 </head>
 <body>
 <header>
-  <h1>Baltic AIS</h1><a class="home-link" href="./" aria-label="Baltic AIS portal home">← Home</a><button class="home-link" id="fleetToggle" aria-controls="fleet" aria-expanded="false">Fleet</button><button class="home-link" id="nightToggle">Night</button><button class="chip" id="eco" aria-pressed="false">Ship Eco</button><span id="traffic" title="Session estimate: decoded API JSON and incoming MQTT bytes only; excludes maps, iframe and overhead">API/MQTT: 0 kB</span>
+  <h1>Baltic AIS</h1><a class="home-link" id="homeLink" href="./" aria-label="Baltic AIS portal home">← Home</a><button class="home-link" id="fleetToggle" aria-controls="fleet" aria-expanded="false">Fleet</button><button class="home-link" id="nightToggle">Night</button><button class="chip" id="eco" aria-pressed="false">Ship Eco</button><span id="traffic" title="Session estimate: decoded API JSON and incoming MQTT bytes only; excludes maps, iframe and overhead">API/MQTT: 0 kB</span>
   <span id="stat"><span id="dot"></span><span id="st">Connecting…</span></span>
   <div id="sbox"><input id="q" type="search" placeholder="Search: name or MMSI" autocomplete="off" aria-label="Search vessel"><div id="res" role="listbox"></div></div>
   <div id="chips"></div>
 </header>
+<script>try{if(localStorage.getItem('aisb-lang')==='pl'){var h=document.getElementById('homeLink');h.href='/pl/';h.textContent='← Start';h.setAttribute('aria-label','Strona główna Baltic AIS')}}catch(e){}</script>
 <div id="map"></div>
 <aside id="fleet" hidden><h2 id="fleetTitle">Fleet</h2><div id="fleetList"></div></aside>
 <iframe id="vf" title="VesselFinder map" hidden></iframe>
