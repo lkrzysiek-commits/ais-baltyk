@@ -56,7 +56,7 @@ for (const eco of [false, true]) {
   });
 }
 
-test('Open Waters stream adds ships outside Finland', async ({ page }) => {
+for (const eco of [false, true]) test(`Open Waters adds ships outside Finland (Ship Eco ${eco ? 'on' : 'off'})`, async ({ page }) => {
   await page.addInitScript(() => {
     // Stub EventSource: one numeric-type report with a nanosecond timestamp, one named report in epoch seconds.
     window.EventSource = class {
@@ -75,7 +75,8 @@ test('Open Waters stream adds ships outside Finland', async ({ page }) => {
       addEventListener() {} close() { this.readyState = 2; }
     };
   });
-  const { errors } = await openMap(page, { eco: false });
-  await expect(page.locator('#st')).toContainText('Europe AIS: live, 2 ships', { timeout: 10_000 });
+  const { errors } = await openMap(page, { eco });
+  // In Eco the snapshot is taken and the stream closed after 3 quiet seconds.
+  await expect(page.locator('#st')).toContainText(eco ? 'Europe AIS: Eco, 2 ships' : 'Europe AIS: live, 2 ships', { timeout: 10_000 });
   expect(errors).toEqual([]);
 });

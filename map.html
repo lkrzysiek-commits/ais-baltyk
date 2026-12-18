@@ -392,7 +392,8 @@ function onMsg(topic,payload){
 const OW_URL='https://ais.openwaters.io/v1/stream';
 const OW_AREA=96;  // anonymous streams allow 100 sq° per subscription
 const OW_GAP=8000; // anonymous: at most 10 new connections a minute
-const ow={es:null,state:eco?'eco':'off',last:0,retry:5000,timer:null,move:null,box:null,opened:0,partial:false,ships:new Set(),err:''};
+const OW_ECO=60e3; // Ship Eco: a short snapshot of the area once a minute instead of a constant stream
+const ow={es:null,state:'off',quiet:null,cap:null,last:0,retry:5000,timer:null,move:null,box:null,opened:0,partial:false,ships:new Set(),err:''};
 // View box [south,west,north,east], padded, shrunk around its centre to fit OW_AREA.
 function owBox(pad){const b=map.getBounds(),c=map.getCenter();
   let h=Math.min(b.getNorth()-b.getSouth(),170)*(1+pad),w=Math.min(b.getEast()-b.getWest(),360)*(1+pad);
@@ -403,8 +404,8 @@ function owBox(pad){const b=map.getBounds(),c=map.getCenter();
   const s=Math.max(-85,c.lat-h/2),n=Math.min(85,c.lat+h/2),lon=((c.lng+540)%360)-180,we=Math.max(-180,lon-w/2),ea=Math.min(180,lon+w/2);
   return {box:[s,we,n,ea].map(v=>+v.toFixed(2)),big}}
 function owInside(a,b){return a[0]>=b[0]&&a[1]>=b[1]&&a[2]<=b[2]&&a[3]<=b[3]}
-function owLabel(){if(ow.state==='off')return '';if(ow.state==='eco')return ' · Europe AIS: off in Ship Eco';
-  const n=ow.ships.size.toLocaleString('en-GB')+' ships';
+function owLabel(){if(ow.state==='off')return '';
+  const n=ow.ships.size.toLocaleString('en-GB')+' ships';if(ow.state==='snap')return ' · Europe AIS: Eco, '+n+', updates every 60 s'+(ow.partial?' (zoom in for more)':'');
   return ' · Europe AIS: '+(ow.state==='live'?(Date.now()-ow.last<120e3?'live, '+n:'waiting…, '+n):ow.state==='connecting'?'connecting…':'unavailable'+(ow.err?' ('+ow.err+')':''))+(ow.partial&&ow.state==='live'?' (zoom in for more)':'')}
 // Accepts ISO strings and epoch seconds, ms, µs or ns; anything unusable or in the future becomes "now".
 function owTime(t){let v=0;
@@ -442,24 +443,29 @@ function owConnect(){
   ow.box=owBox(0.3).box;ow.partial=owBox(0).big;
   let es;try{es=new EventSource(OW_URL+'?bbox='+ow.box.join(',')+'&snapshot=1')}catch(e){owFail();return}
   ow.es=es;
-  const h=e=>{ow.retry=5000;owEvent(e.data)};
+  const h=e=>{ow.retry=5000;owEvent(e.data);if(eco){clearTimeout(ow.quiet);ow.quiet=setTimeout(owSnapDone,3000)}};
+  if(eco){clearTimeout(ow.cap);ow.cap=setTimeout(owSnapDone,12000)}
   es.onmessage=h;es.addEventListener('event',h);
   es.onopen=()=>{ow.state='live';ow.last=Date.now();dirty=true};
   // CLOSED means an HTTP error, a blocked request or a limit: the browser will not retry by itself.
   es.onerror=()=>{if(es.readyState===2)owFail();else{ow.state='connecting';dirty=true}};
 }
+// Ship Eco: close the stream once the snapshot burst has gone quiet (or after 12 s), then wait a minute.
+function owSnapDone(){clearTimeout(ow.quiet);clearTimeout(ow.cap);if(!ow.es)return;ow.es.close();ow.es=null;
+  ow.state='snap';dirty=true;clearTimeout(ow.timer);ow.timer=setTimeout(owEcoNext,OW_ECO)}
+function owEcoNext(){if(document.hidden||!navigator.onLine){ow.timer=setTimeout(owEcoNext,OW_ECO);return}owConnect()}
 // EventSource hides the reason for a failure, so ask once with fetch to show it in the header.
 async function owProbe(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
   try{const r=await window.fetch(url,{signal:c.signal,cache:'no-store'});ow.err=r.ok?'':'HTTP '+r.status}
   catch(e){ow.err=e.name==='AbortError'?'timeout':'blocked or offline'}finally{clearTimeout(t);c.abort();dirty=true}}
-function owFail(){const url=ow.es&&ow.es.url;if(ow.es){ow.es.close();ow.es=null}ow.state='down';dirty=true;if(url)owProbe(url);
+function owFail(){clearTimeout(ow.quiet);clearTimeout(ow.cap);const url=ow.es&&ow.es.url;if(ow.es){ow.es.close();ow.es=null}ow.state='down';dirty=true;if(url)owProbe(url);
   clearTimeout(ow.timer);ow.timer=setTimeout(owConnect,ow.retry);ow.retry=Math.min(ow.retry*2,300e3)}
 // Reconnect if an open stream goes silent for 10 minutes.
 setInterval(()=>{if(ow.es&&ow.state==='live'&&Date.now()-ow.last>600e3)owConnect()},60e3);
 // Follow the map: resubscribe when the visible area leaves the subscribed box.
-map.on('moveend',()=>{if(ow.state==='off'||ow.state==='eco')return;clearTimeout(ow.move);
-  ow.move=setTimeout(()=>{if(!ow.box||!owInside(owBox(0).box,ow.box)){ow.retry=5000;owConnect()}},1500)});
-if(!eco&&typeof EventSource==='function')owConnect();
+map.on('moveend',()=>{if(ow.state==='off')return;clearTimeout(ow.move);
+  ow.move=setTimeout(()=>{if(!ow.box||!owInside(owBox(0).box,ow.box)){ow.retry=5000;owConnect()}},eco?5000:1500)});
+if(typeof EventSource==='function')owConnect();
 
 /* --- weather radar (RainViewer, free tier: past 2 h, zoom ≤7 native) --- */
 const wx={on:false,frames:[],host:'',layers:{},i:0,timer:null,op:0.7};
