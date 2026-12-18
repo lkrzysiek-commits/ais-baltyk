@@ -115,3 +115,12 @@ test('search says so when the worldwide lookup fails and offers VesselFinder', a
   await expect(page.locator('#res a')).toHaveAttribute('href', /vesselfinder\.com\/vessels\?name=NOWHERE/);
   expect(errors).toEqual([]);
 });
+
+test('a 9-digit MMSI the free feeds miss opens the VesselFinder map on that ship', async ({ page }) => {
+  const { errors } = await openMap(page, { eco: false });
+  await page.fill('#q', '224000123');
+  await page.locator('#res button', { hasText: 'Show MMSI 224000123 on the VesselFinder map' }).click();
+  await expect(page.locator('#vf')).toBeVisible();
+  await expect(page.locator('#vf')).toHaveAttribute('src', 'vf.html?mmsi=224000123');
+  expect(errors).toEqual([]);
+});
