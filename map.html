@@ -7,7 +7,7 @@
 <meta name="description" content="Open the Baltic AIS interactive ship map with available vessel positions, Ship Eco mode, marine weather and winter navigation information.">
 <link rel="canonical" href="https://ais-baltyk.l-krzysiek.workers.dev/map">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Baltic AIS"><meta property="og:title" content="Baltic AIS Map – Ship Tracking &amp; Marine Weather"><meta property="og:description" content="Interactive ship tracking and maritime information for the Baltic region."><meta property="og:url" content="https://ais-baltyk.l-krzysiek.workers.dev/map">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0b3a4a"><link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#faf8f5"><link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -114,6 +114,21 @@ header button.home-link{background:#102942;cursor:pointer}
 #wxhide{flex:none;min-width:44px;min-height:44px!important;font-size:16px!important}
 #wx.min{padding:3px;overflow:visible}
 #wx.min>:not(#wxhide){display:none!important}
+/* Light, warm day theme (default) and night theme; shares the aisb-night key with the portal (theme.js) */
+:root{--card:#fffdfa;--ink:#1d1d1f;--mut:#6e6a64;--edge:#e9e4dc;--sea:#1e5a6b;--glow:#b8693a;--barbg:#faf8f5eb;--barink:#1d1d1f;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+body.night{--card:#182026;--ink:#ece8e1;--mut:#a29c94;--edge:#29323a;--sea:#8fcbdb;--glow:#e0a173;--barbg:#11161aeb;--barink:#ece8e1}
+header{background:var(--barbg);color:var(--barink);border-bottom:1px solid var(--edge);box-shadow:0 2px 16px #2b211812;-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px)}
+h1,#panel h2{font-family:var(--serif);font-weight:500;letter-spacing:-.01em}
+h1:before{color:var(--sea)}
+.home-link,header button.home-link,.chip{color:var(--barink);border:1px solid var(--edge);background:var(--card);border-radius:999px}
+.home-link:focus-visible{outline-color:var(--sea)}
+#fleetToggle[aria-expanded=true],#eco[aria-pressed=true],#wx button[aria-pressed=true]{background:var(--sea);color:var(--card);border-color:var(--sea)}
+#q{border-radius:999px;padding:8px 16px}
+#wx button{border-radius:999px}
+#fleet,#panel,#wx,#res{border-radius:18px;box-shadow:0 1px 2px #2b211808,0 10px 30px #2b211818}
+#note{border-radius:10px;box-shadow:none}
+#map{background:#d4e6e8}.night #map{background:#0d1a22}
+body.night #fleet,body.night #panel,body.night #wx,body.night #res{box-shadow:0 1px 2px #0006,0 10px 30px #0005}
 </style>
 </head>
 <body>
@@ -698,9 +713,10 @@ function applyNight(active){
   document.body.classList.toggle('night',active);
   nightButton.setAttribute('aria-label',active?'Switch to day mode':'Switch to night mode');
   nightButton.textContent=active?'☀ Day':'☾ Night';
+  const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=active?'#11161a':'#faf8f5';
 }
-let night=true;
-try{night=localStorage.getItem('aisb-night')!=='0'}catch{}
+let night=false;
+try{night=localStorage.getItem('aisb-night')==='1'}catch{}
 applyNight(night);
 nightButton.onclick=()=>{
   night=!night;applyNight(night);
