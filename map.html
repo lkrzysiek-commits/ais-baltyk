@@ -371,8 +371,10 @@ async function searchWorld(v,shown,wait){const ctl=new AbortController();srch.ct
     resRow((s.name||'—')+' · '+s.mmsi+(where?' · '+where:'')+' · '+ago(s.t),()=>goTo(s))}
   if(err){const i=resRow('Worldwide search unavailable ('+err+')');i.className='rinfo'}
   else if(!n&&!shown.size){const i=resRow('No results. The ship may be out of range of free AIS receivers.');i.className='rinfo'}
+  // Free receivers miss many ships (e.g. off Spain); VesselFinder's free map can still show one by MMSI.
+  if(/^\d{9}$/.test(v)){const b=resRow('Show MMSI '+v+' on the VesselFinder map ↗',()=>{res.style.display='none';vfShow(true,v)});b.className='rvf'}
   if(!shown.size||err){const a=document.createElement('a');a.href='https://www.vesselfinder.com/vessels?name='+encodeURIComponent(v);
-    a.target='_blank';a.rel='noopener';a.textContent='Search “'+v+'” on VesselFinder ↗';res.append(a)}
+    a.target='_blank';a.rel='noopener';a.textContent='Find “'+v+'” on VesselFinder (gives the MMSI) ↗';res.append(a)}
 }
 // A GeoJSON Feature from Open Waters AIS search → ship on the map (last known position, however old).
 function owFeature(f){const p=f&&f.properties||{},m=Number(p.mmsi??(f&&f.id));if(!Number.isInteger(m)||m<=0)return null;
@@ -549,9 +551,10 @@ try{if(!eco&&localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
 /* --- full Baltic via VesselFinder free embed --- */
 const vfb=document.getElementById('vfb'),vf=document.getElementById('vf');
 function vfTop(){vf.style.top=document.querySelector('header').offsetHeight+'px';vf.style.height=(innerHeight-document.querySelector('header').offsetHeight)+'px'}
-vfb.onclick=()=>{const o=vf.hidden;vfb.setAttribute('aria-pressed',o);if(o){setFleet(false);select(null)}fleetButton.disabled=o;
-  if(o){const c=map.getCenter();vfTop();vf.src='vf.html?lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3)+'&z='+Math.min(Math.max(map.getZoom(),3),17);vf.hidden=false}
-  else{vf.hidden=true;vf.src='about:blank'}};
+function vfShow(o,mmsi){vfb.setAttribute('aria-pressed',o);if(o){setFleet(false);select(null)}fleetButton.disabled=o;
+  if(o){const c=map.getCenter();vfTop();vf.src='vf.html?'+(mmsi?'mmsi='+mmsi:'lat='+c.lat.toFixed(3)+'&lon='+c.lng.toFixed(3)+'&z='+Math.min(Math.max(map.getZoom(),3),17));vf.hidden=false}
+  else{vf.hidden=true;vf.src='about:blank'}}
+vfb.onclick=()=>vfShow(vf.hidden);
 addEventListener('resize',()=>{if(!vf.hidden)vfTop()});
 
 

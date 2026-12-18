@@ -9,7 +9,7 @@
 </head>
 <body>
 <script>
-  // Free VesselFinder map config (URL params: ?lat=&lon=&z=)
+  // Free VesselFinder map config (URL params: ?lat=&lon=&z= or ?mmsi=)
   var p=new URLSearchParams(location.search);
   var width="100%";
   var height=String(window.innerHeight||600);
@@ -17,6 +17,8 @@
   var longitude=p.get('lon')||"16.5";
   var zoom=p.get('z')||"7";
   var names=true;
+  // ?mmsi= centres the map on one vessel wherever it is (VesselFinder's own worldwide coverage).
+  if(/^\d{9}$/.test(p.get('mmsi')||'')){var mmsi=p.get('mmsi');var show_track=true;}
   document.write('<script src="https://www.vesselfinder.com/aismap.js"><\/script>');
 </script>
 </body>
