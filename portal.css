@@ -133,3 +133,20 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
 @media(max-width:650px){.facts-grid{grid-template-columns:1fr}.crumbs ol{width:calc(100% - 36px)}}
 .footer-inner .footer-data a{display:inline;margin:0}
 @media(max-width:650px){.port-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Weather page: live conditions (weather-now.js) */
+.wx-now{min-height:120px}
+.wx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.wx-card{border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:var(--surface);box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-width:0}
+.wx-card h3{font-size:1.15rem}
+.wx-sky{color:var(--muted);font-size:.9rem;min-height:1.4em}
+.wx-wind{font-size:1.5rem;display:flex;align-items:center;gap:8px}
+.wx-wind strong{font-weight:600}
+.wx-arrow{display:inline-block;color:var(--accent);font-size:1.3rem;line-height:1}
+.wx-card dl{display:flex;flex-wrap:wrap;gap:4px 18px;margin:2px 0 6px;font-size:.9rem}
+.wx-card dt{color:var(--muted);display:inline}.wx-card dd{display:inline;margin:0 0 0 5px;font-weight:600}
+.wx-status,.wx-updated{color:var(--muted);font-size:.9rem}
+.wx-updated{margin-top:12px}
+.wx-actions{margin-top:20px}
+@media (max-width:900px){.wx-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.wx-grid{grid-template-columns:1fr}}
