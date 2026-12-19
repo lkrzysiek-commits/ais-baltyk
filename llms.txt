@@ -1,0 +1,64 @@
+# Baltic AIS
+
+> Baltic AIS is a free, non-commercial live ship tracking map for the Baltic Sea, in English and Polish. It shows AIS vessel positions (search by ship name or MMSI), Baltic port guides, ferries from Poland to Sweden, marine weather layers and sea ice. No account is needed. It is for information only, not for navigation.
+
+Key facts:
+- Ship data comes from Fintraffic Digitraffic (best in the northern Baltic, CC BY 4.0), the Open Waters AIS stream (rest of the Baltic and Europe, ODbL) and an optional VesselFinder map. AIS data can be delayed or incomplete.
+- The map works on iPhone (Safari: Share → Add to Home Screen) and has a low-data Ship Eco mode for slow internet on board.
+- The map URL takes a position: https://ais-baltyk.l-krzysiek.workers.dev/map?lat=54.53&lon=18.55&z=11 opens the map on Gdynia.
+- Author: Krzysiek, a private project. Source code: https://github.com/lkrzysiek-commits/ais-baltyk
+- Last updated: 2026-12-19
+
+## Main pages
+- [Home (English)](https://ais-baltyk.l-krzysiek.workers.dev/): what the site does, FAQ
+- [Live AIS ship map](https://ais-baltyk.l-krzysiek.workers.dev/map): interactive map, needs JavaScript
+- [Baltic Sea ports](https://ais-baltyk.l-krzysiek.workers.dev/ports): list of ports with UN/LOCODEs and map links
+- [Ferries from Poland to Sweden](https://ais-baltyk.l-krzysiek.workers.dev/ferries): routes, operators, crossing times and ships
+- [Marine weather](https://ais-baltyk.l-krzysiek.workers.dev/weather): wind, waves and precipitation radar layers
+- [Sea ice and icebreakers](https://ais-baltyk.l-krzysiek.workers.dev/ice): winter navigation information
+- [About and data sources](https://ais-baltyk.l-krzysiek.workers.dev/about): author, data sources, coverage, Ship Eco mode
+
+## Ferries from Poland (checked December 2026)
+- Passenger ferries sail from Gdańsk to Nynäshamn near Stockholm (Sweden) with POLSCA Baltic Ferries (Polferries), about 18 h; to Karlshamn (Sweden) with POLSCA Baltic Ferries, about 13 h. Ships on these routes include Copernicus, Nova Star, Skania, Wawel. Checked December 2026; the operator has the current timetable.
+- Passenger ferries sail from Gdynia to Karlskrona (Sweden) with Stena Line, about 10–11 h. Ships on these routes include Stena Ebba, Stena Estelle, Stena Spirit. Checked December 2026; the operator has the current timetable.
+- Passenger ferries sail from Świnoujście to Ystad (Sweden) with POLSCA Baltic Ferries (Unity Line, Polferries), about 7–7.5 h; to Trelleborg (Sweden) with TT-Line, about 6–7 h; to Malmö (Sweden) with Finnlines, about 9 h. Ships on these routes include Finnfellow, Finnpartner, Finntrader, Mazovia, Polonia, Skania, Varsovia. Checked December 2026; the operator has the current timetable.
+- Exact departure times change with the season; the operators publish current timetables.
+
+## Port pages
+- [Gdańsk port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/gdansk): Gdańsk is one of the largest ports on the Baltic Sea. On the AIS map you can see container ships heading to the Northern Port, tankers, bulk carriers and ships at anchor in the Gulf of Gdańsk.
+- [Gdynia port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/gdynia): Gdynia is a container, ferry and passenger port. On the map you will see ferries to Sweden, container ships, tugs and Polish Navy vessels.
+- [Szczecin port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/szczecin): Szczecin lies about 65 km from the open sea. Ships reach it across the Szczecin Lagoon along the fairway from Świnoujście, which is easy to follow on the AIS map.
+- [Świnoujście port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/swinoujscie): Świnoujście is the gateway to the Szczecin Lagoon. On the AIS map you will see ferries to Sweden, LNG carriers bound for the gas terminal and ships heading up the fairway to Szczecin.
+- [Kołobrzeg port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/kolobrzeg): Kołobrzeg is a commercial, fishing, passenger and yacht port. On the AIS map you will see fishing boats, excursion ships and yachts.
+- [Elbląg port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/elblag): Elbląg lies on the Elbląg river near the Vistula Lagoon. On the AIS map you can follow vessels on the lagoon and through the Vistula Spit canal.
+- [Ustka port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/ustka): Ustka is a small fishing and tourist port at the mouth of the Słupia river. On the AIS map you will mostly see fishing boats, excursion ships and yachts.
+- [Władysławowo port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/wladyslawowo): Władysławowo is one of the largest fishing ports in Poland, at the base of the Hel Peninsula. On the AIS map you can watch fishing boats heading out to sea.
+- [Hel port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/hel): Hel lies at the tip of the Hel Peninsula. On the AIS map you will see fishing boats, yachts, water trams from Gdynia and Gdańsk, and ships entering the Gulf of Gdańsk.
+- [Helsinki port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/helsinki): Helsinki is one of the busiest passenger ports in the world. AIS data from Finland's Digitraffic is very complete here, so the map shows almost every ferry and tug.
+- [Tallinn port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/tallinn): Tallinn is Estonia's main port. On the AIS map you will see ferries to Helsinki and Stockholm and cargo ships bound for Muuga Harbour.
+- [Riga port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/riga): The Port of Riga stretches along the Daugava river by the Gulf of Riga. On the AIS map you can watch ships sailing up the river and ferries to Stockholm.
+- [Klaipėda port: live ships](https://ais-baltyk.l-krzysiek.workers.dev/ports/klaipeda): Klaipėda is Lithuania's only seaport, at the entrance to the Curonian Lagoon. On the AIS map you will see ferries to Germany and Sweden and cargo ships.
+
+## Polska wersja (Polish)
+- [Statki na Bałtyku na żywo – strona główna](https://ais-baltyk.l-krzysiek.workers.dev/pl/)
+- [Porty Bałtyku](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty)
+- [Promy z Polski do Szwecji](https://ais-baltyk.l-krzysiek.workers.dev/pl/promy)
+- [Pogoda na Bałtyku](https://ais-baltyk.l-krzysiek.workers.dev/pl/pogoda)
+- [Lód na Bałtyku](https://ais-baltyk.l-krzysiek.workers.dev/pl/lod)
+- [O projekcie](https://ais-baltyk.l-krzysiek.workers.dev/pl/o-projekcie)
+- [Statki w porcie Gdańsk na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdansk)
+- [Statki w porcie Gdynia na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/gdynia)
+- [Statki w porcie Szczecin na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/szczecin)
+- [Statki w porcie Świnoujście na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/swinoujscie)
+- [Statki w porcie Kołobrzeg na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/kolobrzeg)
+- [Statki w porcie Elbląg na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/elblag)
+- [Statki w porcie Ustka na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ustka)
+- [Statki w porcie Władysławowo na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/wladyslawowo)
+- [Statki w porcie Hel na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/hel)
+- [Statki w porcie Helsinki na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/helsinki)
+- [Statki w porcie Tallinn na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/tallinn)
+- [Statki w porcie Ryga na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/ryga)
+- [Statki w porcie Kłajpeda na żywo](https://ais-baltyk.l-krzysiek.workers.dev/pl/porty/klajpeda)
+
+## Optional
+- [Sitemap](https://ais-baltyk.l-krzysiek.workers.dev/sitemap.xml)

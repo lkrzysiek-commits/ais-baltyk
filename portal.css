@@ -133,3 +133,13 @@ footer{border-top:1px solid var(--line);padding:36px 0 44px;color:var(--muted);f
 @media(max-width:650px){.facts-grid{grid-template-columns:1fr}.crumbs ol{width:calc(100% - 36px)}}
 .footer-inner .footer-data a{display:inline;margin:0}
 @media(max-width:650px){.port-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Ferry tables become one card per route on a phone */
+@media (max-width:640px){
+.ferry-table table,.ferry-table tbody,.ferry-table caption{display:block;width:100%;min-width:0}
+.ferry-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ferry-table tr{display:block;padding:12px 0;border-top:1px solid var(--line)}
+.ferry-table th[scope=row],.ferry-table td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;overflow-wrap:anywhere;border:0;padding:3px 18px}
+.ferry-table th[scope=row]::before,.ferry-table td::before{content:attr(data-label);color:var(--muted);font-weight:400;font-size:.88rem}
+.ferry-table th[scope=row]{font-size:1.05rem}
+.ferry-table a{white-space:normal;display:inline}
+}

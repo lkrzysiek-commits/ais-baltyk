@@ -143,3 +143,45 @@ PORTS = [
    "A floating LNG terminal called Independence is moored in the port.",
    "Ferries sail from Klaipėda to Kiel, Sassnitz and Karlshamn."]),
 ]
+
+# Passenger ferries from Polish ports (plus the busiest Helsinki routes), for the
+# ferry pages (/ferries, /pl/promy) and the FAQ on port pages.
+# Checked December 2026 with operators and ferry aggregators. Timetables change
+# by season, so we only give typical crossing times, never departure hours.
+# do_pl is the Polish "to" form ("do Karlskrony"). "ships" lists vessels the operator names for the route; leave it empty if unsure.
+FERRY_CHECKED_PL = "grudzień 2026"
+FERRY_CHECKED_EN = "December 2026"
+
+FERRIES = [
+ dict(port="gdynia", to_pl="Karlskrona", do_pl="do Karlskrony", to_en="Karlskrona", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="Stena Line", url="https://www.stenaline.pl/", hours_pl="ok. 10–11 h", hours_en="about 10–11 h",
+  freq_pl="zwykle 2 rejsy dziennie w każdą stronę (dzienny i nocny)",
+  freq_en="usually 2 sailings a day each way (day and night)",
+  ships=["Stena Ebba", "Stena Estelle", "Stena Spirit"]),
+ dict(port="gdansk", to_pl="Nynäshamn pod Sztokholmem", do_pl="do Nynäshamn pod Sztokholmem", to_en="Nynäshamn near Stockholm", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="POLSCA Baltic Ferries (Polferries)", url="https://www.polferries.pl/", hours_pl="ok. 18 h", hours_en="about 18 h",
+  freq_pl="kilka rejsów w tygodniu, wieczorem z Gdańska", freq_en="several sailings a week, leaving Gdańsk in the evening",
+  ships=["Nova Star", "Wawel"]),
+ dict(port="gdansk", to_pl="Karlshamn", do_pl="do Karlshamn", to_en="Karlshamn", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="POLSCA Baltic Ferries", url="https://www.polferries.pl/", hours_pl="ok. 13 h", hours_en="about 13 h",
+  freq_pl="nowa linia od 2026, do 6 rejsów w tygodniu, nocą", freq_en="new route in 2026, up to 6 sailings a week, overnight",
+  ships=["Copernicus", "Skania"]),
+ dict(port="swinoujscie", to_pl="Ystad", do_pl="do Ystad", to_en="Ystad", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="POLSCA Baltic Ferries (Unity Line, Polferries)", url="https://www.unityline.pl/", hours_pl="ok. 7–7,5 h", hours_en="about 7–7.5 h",
+  freq_pl="około 2 rejsy dziennie w każdą stronę", freq_en="about 2 sailings a day each way",
+  ships=["Polonia", "Skania", "Mazovia", "Varsovia"]),
+ dict(port="swinoujscie", to_pl="Trelleborg", do_pl="do Trelleborga", to_en="Trelleborg", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="TT-Line", url="https://ttline.com/en/poland-ferries", hours_pl="ok. 6–7 h", hours_en="about 6–7 h",
+  freq_pl="do 2 rejsów dziennie, zależnie od sezonu", freq_en="up to 2 sailings a day, depending on the season",
+  ships=[]),
+ dict(port="swinoujscie", to_pl="Malmö", do_pl="do Malmö", to_en="Malmö", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="Finnlines", url="https://www.finnlines.com/routes/swinoujscie-malmo/", hours_pl="ok. 9 h", hours_en="about 9 h",
+  freq_pl="codziennie, nocny rejs ze Świnoujścia", freq_en="daily, overnight from Świnoujście",
+  ships=["Finnpartner", "Finntrader", "Finnfellow"]),
+ dict(port="helsinki", to_pl="Tallinn", do_pl="do Tallinna", to_en="Tallinn", to_country_pl="Estonia", to_country_en="Estonia",
+  operator="Tallink Silja, Viking Line, Eckerö Line", url="https://www.portofhelsinki.fi/en/passengers", hours_pl="ok. 2–2,5 h", hours_en="about 2–2.5 h",
+  freq_pl="wiele rejsów dziennie", freq_en="many sailings a day", ships=[]),
+ dict(port="helsinki", to_pl="Sztokholm", do_pl="do Sztokholmu", to_en="Stockholm", to_country_pl="Szwecja", to_country_en="Sweden",
+  operator="Tallink Silja, Viking Line", url="https://www.portofhelsinki.fi/en/passengers", hours_pl="ok. 16–17 h (rejs nocny)", hours_en="about 16–17 h (overnight)",
+  freq_pl="codziennie", freq_en="daily", ships=[]),
+]
