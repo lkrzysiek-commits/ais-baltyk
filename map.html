@@ -548,6 +548,8 @@ wxs.oninput=()=>{play(false);show(+wxs.value)};
 wxo.oninput=()=>{wx.op=wxo.value/100;show(wx.i)};
 setInterval(()=>{if(wx.on&&!document.hidden)wxLoad()},(eco?15:5)*60e3);
 try{if(!eco&&localStorage.getItem('aisb-wx')==='1')wxb.click()}catch(e){}
+// /map?layer=radar (Weather page button) turns the radar on for this visit.
+if(portalParams.get('layer')==='radar'&&!wx.on)wxb.click();
 
 /* --- full Baltic via VesselFinder free embed --- */
 const vfb=document.getElementById('vfb'),vf=document.getElementById('vf');
@@ -669,6 +671,8 @@ mtb.onclick=()=>{met.on=!met.on;mtb.setAttribute('aria-pressed',met.on);mtc.styl
 mts.oninput=()=>{met.h=+mts.value;metLabel();dirty=true};
 setInterval(()=>{met.cache.clear();if(met.on&&!document.hidden)metFetch()},(eco?120:60)*60e3);
 try{if(!eco&&localStorage.getItem('aisb-met')==='1')mtb.click()}catch(e){}
+// /map?layer=wind (Weather page buttons) turns wind & waves on for this visit.
+if(portalParams.get('layer')==='wind'&&!met.on)mtb.click();
 
 /* ================= ICE & ICEBREAKERS ================= */
 const IB=new Set(['POLARIS','URHO','SISU','OTSO','KONTIO','VOIMA','FENNICA','NORDICA','ATLE','FREJ','YMER','ODEN','ALE','IDUN','VIDAR VIKING','TOR VIKING','BALDER VIKING','TARMO','BOTNICA','SUURTOLL','EVA-316','MERIKARHU','THETIS','PANDA','ZEUS','HEROS','APU','JASKARI','SEILI','LOUHI']);
