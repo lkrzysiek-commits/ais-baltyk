@@ -2,7 +2,8 @@
 """Builds the static portal pages in English and Polish.
 
 Run from the repository root:  python3 tools/build_pages.py
-It rewrites the portal HTML files, the port pages and sitemap.xml.
+It rewrites the portal HTML files, the port pages, the ferry pages,
+sitemap.xml, robots.txt and llms.txt (the summary for AI assistants).
 map.html, vf.html and offline.html are not touched.
 
 To move the site to your own domain later, change BASE below and run the
@@ -15,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from ports_data import PORTS  # noqa: E402
+from ports_data import PORTS, FERRIES, FERRY_CHECKED_PL, FERRY_CHECKED_EN  # noqa: E402
 
 BASE = "https://ais-baltyk.l-krzysiek.workers.dev"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -34,7 +35,7 @@ T = {
                   '<a href="https://openwaters.io/ais/">Open Waters AIS</a> (ODbL) and '
                   '<a href="https://www.vesselfinder.com/">VesselFinder</a>.',
         disclaimer="For informational use only. Not for navigation.",
-        crumbs="Breadcrumb",
+        crumbs="Breadcrumb", updated="Updated", ferries=("/ferries", "Ferries from Poland"),
     ),
     "pl": dict(
         brand_tag="Darmowa mapa statków na Bałtyku.",
@@ -47,7 +48,7 @@ T = {
                   '<a href="https://openwaters.io/ais/">Open Waters AIS</a> (ODbL) i '
                   '<a href="https://www.vesselfinder.com/">VesselFinder</a>.',
         disclaimer="Tylko do celów informacyjnych. Nie do nawigacji.",
-        crumbs="Ścieżka",
+        crumbs="Ścieżka", updated="Aktualizacja", ferries=("/pl/promy", "Promy z Polski"),
     ),
 }
 
@@ -71,7 +72,11 @@ def page(*, lang, path, alt, title, desc, current, body, jsonld=(), og_type="web
     nav = "".join(
         f'<a href="{href}"{" aria-current=\"page\"" if key == current else ""}>{label}</a>'
         for key, href, label in t["nav"])
-    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n' for j in jsonld)
+    webpage = {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url,
+               "name": html.unescape(title), "description": html.unescape(desc), "inLanguage": lang,
+               "dateModified": TODAY, "isPartOf": {"@id": BASE + "/#website"}}
+    ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>\n'
+                 for j in [webpage, *jsonld])
     doc = f"""<!doctype html>
 <html lang="{lang}">
 <head>
@@ -103,7 +108,7 @@ def page(*, lang, path, alt, title, desc, current, body, jsonld=(), og_type="web
 <a href="#content" class="skip">{t['skip']}</a>
 <header class="site-header"><div class="wrap header-inner"><a class="brand" href="{t['nav'][0][1]}"><img src="/icon.svg" width="34" height="34" alt="">Baltic AIS</a><nav aria-label="{t['menu']}">{nav}</nav><div class="header-tools"><a class="lang-switch" href="{alt}" hreflang="{other}" lang="{other}" aria-label="{t['switch_label']}"><span aria-hidden="true">{other.upper()}</span></a><button id="themeToggle" class="theme-toggle" type="button" aria-label="{t['night']}">☾</button></div></div></header>
 <main id="content">{body}</main>
-<footer><div class="wrap footer-inner"><div><strong>Baltic AIS</strong><p>{t['brand_tag']}</p></div><div><a href="{t['nav'][5][1]}">{t['foot_sources']}</a><a href="{GITHUB}">{t['foot_gh']}</a><a href="{alt}" hreflang="{other}" lang="{other}">{t['switch']}</a></div><p class="footer-data">{t['foot_data']}</p><p class="disclaimer">{t['disclaimer']}</p></div></footer>
+<footer><div class="wrap footer-inner"><div><strong>Baltic AIS</strong><p>{t['brand_tag']}</p></div><div><a href="{t['nav'][5][1]}">{t['foot_sources']}</a><a href="{t['ferries'][0]}">{t['ferries'][1]}</a><a href="{GITHUB}">{t['foot_gh']}</a><a href="{alt}" hreflang="{other}" lang="{other}">{t['switch']}</a></div><p class="footer-data">{t['foot_data']}</p><p class="disclaimer">{t['disclaimer']} {t['updated']}: <time datetime="{TODAY}">{TODAY}</time>.</p></div></footer>
 </body>
 </html>
 """
@@ -160,9 +165,116 @@ def port_cards(lang):
     return f'<ul class="port-list">{"".join(out)}</ul>'
 
 
-WEBSITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "name": "Baltic AIS", "url": BASE + "/",
+WEBSITE_LD = {"@context": "https://schema.org", "@type": "WebSite", "@id": BASE + "/#website",
+              "name": "Baltic AIS", "url": BASE + "/",
               "inLanguage": ["en", "pl"],
               "description": "Free AIS ship tracking, marine weather and ice information for the Baltic Sea."}
+
+
+# ---------------------------------------------------------------- ferries
+PORT_BY_SLUG = {p["slug"]: p for p in PORTS}
+# Polish locative forms for "z Gdyni", "ze Świnoujścia" in FAQ answers.
+TO_PL = {"helsinki": "do Helsinek"}
+FROM_PL = {"gdynia": "z Gdyni", "gdansk": "z Gdańska", "swinoujscie": "ze Świnoujścia", "helsinki": "z Helsinek",
+           "tallinn": "z Tallinna"}
+
+
+def ferries_for(p):
+    """Routes from this port, plus routes that end here (shown in the reverse direction)."""
+    out = [f for f in FERRIES if f["port"] == p["slug"]]
+    for f in FERRIES:
+        if f["to_en"] == p["name_en"]:
+            o = PORT_BY_SLUG[f["port"]]
+            out.append(dict(f, to_pl=o["name_pl"], to_en=o["name_en"], to_country_pl=o["country_pl"], do_pl=TO_PL[o["slug"]],
+                            to_country_en=o["country_en"]))
+    return out
+
+
+def ferry_answer(p, lang, routes):
+    """One short answer naming every route from a port, for FAQ and llms.txt."""
+    if lang == "pl":
+        parts = [f'{r["do_pl"]} ({r["to_country_pl"]}) – {r["operator"]}, {r["hours_pl"]}' for r in routes]
+        ships = sorted({s for r in routes for s in r["ships"]})
+        frm = FROM_PL.get(p["slug"], "z portu " + p["name_pl"])
+        a = f'{frm[0].upper() + frm[1:]} pływają promy pasażerskie ' + "; ".join(parts) + "."
+        if ships:
+            a += " Na tych liniach pływają m.in. statki: " + ", ".join(ships) + "."
+        return a + f" Stan na {FERRY_CHECKED_PL}; aktualny rozkład podaje armator."
+    parts = [f'to {r["to_en"]} ({r["to_country_en"]}) with {r["operator"]}, {r["hours_en"]}' for r in routes]
+    ships = sorted({s for r in routes for s in r["ships"]})
+    a = f'Passenger ferries sail from {p["name_en"]} ' + "; ".join(parts) + "."
+    if ships:
+        a += " Ships on these routes include " + ", ".join(ships) + "."
+    return a + f" Checked {FERRY_CHECKED_EN}; the operator has the current timetable."
+
+
+def ferry_table(lang, routes, show_from=True):
+    """Ferry routes as a table (cards on a phone). show_from=False on a port page, where the port is known."""
+    pl = lang == "pl"
+    head = ["Dokąd", "Armator", "Czas rejsu", "Jak często", "Statki"] if pl else ["To", "Operator", "Crossing", "How often", "Ships"]
+    if show_from:
+        head.insert(0, "Z portu" if pl else "From")
+    rows = []
+    for r in routes:
+        o = PORT_BY_SLUG[r["port"]]
+        to = f'{r["to_pl"]}, {r["to_country_pl"]}' if pl else f'{r["to_en"]}, {r["to_country_en"]}'
+        vals = [to, f'<a href="{r["url"]}" rel="noopener">{e(r["operator"])}</a>',
+                r["hours_pl"] if pl else r["hours_en"], r["freq_pl"] if pl else r["freq_en"], ", ".join(r["ships"]) or "–"]
+        if show_from:
+            vals.insert(0, f'<a href="/pl/porty/{o["slug"]}">{o["name_pl"]}</a>' if pl else f'<a href="/ports/{slug_en(o)}">{o["name_en"]}</a>')
+        cells = [f'<th scope="row" data-label="{head[0]}">{vals[0]}</th>'] + \
+                [f'<td data-label="{h}">{v}</td>' for h, v in zip(head[1:], vals[1:])]
+        rows.append("<tr>" + "".join(cells) + "</tr>")
+    cap = "Promy pasażerskie" if pl else "Passenger ferries"
+    th = "".join(f'<th scope="col">{h}</th>' for h in head)
+    return f'<div class="table-wrap ferry-table"><table><caption>{cap}</caption><thead><tr>{th}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+
+
+POLISH_FERRY_PORTS = [p for p in PORTS if p["cc"] == "PL" and any(f["port"] == p["slug"] for f in FERRIES)]
+
+
+def ferry_pages():
+    routes = [f for f in FERRIES if PORT_BY_SLUG[f["port"]]["cc"] == "PL"]
+    for lang in ("pl", "en"):
+        pl = lang == "pl"
+        qas = [(f'Jaki prom płynie {FROM_PL[p["slug"]]}?' if pl else f'Which ferries sail from {p["name_en"]}?',
+                ferry_answer(p, lang, [f for f in routes if f["port"] == p["slug"]])) for p in POLISH_FERRY_PORTS]
+        if pl:
+            qas += [
+                ("Ile płynie prom z Polski do Szwecji?", "Najkrócej płynie się ze Świnoujścia: do Trelleborga ok. 6–7 h, do Ystad ok. 7–7,5 h. Z Gdyni do Karlskrony to ok. 10–11 h, a z Gdańska do Nynäshamn pod Sztokholmem ok. 18 h."),
+                ("Jak sprawdzić, gdzie jest teraz mój prom?", "Otwórz mapę Baltic AIS i wpisz nazwę promu, np. Stena Spirit albo Polonia, w wyszukiwarkę na górze mapy. Zobaczysz jego pozycję, prędkość i port docelowy z sygnału AIS. Mapa jest darmowa i nie wymaga konta."),
+                ("Czy rozkład promów na tej stronie jest aktualny?", f"Podajemy typowy czas rejsu i częstotliwość (stan na {FERRY_CHECKED_PL}). Dokładne godziny odpłynięć zmieniają się sezonowo, więc przed podróżą sprawdź rozkład u armatora."),
+            ]
+        else:
+            qas += [
+                ("How long is the ferry from Poland to Sweden?", "The shortest crossings leave Świnoujście: about 6–7 hours to Trelleborg and 7–7.5 hours to Ystad. Gdynia to Karlskrona takes about 10–11 hours, and Gdańsk to Nynäshamn near Stockholm about 18 hours."),
+                ("How can I see where my ferry is right now?", "Open the Baltic AIS map and type the ferry's name, for example Stena Spirit or Polonia, into the search box at the top. You will see its AIS position, speed and destination. The map is free and needs no account."),
+                ("Is the ferry timetable on this page up to date?", f"We give typical crossing times and frequency, checked in {FERRY_CHECKED_EN}. Exact departure times change with the season, so check the operator's timetable before you travel."),
+            ]
+        if pl:
+            intro = ("Z Polski do Szwecji pływają promy z trzech portów: z Gdyni do Karlskrony (Stena Line), z Gdańska do Nynäshamn i Karlshamn (POLSCA Baltic Ferries) "
+                     "oraz ze Świnoujścia do Ystad, Trelleborga i Malmö (POLSCA, TT-Line, Finnlines). Rejs trwa od ok. 6 do 18 godzin.")
+            how = f"""<h2>Jak zobaczyć prom na mapie na żywo</h2><ol class="steps"><li><a href="/map">Otwórz mapę AIS</a>.</li><li>Wpisz nazwę promu, np. <strong>Stena Spirit</strong>, <strong>Polonia</strong> albo <strong>Nova Star</strong>, w wyszukiwarkę na górze mapy.</li><li>Stuknij prom, żeby zobaczyć prędkość, kurs i port docelowy.</li></ol><p>Promy przy porcie zobaczysz też na stronach portów: <a href="/pl/porty/gdynia">Gdynia</a>, <a href="/pl/porty/gdansk">Gdańsk</a>, <a href="/pl/porty/swinoujscie">Świnoujście</a>.</p>"""
+            body = f"""<section class="page-intro"><div class="wrap"><h1>Promy z Polski do Szwecji – trasy, czas rejsu i statki</h1><p class="lead">{intro}</p><div class="actions"><a class="button" href="/map">Zobacz promy na mapie <span aria-hidden="true">→</span></a></div></div></section>
+<section class="wrap section">{ferry_table("pl", routes)}<p class="small">Stan na {FERRY_CHECKED_PL}. Podajemy typowy czas rejsu, nie godziny odpłynięć. Aktualny rozkład i bilety: strona armatora (link w tabeli).</p></section>
+<section class="wrap section readable">{how}<h2>Najczęstsze pytania o promy</h2>{faq_html(qas)}<div class="notice"><strong>Tylko informacyjnie</strong><p>Rozkłady promów zmieniają się sezonowo, a dane AIS mogą być opóźnione. Przed podróżą sprawdź rozkład u armatora.</p></div></section>"""
+            c_html, c_ld = crumbs("pl", [("Start", "/pl/"), ("Promy z Polski", "/pl/promy")])
+            page(lang="pl", path="/pl/promy", alt="/ferries", current="ports",
+                 title="Promy z Polski do Szwecji – Gdynia, Gdańsk, Świnoujście | Baltic AIS",
+                 desc="Jaki prom płynie z Gdyni, Gdańska i Świnoujścia? Trasy do Szwecji, armatorzy, czas rejsu, statki na liniach i promy na żywo na mapie AIS.",
+                 body=c_html + body, jsonld=[c_ld, faq_ld(qas)])
+        else:
+            intro = ("Ferries from Poland to Sweden leave from three ports: Gdynia to Karlskrona (Stena Line), Gdańsk to Nynäshamn and Karlshamn (POLSCA Baltic Ferries), "
+                     "and Świnoujście to Ystad, Trelleborg and Malmö (POLSCA, TT-Line, Finnlines). Crossings take about 6 to 18 hours.")
+            how = f"""<h2>How to see a ferry live on the map</h2><ol class="steps"><li><a href="/map">Open the AIS map</a>.</li><li>Type the ferry's name, for example <strong>Stena Spirit</strong>, <strong>Polonia</strong> or <strong>Nova Star</strong>, into the search box at the top.</li><li>Tap the ferry to see its speed, course and destination.</li></ol><p>Port pages also show ferries near the port: <a href="/ports/gdynia">Gdynia</a>, <a href="/ports/gdansk">Gdańsk</a>, <a href="/ports/swinoujscie">Świnoujście</a>.</p>"""
+            body = f"""<section class="page-intro"><div class="wrap"><h1>Ferries from Poland to Sweden – routes, crossing times and ships</h1><p class="lead">{intro}</p><div class="actions"><a class="button" href="/map">See ferries on the map <span aria-hidden="true">→</span></a></div></div></section>
+<section class="wrap section">{ferry_table("en", routes)}<p class="small">Checked {FERRY_CHECKED_EN}. We show typical crossing times, not departure hours. Current timetables and tickets: the operator's website (linked in the table).</p></section>
+<section class="wrap section readable">{how}<h2>Ferry questions</h2>{faq_html(qas)}<div class="notice"><strong>For information only</strong><p>Ferry timetables change with the season and AIS data can be delayed. Check the operator's timetable before you travel.</p></div></section>"""
+            c_html, c_ld = crumbs("en", [("Home", "/"), ("Ferries from Poland", "/ferries")])
+            page(lang="en", path="/ferries", alt="/pl/promy", current="ports",
+                 title="Ferries from Poland to Sweden – Gdynia, Gdańsk, Świnoujście | Baltic AIS",
+                 desc="Which ferry sails from Gdynia, Gdańsk or Świnoujście? Routes to Sweden, operators, crossing times, ships on each route and live ferry positions on the AIS map.",
+                 body=c_html + body, jsonld=[c_ld, faq_ld(qas)])
 
 
 # ---------------------------------------------------------------- home pages
@@ -172,10 +284,12 @@ def home_en():
         ("Where does the ship data come from?", "From Fintraffic Digitraffic (strongest in the northern Baltic), the Open Waters AIS stream (the rest of the Baltic and Europe) and an optional VesselFinder map."),
         ("Why can't I see a ship?", "AIS coverage depends on receiving stations. A ship may be out of range, have its transponder off, or its data may be delayed."),
         ("Can I use Baltic AIS for navigation?", "No. It is an informational tool, not an approved navigation system."),
+        ("Which ferries sail from Poland to Sweden?", "Gdynia to Karlskrona (Stena Line), Gdańsk to Nynäshamn and Karlshamn (POLSCA Baltic Ferries), and Świnoujście to Ystad, Trelleborg and Malmö (POLSCA, TT-Line, Finnlines). Crossings take about 6 to 18 hours."),
     ]
     body = f"""<section class="hero"><div class="wrap hero-grid"><div><h1>The Baltic Sea.<br>In one place.</h1><p class="lead">Follow ship traffic live, explore marine weather and check winter navigation information with Baltic AIS, a free map that works well on a phone.</p><div class="actions"><a class="button" href="/map">Open AIS map <span aria-hidden="true">→</span></a><a class="button secondary" href="/ports">Explore ports</a></div><p class="hero-note">Free access · No account required · Ship Eco mode</p></div><aside class="hero-panel"><h2>Designed for life at sea</h2><dl><div><dt>Ship tracking</dt><dd>Search by vessel name or MMSI</dd></div><div><dt>Ship Eco mode</dt><dd>Fewer AIS updates on limited internet</dd></div><div><dt>Data coverage</dt><dd>Northern Baltic from Digitraffic, the rest from Open Waters AIS</dd></div></dl><a href="/about">Understand the data <span aria-hidden="true">→</span></a></aside></div></section>
 <section class="wrap section"><h2>Explore the Baltic region</h2><div class="cards"><article class="card"><h3>Ship tracking</h3><p>See vessel positions, ship details and movement on the interactive map.</p><a class="text-link" href="/map">Open ship map <span aria-hidden="true">→</span></a></article><article class="card"><h3>Baltic ports</h3><p>Port guides with facts, webcams and a direct link to ships in the port area.</p><a class="text-link" href="/ports">Browse ports <span aria-hidden="true">→</span></a></article><article class="card"><h3>Marine weather</h3><p>Precipitation radar, forecast wind and wave layers in the map.</p><a class="text-link" href="/weather">View weather guide <span aria-hidden="true">→</span></a></article><article class="card"><h3>Sea ice &amp; icebreakers</h3><p>Winter navigation data and links to official ice charts.</p><a class="text-link" href="/ice">View ice information <span aria-hidden="true">→</span></a></article></div></section>
 <section class="wrap section"><h2>Live ships in Baltic ports</h2>{port_cards('en')}</section>
+<section class="wrap section readable"><h2>Ferries from Poland</h2><p>Ferries to Sweden sail from Gdynia, Gdańsk and Świnoujście. See every route with its operator, crossing time and ships, then follow your ferry live on the map.</p><a class="text-link" href="/ferries">Ferries from Poland <span aria-hidden="true">→</span></a></section>
 <section class="wrap section split"><div><h2>Less data on board</h2><p>Turn on Ship Eco mode in the map to get regional AIS snapshots once a minute instead of a continuous stream. Weather layers refresh less often too, and the map shows an estimated data counter.</p><a class="text-link" href="/about#eco">Read about Ship Eco mode →</a></div><div><h2>Keep the map on your phone</h2><p>On iPhone, open the AIS map in Safari and use Share → Add to Home Screen. On a compatible Mac, use Safari's Add to Dock. You still need an internet connection for current data.</p><a class="text-link" href="/map">Open the web app →</a></div></section>
 <section class="wrap section readable"><h2>Questions</h2>{faq_html(qas)}</section>
 <section class="wrap section notice"><strong>Coverage &amp; safety</strong><p>AIS reports are not a complete traffic picture. Third-party data can be delayed, unavailable or inaccurate. Baltic AIS is an informational tool, not an approved navigation system.</p></section>"""
@@ -192,11 +306,13 @@ def home_pl():
         ("Dlaczego nie widzę jakiegoś statku?", "Zasięg AIS zależy od stacji odbiorczych. Statek może być poza zasięgiem, mieć wyłączony nadajnik albo jego dane mogą być opóźnione."),
         ("Czy mogę używać Baltic AIS do nawigacji?", "Nie. To narzędzie informacyjne, a nie zatwierdzony system nawigacyjny."),
         ("Jak dodać mapę do ekranu iPhone'a?", "Otwórz mapę w Safari, stuknij Udostępnij i wybierz Do ekranu początkowego."),
+        ("Jakie promy pływają z Polski do Szwecji?", "Z Gdyni do Karlskrony (Stena Line), z Gdańska do Nynäshamn i Karlshamn (POLSCA Baltic Ferries) oraz ze Świnoujścia do Ystad, Trelleborga i Malmö (POLSCA, TT-Line, Finnlines). Rejs trwa od ok. 6 do 18 godzin."),
     ]
     body = f"""<section class="hero"><div class="wrap hero-grid"><div><h1>Statki na Bałtyku na żywo</h1><p class="lead">Baltic AIS to darmowa mapa statków na Bałtyku. Zobacz, gdzie teraz płyną promy, kontenerowce i tankowce, sprawdź pogodę na morzu i sytuację lodową. Działa wygodnie na telefonie.</p><div class="actions"><a class="button" href="/map">Otwórz mapę statków <span aria-hidden="true">→</span></a><a class="button secondary" href="/pl/porty">Zobacz porty</a></div><p class="hero-note">Za darmo · Bez konta · Tryb Ship Eco</p></div><aside class="hero-panel"><h2>Stworzone z myślą o morzu</h2><dl><div><dt>Śledzenie statków</dt><dd>Szukaj po nazwie statku lub numerze MMSI</dd></div><div><dt>Tryb Ship Eco</dt><dd>Mniej danych przy słabym internecie na statku</dd></div><div><dt>Zasięg danych</dt><dd>Północny Bałtyk z Digitraffic, reszta z Open Waters AIS</dd></div></dl><a href="/pl/o-projekcie">Skąd są dane <span aria-hidden="true">→</span></a></aside></div></section>
 <section class="wrap section readable" id="o-projekcie"><h2>Czym jest Baltic AIS?</h2><p>Każdy większy statek wysyła przez radio sygnał AIS (Automatic Identification System) z nazwą, pozycją, kursem i prędkością. Stacje na lądzie odbierają te sygnały, a Baltic AIS pokazuje je na jednej, prostej mapie. Kliknij statek, żeby zobaczyć jego nazwę, typ, prędkość i port docelowy.</p><p>Na mapie są też warstwy pogody (wiatr, fale, radar opadów) i lodu, a tryb Ship Eco ogranicza zużycie danych, gdy internet na statku jest słaby lub drogi.</p></section>
 <section class="wrap section"><h2>Co znajdziesz na stronie</h2><div class="cards"><article class="card"><h3>Mapa statków</h3><p>Pozycje statków na żywo, szczegóły statku i jego ostatnia trasa.</p><a class="text-link" href="/map">Otwórz mapę <span aria-hidden="true">→</span></a></article><article class="card"><h3>Porty Bałtyku</h3><p>Opisy portów, ciekawostki, kamery i mapa statków w okolicy portu.</p><a class="text-link" href="/pl/porty">Zobacz porty <span aria-hidden="true">→</span></a></article><article class="card"><h3>Pogoda na morzu</h3><p>Wiatr, fale i radar opadów jako warstwy na mapie.</p><a class="text-link" href="/pl/pogoda">Pogoda <span aria-hidden="true">→</span></a></article><article class="card"><h3>Lód i lodołamacze</h3><p>Informacje o żegludze zimowej i oficjalne mapy lodowe.</p><a class="text-link" href="/pl/lod">Lód <span aria-hidden="true">→</span></a></article></div></section>
 <section class="wrap section"><h2>Statki w portach na żywo</h2>{port_cards('pl')}</section>
+<section class="wrap section readable"><h2>Promy z Polski</h2><p>Promy do Szwecji pływają z Gdyni, Gdańska i Świnoujścia. Zobacz wszystkie trasy z armatorem, czasem rejsu i nazwami statków, a potem śledź swój prom na żywo na mapie.</p><a class="text-link" href="/pl/promy">Promy z Polski <span aria-hidden="true">→</span></a></section>
 <section class="wrap section readable" id="autor"><h2>O autorze</h2><p>Baltic AIS to prywatny, niekomercyjny projekt Krzyśka. Strona powstaje krok po kroku jako nauka tworzenia stron internetowych, map i pozycjonowania w Google. Kod jest otwarty i dostępny na <a href="{GITHUB}">GitHubie</a>.</p></section>
 <section class="wrap section readable"><h2>Najczęstsze pytania</h2>{faq_html(qas)}</section>
 <section class="wrap section notice"><strong>Zasięg i bezpieczeństwo</strong><p>Dane AIS nie dają pełnego obrazu ruchu. Dane zewnętrzne mogą być opóźnione, niedostępne lub niedokładne. Baltic AIS to narzędzie informacyjne, a nie zatwierdzony system nawigacyjny.</p></section>"""
@@ -247,17 +363,30 @@ def port_page(p, lang):
         f'<li><a href="{"/pl/porty/" + o["slug"] if pl else "/ports/" + slug_en(o)}">{o["name_pl"] if pl else o["name_en"]}</a></li>'
         for o in PORTS if o is not p)
     north = p["lat"] >= 59
+    routes = ferries_for(p)
     if pl:
         cam = (f'<p>Darmowy podgląd z kamery w okolicy portu: <a href="{p["cam"]}" rel="noopener">kamera {name} na żywo (Windfinder)</a>. '
                'Kamera należy do zewnętrznego serwisu i może być czasem niedostępna.</p>') if p["cam"] else \
               '<p>Nie znaleźliśmy jeszcze sprawdzonej, darmowej kamery dla tego portu.</p>'
         cov = ("Dla tego portu dane pochodzą głównie z fińskiego Digitraffic, który ma bardzo dobry zasięg na północnym Bałtyku."
                if north else "Dla tego portu dane pochodzą głównie ze strumienia Open Waters AIS. Zasięg zależy od stacji odbiorczych w okolicy.")
+        frm = FROM_PL.get(p["slug"], "z portu " + name)
+        ferry_sec = (f'<h2>Promy {frm}</h2>{ferry_table("pl", routes, show_from=False)}'
+                     f'<p class="small">Stan na {FERRY_CHECKED_PL}.' + (' Wszystkie trasy: <a href="/pl/promy">promy z Polski</a>.' if p["cc"] == "PL" else "") + '</p>') if routes else ""
+        qas = [(f"Jak zobaczyć statki w porcie {name} na żywo?",
+                f"Otwórz darmową mapę Baltic AIS na okolicy portu {name}. Stuknij statek, żeby zobaczyć jego nazwę, typ, prędkość, kurs i port docelowy. Nie trzeba zakładać konta.")]
+        if routes:
+            qas.append((f"Jaki prom płynie {frm}?", ferry_answer(p, "pl", routes)))
+        if p["locode"]:
+            qas.append((f"Jaki jest kod UN/LOCODE portu {name}?",
+                        f"Kod UN/LOCODE portu {name} to {p['locode']}. Statki często podają go w AIS jako port docelowy."))
+        qas.append((f"Skąd pochodzą dane o statkach w porcie {name}?", cov + " Dane mogą być opóźnione lub niepełne."))
         body = f"""<section class="page-intro"><div class="wrap"><h1>Statki w porcie {name} na żywo</h1><p class="lead">{e(p['intro_pl'])}</p><div class="actions"><a class="button" href="{ml}">Pokaż statki przy porcie {name} <span aria-hidden="true">→</span></a>{f'<a class="button secondary" href="{p["cam"]}" rel="noopener">Kamera na żywo</a>' if p["cam"] else ''}</div></div></section>
 <section class="wrap section readable"><dl class="facts-grid"><div><dt>Kraj</dt><dd>{country}</dd></div><div><dt>UN/LOCODE</dt><dd>{p['locode'] or '–'}</dd></div><div><dt>Pozycja</dt><dd>{p['lat']:.2f}° N, {p['lon']:.2f}° E</dd></div></dl>
 <h2>Ciekawostki o porcie {name}</h2><ul class="source-list">{facts}</ul>
 <h2>Jak oglądać statki w porcie {name}</h2><ol class="steps"><li><a href="{ml}">Otwórz mapę AIS</a>. Otworzy się od razu na okolicy portu.</li><li>Stuknij statek, żeby zobaczyć nazwę, typ, prędkość, kurs i port docelowy.</li><li>Szukasz konkretnego statku? Wpisz jego nazwę albo numer MMSI w wyszukiwarkę na górze mapy.</li><li>Na słabym internecie włącz tryb Ship Eco: mapa pobiera wtedy dane raz na minutę.</li></ol><p>{cov}</p>
-<h2>Kamera i pogoda</h2>{cam}<p>Wiatr, fale i radar opadów włączysz w mapie. <a href="/pl/pogoda">Jak sprawdzić pogodę na morzu →</a></p>
+{ferry_sec}<h2>Kamera i pogoda</h2>{cam}<p>Wiatr, fale i radar opadów włączysz w mapie. <a href="/pl/pogoda">Jak sprawdzić pogodę na morzu →</a></p>
+<h2>Najczęstsze pytania o port {name}</h2>{faq_html(qas)}
 <h2>Inne porty</h2><ul class="port-links">{others}</ul>
 <div class="notice"><strong>Tylko informacyjnie</strong><p>Dane AIS mogą być opóźnione lub niepełne. Nie używaj tej strony do nawigacji.</p></div></section>"""
         c_html, c_ld = crumbs("pl", [("Start", "/pl/"), ("Porty", "/pl/porty"), (name, path)])
@@ -269,11 +398,22 @@ def port_page(p, lang):
               '<p>We have not found a checked, free webcam for this port yet.</p>'
         cov = ("Ship data for this port comes mainly from Finland's Digitraffic, which has very good coverage in the northern Baltic."
                if north else "Ship data for this port comes mainly from the Open Waters AIS stream. Coverage depends on nearby receiving stations.")
+        ferry_sec = (f'<h2>Ferries from {name}</h2>{ferry_table("en", routes, show_from=False)}'
+                     f'<p class="small">Checked {FERRY_CHECKED_EN}.' + (' All routes: <a href="/ferries">ferries from Poland</a>.' if p["cc"] == "PL" else "") + '</p>') if routes else ""
+        qas = [(f"How can I see ships in {name} port live?",
+                f"Open the free Baltic AIS map on the {name} port area. Tap a ship to see its name, type, speed, course and destination. No account is needed.")]
+        if routes:
+            qas.append((f"Which ferries sail from {name}?", ferry_answer(p, "en", routes)))
+        if p["locode"]:
+            qas.append((f"What is the UN/LOCODE of {name} port?",
+                        f"The UN/LOCODE of {name} port is {p['locode']}. Ships often report it in AIS as their destination."))
+        qas.append((f"Where does the ship data for {name} come from?", cov + " The data can be delayed or incomplete."))
         body = f"""<section class="page-intro"><div class="wrap"><h1>{name} port: live ships</h1><p class="lead">{e(p['intro_en'])}</p><div class="actions"><a class="button" href="{ml}">Show ships near {name} <span aria-hidden="true">→</span></a>{f'<a class="button secondary" href="{p["cam"]}" rel="noopener">Live webcam</a>' if p["cam"] else ''}</div></div></section>
 <section class="wrap section readable"><dl class="facts-grid"><div><dt>Country</dt><dd>{country}</dd></div><div><dt>UN/LOCODE</dt><dd>{p['locode'] or '–'}</dd></div><div><dt>Position</dt><dd>{p['lat']:.2f}° N, {p['lon']:.2f}° E</dd></div></dl>
 <h2>{name} port facts</h2><ul class="source-list">{facts}</ul>
 <h2>How to watch ships in {name}</h2><ol class="steps"><li><a href="{ml}">Open the AIS map</a>. It opens right on the port area.</li><li>Tap a ship to see its name, type, speed, course and destination.</li><li>Looking for a particular ship? Type its name or MMSI number in the search box at the top of the map.</li><li>On a slow connection, turn on Ship Eco mode: the map then loads data once a minute.</li></ol><p>{cov}</p>
-<h2>Webcam and weather</h2>{cam}<p>Wind, waves and precipitation radar can be switched on in the map. <a href="/weather">How to check marine weather →</a></p>
+{ferry_sec}<h2>Webcam and weather</h2>{cam}<p>Wind, waves and precipitation radar can be switched on in the map. <a href="/weather">How to check marine weather →</a></p>
+<h2>{name} port questions</h2>{faq_html(qas)}
 <h2>Other ports</h2><ul class="port-links">{others}</ul>
 <div class="notice"><strong>For information only</strong><p>AIS data can be delayed or incomplete. Do not use this page for navigation.</p></div></section>"""
         c_html, c_ld = crumbs("en", [("Home", "/"), ("Ports", "/ports"), (name, path)])
@@ -282,7 +422,8 @@ def port_page(p, lang):
     place = {"@context": "https://schema.org", "@type": "Place", "name": ("Port " + name) if pl else (name + " port"),
              "url": BASE + path, "geo": {"@type": "GeoCoordinates", "latitude": p["lat"], "longitude": p["lon"]},
              "address": {"@type": "PostalAddress", "addressLocality": name, "addressCountry": p["cc"]}}
-    page(lang=lang, path=path, alt=alt, current="ports", title=title, desc=desc, body=c_html + body, jsonld=[c_ld, place])
+    page(lang=lang, path=path, alt=alt, current="ports", title=title, desc=desc, body=c_html + body,
+         jsonld=[c_ld, place, faq_ld(qas)])
 
 
 # ---------------------------------------------------------------- other pages
@@ -331,6 +472,78 @@ def about():
          body=body_pl, jsonld=[person_pl])
 
 
+# AI assistants and search engines that may read the site. Listing them by name
+# makes the "yes" explicit (some hosts and plugins block AI crawlers by default).
+AI_BOTS = [
+    "GPTBot", "OAI-SearchBot", "ChatGPT-User",                 # OpenAI / ChatGPT
+    "ClaudeBot", "Claude-SearchBot", "Claude-User",           # Anthropic / Claude
+    "PerplexityBot", "Perplexity-User",                       # Perplexity
+    "Google-Extended",                                        # Google Gemini / AI Overviews grounding
+    "Applebot", "Applebot-Extended",                          # Apple / Siri, Apple Intelligence
+    "Bingbot",                                                # Bing / Microsoft Copilot
+    "DuckAssistBot", "MistralAI-User", "Meta-ExternalAgent", "Meta-ExternalFetcher", "Amazonbot", "CCBot",
+]
+
+
+def robots():
+    lines = ["# Baltic AIS welcomes search engines and AI assistants.",
+             "# A short summary of the site for AI assistants: " + BASE + "/llms.txt", ""]
+    for bot in AI_BOTS:
+        lines += [f"User-agent: {bot}", "Allow: /", ""]
+    lines += ["User-agent: *", "Allow: /", "", f"Sitemap: {BASE}/sitemap.xml", ""]
+    with open(os.path.join(ROOT, "robots.txt"), "w", encoding="utf-8") as f:
+        f.write("\n".join(lines))
+
+
+def llms():
+    """llms.txt (https://llmstxt.org): a plain Markdown map of the site for AI assistants."""
+    ports_en = "\n".join(f'- [{p["name_en"]} port: live ships]({BASE}/ports/{slug_en(p)}): {p["intro_en"]}' for p in PORTS)
+    ports_pl = "\n".join(f'- [Statki w porcie {p["name_pl"]} na żywo]({BASE}/pl/porty/{p["slug"]})' for p in PORTS)
+    ferry_facts = "\n".join(
+        f'- {ferry_answer(p, "en", [f for f in FERRIES if f["port"] == p["slug"]])}' for p in POLISH_FERRY_PORTS)
+    txt = f"""# Baltic AIS
+
+> Baltic AIS is a free, non-commercial live ship tracking map for the Baltic Sea, in English and Polish. It shows AIS vessel positions (search by ship name or MMSI), Baltic port guides, ferries from Poland to Sweden, marine weather layers and sea ice. No account is needed. It is for information only, not for navigation.
+
+Key facts:
+- Ship data comes from Fintraffic Digitraffic (best in the northern Baltic, CC BY 4.0), the Open Waters AIS stream (rest of the Baltic and Europe, ODbL) and an optional VesselFinder map. AIS data can be delayed or incomplete.
+- The map works on iPhone (Safari: Share → Add to Home Screen) and has a low-data Ship Eco mode for slow internet on board.
+- The map URL takes a position: {BASE}/map?lat=54.53&lon=18.55&z=11 opens the map on Gdynia.
+- Author: Krzysiek, a private project. Source code: {GITHUB}
+- Last updated: {TODAY}
+
+## Main pages
+- [Home (English)]({BASE}/): what the site does, FAQ
+- [Live AIS ship map]({BASE}/map): interactive map, needs JavaScript
+- [Baltic Sea ports]({BASE}/ports): list of ports with UN/LOCODEs and map links
+- [Ferries from Poland to Sweden]({BASE}/ferries): routes, operators, crossing times and ships
+- [Marine weather]({BASE}/weather): wind, waves and precipitation radar layers
+- [Sea ice and icebreakers]({BASE}/ice): winter navigation information
+- [About and data sources]({BASE}/about): author, data sources, coverage, Ship Eco mode
+
+## Ferries from Poland (checked {FERRY_CHECKED_EN})
+{ferry_facts}
+- Exact departure times change with the season; the operators publish current timetables.
+
+## Port pages
+{ports_en}
+
+## Polska wersja (Polish)
+- [Statki na Bałtyku na żywo – strona główna]({BASE}/pl/)
+- [Porty Bałtyku]({BASE}/pl/porty)
+- [Promy z Polski do Szwecji]({BASE}/pl/promy)
+- [Pogoda na Bałtyku]({BASE}/pl/pogoda)
+- [Lód na Bałtyku]({BASE}/pl/lod)
+- [O projekcie]({BASE}/pl/o-projekcie)
+{ports_pl}
+
+## Optional
+- [Sitemap]({BASE}/sitemap.xml)
+"""
+    with open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8") as f:
+        f.write(txt)
+
+
 def sitemap():
     urls = []
     for path, en_path, pl_path in PAGES:
@@ -352,6 +565,7 @@ if __name__ == "__main__":
     port_index("en"); port_index("pl")
     for p in PORTS:
         port_page(p, "en"); port_page(p, "pl")
+    ferry_pages()
     weather(); ice(); about()
-    sitemap()
-    print(f"{len(PAGES)} pages + sitemap.xml")
+    sitemap(); robots(); llms()
+    print(f"{len(PAGES)} pages + sitemap.xml, robots.txt, llms.txt")
