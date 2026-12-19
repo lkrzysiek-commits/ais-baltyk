@@ -200,7 +200,7 @@ eb.onclick=()=>{try{localStorage.setItem('aisb-eco',eco?'0':'1');location.reload
 const CATS=[
   {k:'cargo',n:'Cargo',c:'#2e9e44',t:c=>c>=70&&c<80},
   {k:'tanker',n:'Tankers',c:'#d62f2f',t:c=>c>=80&&c<90},
-  {k:'pass',n:'Passenger',c:'#2f6fd6',t:c=>c>=60&&c<70||c>=40&&c<50},
+  {k:'pass',n:'Ferries / passenger',c:'#2f6fd6',t:c=>c>=60&&c<70||c>=40&&c<50},
   {k:'serv',n:'Tugs / service',c:'#17a3a3',t:c=>[31,32,33,34,35,50,51,52,53,54,55,58].includes(c)},
   {k:'fish',n:'Fishing',c:'#e0a100',t:c=>c===30},
   {k:'yacht',n:'Yachts',c:'#c04fc0',t:c=>c===36||c===37},
@@ -338,10 +338,26 @@ setInterval(()=>{if(sel)fillPanel()},10000);
 
 /* --- filters --- */
 const chips=document.getElementById('chips');
-for(const c of CATS){const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',on[c.k]);
+// Tapping a chip while all ships show keeps only that type (e.g. ferries). Then more types can be
+// tapped in or out; tapping the last one left, or the "All ships" chip, shows everything again.
+// /map?only=pass (from the ferry pages) opens with ferries only, without changing the saved choice.
+const chipBtns={};
+function setCats(next,save){on=next;for(const c of CATS)chipBtns[c.k].setAttribute('aria-pressed',on[c.k]);
+  allChip.setAttribute('aria-pressed',CATS.every(c=>on[c.k]));dirty=true;
+  if(save)try{localStorage.setItem('aisb-cats',JSON.stringify(on))}catch(e){}}
+const allOn=()=>Object.fromEntries(CATS.map(c=>[c.k,true]));
+const allChip=document.createElement('button');allChip.className='chip';allChip.textContent='All ships';
+allChip.onclick=()=>setCats(allOn(),true);chips.append(allChip);
+for(const c of CATS){const b=document.createElement('button');b.className='chip';chipBtns[c.k]=b;
   const i=document.createElement('i');i.style.background=c.c;b.append(i,c.n);
-  b.onclick=()=>{on[c.k]=!on[c.k];b.setAttribute('aria-pressed',on[c.k]);dirty=true;try{localStorage.setItem('aisb-cats',JSON.stringify(on))}catch(e){}};
+  b.onclick=()=>{const next={...on},shown=CATS.filter(x=>on[x.k]);
+    if(shown.length===CATS.length){for(const x of CATS)next[x.k]=x.k===c.k}
+    else next[c.k]=!on[c.k];
+    setCats(CATS.some(x=>next[x.k])?next:allOn(),true)};
   chips.append(b)}
+{const only=(portalParams.get('only')||'').toLowerCase().replace('ferries','pass');
+  if(CATS.some(c=>c.k===only)){const next={};for(const c of CATS)next[c.k]=c.k===only;setCats(next,false)}
+  else setCats(on,false)}
 
 /* --- search --- */
 // Ships already on the map are listed at once. Open Waters AIS is then asked for the name or MMSI
