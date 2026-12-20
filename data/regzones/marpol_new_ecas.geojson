@@ -1,0 +1,18 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generator": "tools/build_regzones.py",
+  "extent": [
+   -20.0,
+   46.0,
+   31.0,
+   68.0
+  ],
+  "disclaimer": "Informacyjnie. Nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.",
+  "license": "Geometria: Natural Earth (domena publiczna) + granice z tekstów konwencji IMO. Teksty: opracowanie własne.",
+  "title": "Nowe ECA: Morze Norweskie i Północno-Wschodni Atlantyk (do uzupełnienia)",
+  "source": "MEPC 83 (Morze Norweskie), MEPC.407(84) (Płn.-Wsch. Atlantyk) – współrzędne z aneksów rezolucji",
+  "status": "PUSTY – uzupełnij wyłącznie współrzędnymi z oficjalnego źródła"
+ },
+ "features": []
+}

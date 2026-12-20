@@ -1,0 +1,18 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generator": "tools/build_regzones.py",
+  "extent": [
+   -20.0,
+   46.0,
+   31.0,
+   68.0
+  ],
+  "disclaimer": "Informacyjnie. Nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.",
+  "license": "Geometria: Natural Earth (domena publiczna) + granice z tekstów konwencji IMO. Teksty: opracowanie własne.",
+  "title": "BWM.2/Circ.56 – obszary wymiany na Morzu Północnym (do uzupełnienia)",
+  "source": "IMO BWM.2/Circ.56 (13.07.2015), aneks 3; kopia: https://www.hbh.bremen.de/sixcms/media.php/13/North-Sea-Ballast-Water-Exchange-Areas.pdf",
+  "status": "PUSTY – uzupełnij wyłącznie współrzędnymi z oficjalnego źródła"
+ },
+ "features": []
+}
