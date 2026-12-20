@@ -177,6 +177,21 @@ test('Stage 2 (Europe) and Stage 3 (world) areas', async ({ page }) => {
   expect(await at(10.0, -85.0)).not.toContain('sa-caribbean-5');                           // Pacific side of Central America
   expect(await at(32.3, -64.8)).not.toContain('sa-caribbean-5');                           // Bermuda, outside 30°N
   expect(await at(30.5, -40.0)).toEqual(expect.arrayContaining(['bwm-b41-200', 'garb-100']));   // world tiles
+  // ECAs from Annex VI Appendix VII coordinates
+  expect(await at(67.0, 10.0)).toContain('eca-norwegian-sea');
+  expect(await at(75.0, 10.0)).not.toContain('eca-norwegian-sea');                         // north of the outer limit
+  expect(await at(53.0, -10.0)).toContain('eca-ne-atlantic');                              // west of Ireland
+  expect(await at(46.0, -6.5)).toContain('eca-ne-atlantic');                               // Bay of Biscay
+  expect(await at(49.5, -4.0)).not.toContain('eca-ne-atlantic');                           // English Channel = North Sea ECA
+  expect(await at(45.0, -25.0)).not.toContain('eca-ne-atlantic');                          // high seas
+  expect(await at(35.0, -74.0)).toContain('eca-na-atlantic');
+  expect(await at(27.0, -90.0)).toContain('eca-na-atlantic');                              // Gulf of Mexico
+  expect(await at(40.0, -125.0)).toContain('eca-na-pacific');
+  expect(await at(40.0, -135.0)).not.toContain('eca-na-pacific');                          // beyond 200 NM
+  expect(await at(21.0, -157.0)).toContain('eca-na-hawaii');
+  expect(await at(18.0, -66.5)).toContain('eca-us-caribbean');
+  expect(await at(60.0, -85.0)).toContain('eca-canadian-arctic');                          // Hudson Bay
+  expect(await at(60.0, -85.0)).not.toContain('eca-na-atlantic');
   expect(errors).toEqual([]);
 });
 

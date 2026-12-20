@@ -6,7 +6,9 @@
   stage2/loadlines.geojson      Zones I/II, Summer, Tropical, Med, Black Sea  ICLL 1966 Annex II (text: 46 CFR 42.30)
   stage3/special_areas.geojson  Red Sea, Gulfs, Gulf of Aden, Antarctic, Oman area, Southern South African
                                 waters, Wider Caribbean                       MARPOL Annexes I, II, V (33 CFR 151.06)
-  stage3/eca.geojson, stage3/loadlines.geojson  empty, with a to-do (see README)
+  stage3/loadlines.geojson      empty, with a to-do (see README)
+(ECAs given as coordinate lists – North America, US Caribbean, Canadian Arctic, Norwegian Sea,
+North-East Atlantic – are built by tools/build_regzones_eca.py.)
 
 Method. Where a regulation bounds an area by a line between two points or by a parallel/meridian
 from coast to coast, the line is drawn as a cut through Natural Earth 1:10m water, extended a
@@ -206,10 +208,8 @@ write('stage2/eca.geojson', [
              'The third point of the Suez Canal area is printed as 32°32′62″E in the source (typo) – 32°33′02″E is used.'),
         'sources': SRC_MED_ECA, **GEOM_NOTE}, med_eca_calc),
 ], meta(2, 'europe', S2X, 'MARPOL zał. VI: obszary kontroli emisji – Europa', 'MARPOL Annex VI: emission control areas – Europe',
-        **bi('missing', 'Brak geometrii: ECA Morza Norweskiego (wymogi SOx od 1.03.2027) i ECA Północno-Wschodniego Atlantyku (SOx od 1.09.2028) – współrzędne są w dodatku VII zał. VI '
-             '(rezolucje MEPC.392(82) i MEPC.407(84)), do których nie było dostępu. Uzupełnij tylko z tekstu rezolucji.',
-             'No geometry: Norwegian Sea ECA (SOx requirements from 1 Mar 2027) and North-East Atlantic ECA (SOx from 1 Sep 2028) – the coordinates are in Annex VI Appendix VII '
-             '(resolutions MEPC.392(82) and MEPC.407(84)), which could not be accessed. Fill only from the resolution text.')))
+        **bi('note', 'ECA Morza Norweskiego i Płn.-Wsch. Atlantyku: plik stage2/eca_atlantic.geojson (tools/build_regzones_eca.py).',
+             'Norwegian Sea and North-East Atlantic ECAs: file stage2/eca_atlantic.geojson (tools/build_regzones_eca.py).')))
 
 # ============================================================== Stage 2: special areas
 med, med_calc = sea((-7.5, 30.0, 37.0, 47.5), [GIB_SA, BOSPH], MED_SEED, 'Med SA')
@@ -435,12 +435,6 @@ write('stage3/special_areas.geojson', S3, meta(3, 'world', [-180, -90, 180, 90],
            'All special areas listed in MEPC.1/Circ.778/Rev.5 have a geometry. Annex II Antarctic: date to be verified.')))
 
 # ============================================================== Stage 3: empty layers with a to-do
-template('stage3/eca.geojson', meta(3, 'world', [-180, -90, 180, 90], 'ECA – świat (Etap 3)', 'ECA – world (Stage 3)'),
-    'Brak geometrii ECA Ameryki Północnej, ECA Morza Karaibskiego USA i ECA Arktyki Kanadyjskiej. Ich granice to setki punktów z dodatku VII zał. VI MARPOL '
-    '(MEPC.190(60), MEPC.202(62), MEPC.392(82)); w USA także 40 CFR 1043, dodatki I–II (strona ecfr.gov niedostępna z tego środowiska). Uzupełnij wyłącznie współrzędnymi z tych tekstów.',
-    'No geometry for the North American ECA, the United States Caribbean Sea ECA and the Canadian Arctic ECA. Their limits are hundreds of points in MARPOL Annex VI Appendix VII '
-    '(MEPC.190(60), MEPC.202(62), MEPC.392(82)); for the US also 40 CFR 1043 Appendices I–II (ecfr.gov not reachable from this environment). Fill only with coordinates from these texts.',
-    'MARPOL Annex VI Appendix VII; 40 CFR part 1043 appendices')
 template('stage3/loadlines.geojson', meta(3, 'world', [-180, -90, 180, 90], 'Linie ładunkowe – świat (Etap 3)', 'Load lines – world (Stage 3)'),
     'Granice stref poza Europą opisano w zał. II ICLL (46 CFR 42.30-5…-30) parametrami i nazwami miejsc bez współrzędnych: Cape Tres Puntas, Valparaíso, Coquimbo, Santos, '
     'Cape Grim, Bruny Island, Black Rock Point (Stewart Island), Port Darwin, Cape Wessel, Cape York, Wielka Rafa Koralowa, Cape Catoche, Cape San Antonio (Kuba), Hong Kong, Sual, '
@@ -454,7 +448,7 @@ template('stage3/loadlines.geojson', meta(3, 'world', [-180, -90, 180, 90], 'Lin
 idx = json.loads((OUT / 'index.json').read_text())
 for key, stage, url, status, ext in [('eca', 2, 'stage2/eca.geojson', 'ok', S2X), ('special_areas', 2, 'stage2/special_areas.geojson', 'ok', [-7.5, 30.0, 42.0, 47.5]),
                                      ('loadlines', 2, 'stage2/loadlines.geojson', 'ok', S2X), ('special_areas', 3, 'stage3/special_areas.geojson', 'ok', [-180, -90, 180, 90]),
-                                     ('eca', 3, 'stage3/eca.geojson', 'empty', [-180, -90, 180, 90]), ('loadlines', 3, 'stage3/loadlines.geojson', 'empty', [-180, -90, 180, 90])]:
+                                     ('loadlines', 3, 'stage3/loadlines.geojson', 'empty', [-180, -90, 180, 90])]:
     lst = idx['layers'][key]
     lst[:] = [e for e in lst if e['url'] != 'data/regzones/' + url]
     e = {'url': 'data/regzones/' + url, 'stage': stage, 'region': 'europe' if stage == 2 else 'world', 'extent': ext, 'status': status}

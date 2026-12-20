@@ -27,6 +27,18 @@
     "status": "ok"
    },
    {
+    "url": "data/regzones/stage2/eca_atlantic.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -75.0,
+     35.0,
+     40.0,
+     87.5
+    ],
+    "status": "ok"
+   },
+   {
     "url": "data/regzones/stage3/eca.geojson",
     "stage": 3,
     "region": "world",
@@ -36,9 +48,7 @@
      180,
      90
     ],
-    "status": "empty",
-    "missing_pl": "Brak geometrii ECA Ameryki Północnej, ECA Morza Karaibskiego USA i ECA Arktyki Kanadyjskiej. Ich granice to setki punktów z dodatku VII zał. VI MARPOL (MEPC.190(60), MEPC.202(62), MEPC.392(82)); w USA także 40 CFR 1043, dodatki I–II (strona ecfr.gov niedostępna z tego środowiska). Uzupełnij wyłącznie współrzędnymi z tych tekstów.",
-    "missing_en": "No geometry for the North American ECA, the United States Caribbean Sea ECA and the Canadian Arctic ECA. Their limits are hundreds of points in MARPOL Annex VI Appendix VII (MEPC.190(60), MEPC.202(62), MEPC.392(82)); for the US also 40 CFR 1043 Appendices I–II (ecfr.gov not reachable from this environment). Fill only with coordinates from these texts."
+    "status": "ok"
    }
   ],
   "special_areas": [
