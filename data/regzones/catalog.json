@@ -1,0 +1,578 @@
+{
+ "note_pl": "Katalog obszarów przyjętych przez IMO. Daty: MEPC.1/Circ.778/Rev.5 (9.05.2025); Płn.-Wsch. Atlantyk: DNV (17.06.2026), tekst MEPC.407(84) – data wymogów SOx do potwierdzenia. status: in_effect = obowiązuje, adopted_not_in_effect = przyjęty, od daty in_effect, not_in_effect = brak wymaganej notyfikacji, unverified = do weryfikacji.",
+ "note_en": "Catalogue of IMO-adopted areas. Dates: MEPC.1/Circ.778/Rev.5 (9 May 2025); North-East Atlantic: DNV (17 Jun 2026), text of MEPC.407(84) – SOx requirement date to confirm. status: in_effect, adopted_not_in_effect (from in_effect date), not_in_effect (notification pending), unverified.",
+ "eca": [
+  {
+   "id": "eca-baltic-sox",
+   "name_pl": "Morze Bałtyckie",
+   "name_en": "Baltic Sea",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2006-05-19",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/eca.geojson#eca-baltic",
+   "resolution": null,
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "eca-baltic-nox",
+   "name_pl": "Morze Bałtyckie",
+   "name_en": "Baltic Sea",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2021-01-01",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/eca.geojson#eca-baltic",
+   "resolution": "MEPC.286(71)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Tier III dla statków zbudowanych od 1.01.2021",
+   "note_en": "Tier III for ships constructed on or after 1 Jan 2021"
+  },
+  {
+   "id": "eca-north-sea-sox",
+   "name_pl": "Morze Północne",
+   "name_en": "North Sea",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2007-11-22",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/eca.geojson#eca-north-sea",
+   "resolution": "MEPC.132(53)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "eca-north-sea-nox",
+   "name_pl": "Morze Północne",
+   "name_en": "North Sea",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2021-01-01",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/eca.geojson#eca-north-sea",
+   "resolution": "MEPC.286(71)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Tier III dla statków zbudowanych od 1.01.2021",
+   "note_en": "Tier III for ships constructed on or after 1 Jan 2021"
+  },
+  {
+   "id": "eca-mediterranean-sox",
+   "name_pl": "Morze Śródziemne",
+   "name_en": "Mediterranean Sea",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2025-05-01",
+   "status": "in_effect",
+   "stage": 2,
+   "geometry": "stage2/eca.geojson#eca-mediterranean",
+   "resolution": "MEPC.361(79)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "eca-norwegian-sea-sox",
+   "name_pl": "Morze Norweskie",
+   "name_en": "Norwegian Sea",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2027-03-01",
+   "status": "adopted_not_in_effect",
+   "stage": 2,
+   "geometry": "stage2/eca_atlantic.geojson#eca-norwegian-sea",
+   "resolution": "MEPC.392(82)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Wchodzi w życie 1.03.2026; wymogi od 1.03.2027",
+   "note_en": "Enters into force 1 Mar 2026; requirements from 1 Mar 2027"
+  },
+  {
+   "id": "eca-norwegian-sea-nox",
+   "name_pl": "Morze Norweskie",
+   "name_en": "Norwegian Sea",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2026-03-01",
+   "status": "in_effect",
+   "stage": 2,
+   "geometry": "stage2/eca_atlantic.geojson#eca-norwegian-sea",
+   "resolution": "MEPC.392(82)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Statki z kontraktem od 1.03.2026, stępką od 1.09.2026 lub dostawą od 1.03.2030",
+   "note_en": "Ships contracted on/after 1 Mar 2026, keel laid on/after 1 Sep 2026 or delivered on/after 1 Mar 2030"
+  },
+  {
+   "id": "eca-ne-atlantic-sox",
+   "name_pl": "Północno-Wschodni Atlantyk",
+   "name_en": "North-East Atlantic",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2028-09-01",
+   "status": "adopted_not_in_effect",
+   "stage": 2,
+   "geometry": "stage2/eca_atlantic.geojson#eca-ne-atlantic",
+   "resolution": "MEPC.407(84)",
+   "source": "https://www.dnv.com/news/2026/north-east-atlantic-joins-the-expanding-network-of-ecas/",
+   "note_pl": "Wchodzi w życie 1.09.2027 (MEPC.407(84)); SOx od 1.09.2028 wg DNV – do potwierdzenia",
+   "note_en": "Enters into force 1 Sep 2027 (MEPC.407(84)); SOx from 1 Sep 2028 per DNV – to confirm"
+  },
+  {
+   "id": "eca-ne-atlantic-nox",
+   "name_pl": "Północno-Wschodni Atlantyk",
+   "name_en": "North-East Atlantic",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2027-09-01",
+   "status": "adopted_not_in_effect",
+   "stage": 2,
+   "geometry": "stage2/eca_atlantic.geojson#eca-ne-atlantic",
+   "resolution": "MEPC.407(84)",
+   "source": "https://ltsa.lrv.lt/public/canonical/1787556830/2290/MEPC.407(84).pdf",
+   "note_pl": "Tier III dla statków zbudowanych od 1.01.2027 (umowa od 1.01.2027, stępka od 1.07.2027 lub dostawa od 1.01.2031)",
+   "note_en": "Tier III for ships constructed on or after 1 Jan 2027 (contract from 1 Jan 2027, keel from 1 Jul 2027 or delivery from 1 Jan 2031)"
+  },
+  {
+   "id": "eca-north-america-sox",
+   "name_pl": "Ameryka Północna",
+   "name_en": "North America",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2012-08-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": [
+    "stage3/eca.geojson#eca-na-pacific",
+    "stage3/eca.geojson#eca-na-atlantic",
+    "stage3/eca.geojson#eca-na-hawaii"
+   ],
+   "resolution": "MEPC.190(60)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "eca-north-america-nox",
+   "name_pl": "Ameryka Północna",
+   "name_en": "North America",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2016-01-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": [
+    "stage3/eca.geojson#eca-na-pacific",
+    "stage3/eca.geojson#eca-na-atlantic",
+    "stage3/eca.geojson#eca-na-hawaii"
+   ],
+   "resolution": "MEPC.190(60)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Tier III dla statków zbudowanych od 1.01.2016",
+   "note_en": "Tier III for ships constructed on or after 1 Jan 2016"
+  },
+  {
+   "id": "eca-us-caribbean-sox",
+   "name_pl": "Morze Karaibskie (USA)",
+   "name_en": "United States Caribbean Sea",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2014-01-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/eca.geojson#eca-us-caribbean",
+   "resolution": "MEPC.202(62)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "eca-us-caribbean-nox",
+   "name_pl": "Morze Karaibskie (USA)",
+   "name_en": "United States Caribbean Sea",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2016-01-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/eca.geojson#eca-us-caribbean",
+   "resolution": "MEPC.202(62)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Tier III dla statków zbudowanych od 1.01.2016",
+   "note_en": "Tier III for ships constructed on or after 1 Jan 2016"
+  },
+  {
+   "id": "eca-canadian-arctic-sox",
+   "name_pl": "Arktyka kanadyjska",
+   "name_en": "Canadian Arctic",
+   "pollutants": [
+    "SOx",
+    "PM"
+   ],
+   "in_effect": "2027-03-01",
+   "status": "adopted_not_in_effect",
+   "stage": 3,
+   "geometry": "stage3/eca.geojson#eca-canadian-arctic",
+   "resolution": "MEPC.392(82)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Wchodzi w życie 1.03.2026; wymogi od 1.03.2027",
+   "note_en": "Enters into force 1 Mar 2026; requirements from 1 Mar 2027"
+  },
+  {
+   "id": "eca-canadian-arctic-nox",
+   "name_pl": "Arktyka kanadyjska",
+   "name_en": "Canadian Arctic",
+   "pollutants": [
+    "NOx"
+   ],
+   "in_effect": "2026-03-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/eca.geojson#eca-canadian-arctic",
+   "resolution": "MEPC.392(82)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Tier III dla statków zbudowanych od 1.01.2025",
+   "note_en": "Tier III for ships constructed on or after 1 Jan 2025"
+  }
+ ],
+ "special_areas": [
+  {
+   "id": "sa1-mediterranean",
+   "name_pl": "Morze Śródziemne",
+   "name_en": "Mediterranean Sea",
+   "annex": "I",
+   "in_effect": "1983-10-02",
+   "status": "in_effect",
+   "stage": 2,
+   "geometry": "stage2/special_areas.geojson#sa-med-1",
+   "resolution": null,
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-baltic",
+   "name_pl": "Morze Bałtyckie",
+   "name_en": "Baltic Sea",
+   "annex": "I",
+   "in_effect": "1983-10-02",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/special_areas.geojson#sa-baltic-1",
+   "resolution": null,
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-black-sea",
+   "name_pl": "Morze Czarne",
+   "name_en": "Black Sea",
+   "annex": "I",
+   "in_effect": null,
+   "status": "not_in_effect",
+   "stage": 2,
+   "geometry": "stage2/special_areas.geojson#sa-black-1",
+   "resolution": null,
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Wymogi jeszcze nie obowiązują: nie wszystkie państwa zgłosiły odpowiednie urządzenia odbiorcze",
+   "note_en": "Requirements not yet in effect: not all coastal Parties have notified adequate reception facilities"
+  },
+  {
+   "id": "sa1-red-sea",
+   "name_pl": "Morze Czerwone",
+   "name_en": "Red Sea",
+   "annex": "I",
+   "in_effect": "2025-01-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-red-1",
+   "resolution": "MEPC.381(80)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-gulfs",
+   "name_pl": "Obszar Zatok",
+   "name_en": "Gulfs area",
+   "annex": "I",
+   "in_effect": "2008-08-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-gulfs-1",
+   "resolution": "MEPC.168(56)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-gulf-of-aden",
+   "name_pl": "Zatoka Adeńska",
+   "name_en": "Gulf of Aden",
+   "annex": "I",
+   "in_effect": "2025-01-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-aden-1",
+   "resolution": "MEPC.381(80)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-antarctic",
+   "name_pl": "Obszar Antarktyki",
+   "name_en": "Antarctic area",
+   "annex": "I",
+   "in_effect": "1992-03-17",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-antarctic-1",
+   "resolution": "MEPC.42(30)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-nwew",
+   "name_pl": "Wody Europy Północno-Zachodniej",
+   "name_en": "North West European waters",
+   "annex": "I",
+   "in_effect": "1999-08-01",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/special_areas.geojson#sa-nwew-1",
+   "resolution": "MEPC.75(40)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa1-oman",
+   "name_pl": "Obszar Omański Morza Arabskiego",
+   "name_en": "Oman area of the Arabian Sea",
+   "annex": "I",
+   "in_effect": null,
+   "status": "not_in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-oman-1",
+   "resolution": "MEPC.117(52)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Wymogi jeszcze nie obowiązują: nie wszystkie państwa zgłosiły odpowiednie urządzenia odbiorcze",
+   "note_en": "Requirements not yet in effect: not all coastal Parties have notified adequate reception facilities"
+  },
+  {
+   "id": "sa1-south-africa",
+   "name_pl": "Wody południowej Afryki Południowej",
+   "name_en": "Southern South African waters",
+   "annex": "I",
+   "in_effect": "2008-08-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-safr-1",
+   "resolution": "MEPC.154(55)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa2-antarctic",
+   "name_pl": "Obszar Antarktyki",
+   "name_en": "Antarctic area",
+   "annex": "II",
+   "in_effect": null,
+   "status": "unverified",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-antarctic-2",
+   "resolution": null,
+   "source": null,
+   "note_pl": "Brak w MEPC.1/Circ.778/Rev.5 w użytej wersji – data do weryfikacji w zał. II, prawidło 13",
+   "note_en": "Not in the MEPC.1/Circ.778/Rev.5 table as read – date to verify in Annex II, regulation 13"
+  },
+  {
+   "id": "sa4-baltic",
+   "name_pl": "Morze Bałtyckie",
+   "name_en": "Baltic Sea",
+   "annex": "IV",
+   "in_effect": "2019-06-01",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/special_areas.geojson#sa-baltic-4",
+   "resolution": "MEPC.200(62), MEPC.275(69)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Etapami: 2019 / 2021 / 2023",
+   "note_en": "In stages: 2019 / 2021 / 2023"
+  },
+  {
+   "id": "sa5-mediterranean",
+   "name_pl": "Morze Śródziemne",
+   "name_en": "Mediterranean Sea",
+   "annex": "V",
+   "in_effect": "2009-05-01",
+   "status": "in_effect",
+   "stage": 2,
+   "geometry": "stage2/special_areas.geojson#sa-med-5",
+   "resolution": "MEPC.172(57)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa5-baltic",
+   "name_pl": "Morze Bałtyckie",
+   "name_en": "Baltic Sea",
+   "annex": "V",
+   "in_effect": "1989-10-01",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/special_areas.geojson#sa-baltic-5",
+   "resolution": "MEPC.31(26)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa5-black-sea",
+   "name_pl": "Morze Czarne",
+   "name_en": "Black Sea",
+   "annex": "V",
+   "in_effect": null,
+   "status": "not_in_effect",
+   "stage": 2,
+   "geometry": "stage2/special_areas.geojson#sa-black-5",
+   "resolution": null,
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
+   "note_pl": "Wymogi jeszcze nie obowiązują: nie wszystkie państwa zgłosiły odpowiednie urządzenia odbiorcze",
+   "note_en": "Requirements not yet in effect: not all coastal Parties have notified adequate reception facilities"
+  },
+  {
+   "id": "sa5-red-sea",
+   "name_pl": "Morze Czerwone",
+   "name_en": "Red Sea",
+   "annex": "V",
+   "in_effect": "2025-01-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-red-5",
+   "resolution": "MEPC.382(80)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa5-gulfs",
+   "name_pl": "Obszar Zatok",
+   "name_en": "Gulfs area",
+   "annex": "V",
+   "in_effect": "2008-08-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-gulfs-5",
+   "resolution": "MEPC.168(56)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa5-north-sea",
+   "name_pl": "Morze Północne",
+   "name_en": "North Sea",
+   "annex": "V",
+   "in_effect": "1991-02-18",
+   "status": "in_effect",
+   "stage": 1,
+   "geometry": "stage1/special_areas.geojson#sa-north-sea-5",
+   "resolution": "MEPC.36(28)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa5-antarctic",
+   "name_pl": "Obszar Antarktyki",
+   "name_en": "Antarctic area",
+   "annex": "V",
+   "in_effect": "1992-03-17",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-antarctic-5",
+   "resolution": "MEPC.42(30)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  },
+  {
+   "id": "sa5-wider-caribbean",
+   "name_pl": "Region Szerszych Karaibów (z Zatoką Meksykańską i Morzem Karaibskim)",
+   "name_en": "Wider Caribbean region, including the Gulf of Mexico and the Caribbean Sea",
+   "annex": "V",
+   "in_effect": "2011-05-01",
+   "status": "in_effect",
+   "stage": 3,
+   "geometry": "stage3/special_areas.geojson#sa-caribbean-5",
+   "resolution": "MEPC.191(60)",
+   "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
+  }
+ ],
+ "load_lines": [
+  {
+   "id": "ll-baltic",
+   "name_pl": "Morze Bałtyckie",
+   "name_en": "Baltic Sea",
+   "stage": 1,
+   "geometry": "stage1/loadlines.geojson#ll-baltic",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-30"
+  },
+  {
+   "id": "ll-zone1",
+   "name_pl": "Północnoatlantycka zimowa strefa sezonowa I",
+   "name_en": "North Atlantic Winter Seasonal Zone I",
+   "stage": "1-2",
+   "geometry": "stage1/loadlines.geojson#ll-zone1; stage2/loadlines.geojson#ll-zone1",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-5"
+  },
+  {
+   "id": "ll-zone2",
+   "name_pl": "Północnoatlantycka zimowa strefa sezonowa II",
+   "name_en": "North Atlantic Winter Seasonal Zone II",
+   "stage": "1-2",
+   "geometry": "stage1/loadlines.geojson#ll-zone2; stage2/loadlines.geojson#ll-zone2",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-5"
+  },
+  {
+   "id": "ll-zone2-wna",
+   "name_pl": "Strefa II między 15°W a 50°W (linia WNA)",
+   "name_en": "Zone II between 15°W and 50°W (WNA line)",
+   "stage": "1-2",
+   "geometry": "stage1/loadlines.geojson#ll-zone2-wna; stage2/loadlines.geojson#ll-zone2-wna",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-35"
+  },
+  {
+   "id": "ll-summer-atl",
+   "name_pl": "Strefa letnia (Atlantyk – Europa i Afryka Płn.)",
+   "name_en": "Summer zone (Atlantic – Europe and North Africa)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-summer-atl",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-25"
+  },
+  {
+   "id": "ll-tropical",
+   "name_pl": "Strefa tropikalna (Kanary, Sahara Zach.; Morze Czerwone)",
+   "name_en": "Tropical zone (Canaries, Western Sahara; Red Sea)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-tropical",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-15"
+  },
+  {
+   "id": "ll-med",
+   "name_pl": "Morze Śródziemne (strefa letnia; obszar zimowy ≤100 m)",
+   "name_en": "Mediterranean (summer zone; winter area ≤100 m)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-med; #ll-med-winter",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-30"
+  },
+  {
+   "id": "ll-black",
+   "name_pl": "Morze Czarne (strefa letnia; obszar zimowy ≤100 m na N od 44°N)",
+   "name_en": "Black Sea (summer zone; winter area ≤100 m north of 44°N)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-black; #ll-black-winter",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-30"
+  },
+  {
+   "id": "ll-world",
+   "name_pl": "Strefy poza Europą (tropikalna, letnia, sezonowe, Morze Japońskie)",
+   "name_en": "Zones outside Europe (tropical, summer, seasonal, Sea of Japan)",
+   "stage": 3,
+   "geometry": "MISSING",
+   "source": "https://www.law.cornell.edu/cfr/46/part-42/subpart-42.30"
+  }
+ ]
+}

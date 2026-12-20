@@ -1,0 +1,142 @@
+{
+ "source": [
+  "MARPOL Annex V, regulations 4, 6 and 7 (revised Annex V, MEPC.201(62))",
+  "https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Simplified%20overview%20of%20the%20discharge%20provisions%20of%20the%20revised%20MARPOL%20Annex%20V.pdf"
+ ],
+ "uncertain_pl": "Tabela oparta na uproszczonym zestawieniu IMO; tekst zał. V ma pierwszeństwo. Warunki prawidła 6.1.2 i zasady dla zwłok zwierząt do weryfikacji w tekście konwencji.",
+ "uncertain_en": "Table based on the IMO simplified overview; the Annex V text prevails. Regulation 6.1.2 conditions and the animal carcass rules to verify in the convention text.",
+ "notes_pl": [
+  "Jeśli odpady są zmieszane lub zanieczyszczone innymi, obowiązują ostrzejsze wymagania.",
+  "Poniżej 3 Mm od najbliższego lądu nie wolno usuwać żadnych odpadów.",
+  "Wyjątki: bezpieczeństwo statku i ludzi, przypadkowa utrata (prawidło 7).",
+  "Platformy morskie i statki w odległości 500 m od nich mają osobne zasady (prawidło 5) – nieuwzględnione na mapie.",
+  "Przepisy liczą „najbliższy ląd” od linii podstawowych; na mapie – od linii brzegowej Natural Earth (przybliżenie)."
+ ],
+ "notes_en": [
+  "If garbage is mixed with or contaminated by other substances, the stricter requirements apply.",
+  "Within 3 NM of the nearest land no garbage may be discharged.",
+  "Exceptions: safety of the ship and persons on board, accidental loss (regulation 7).",
+  "Offshore platforms and ships within 500 m of them have separate rules (regulation 5) – not shown on the map.",
+  "The regulations measure \"nearest land\" from the baseline; the map uses the Natural Earth coastline (approximation)."
+ ],
+ "categories": [
+  {
+   "id": "food_comminuted",
+   "name_pl": "Odpady żywnościowe rozdrobnione lub zmielone (≤25 mm)",
+   "name_en": "Food waste, comminuted or ground (≤25 mm)",
+   "outside": {
+    "rule": "distance",
+    "min_nm": 3,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu",
+    "cond_en": "ship en route, as far as practicable"
+   },
+   "inside": {
+    "rule": "distance",
+    "min_nm": 12,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu; nie zmieszane z innymi odpadami",
+    "cond_en": "ship en route, as far as practicable; not mixed with other garbage"
+   }
+  },
+  {
+   "id": "food_whole",
+   "name_pl": "Odpady żywnościowe nierozdrobnione",
+   "name_en": "Food waste, not comminuted or ground",
+   "outside": {
+    "rule": "distance",
+    "min_nm": 12,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu",
+    "cond_en": "ship en route, as far as practicable"
+   },
+   "inside": {
+    "rule": "prohibited"
+   }
+  },
+  {
+   "id": "cargo_dry",
+   "name_pl": "Pozostałości ładunku (poza wodą z mycia)",
+   "name_en": "Cargo residues not contained in wash water",
+   "outside": {
+    "rule": "distance",
+    "min_nm": 12,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu; tylko substancje nieszkodliwe dla środowiska morskiego (nie HME)",
+    "cond_en": "ship en route, as far as practicable; only substances not harmful to the marine environment (non-HME)"
+   },
+   "inside": {
+    "rule": "prohibited"
+   }
+  },
+  {
+   "id": "cargo_wash",
+   "name_pl": "Pozostałości ładunku w wodzie z mycia ładowni",
+   "name_en": "Cargo residues contained in wash water",
+   "outside": {
+    "rule": "distance",
+    "min_nm": 12,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu; tylko substancje nieszkodliwe dla środowiska morskiego (nie HME)",
+    "cond_en": "ship en route, as far as practicable; only substances not harmful to the marine environment (non-HME)"
+   },
+   "inside": {
+    "rule": "conditional",
+    "min_nm": 12,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu; tylko substancje nieszkodliwe dla środowiska morskiego (nie HME); warunki prawidła 6.1.2 (m.in. port wyjścia i następny port w obszarze specjalnym, brak odpowiednich urządzeń odbiorczych) – szczegóły do weryfikacji w tekście zał. V",
+    "cond_en": "ship en route, as far as practicable; only substances not harmful to the marine environment (non-HME); regulation 6.1.2 conditions (incl. departure and next port within the special area, no adequate reception facilities) – verify details in the Annex V text"
+   }
+  },
+  {
+   "id": "clean_hold",
+   "name_pl": "Środki czyszczące i dodatki w wodzie z mycia ładowni",
+   "name_en": "Cleaning agents and additives in cargo hold wash water",
+   "outside": {
+    "rule": "permitted",
+    "cond_pl": "tylko substancje nieszkodliwe dla środowiska morskiego (nie HME)",
+    "cond_en": "only substances not harmful to the marine environment (non-HME)"
+   },
+   "inside": {
+    "rule": "conditional",
+    "min_nm": 12,
+    "cond_pl": "statek w drodze, możliwie daleko od lądu; tylko substancje nieszkodliwe dla środowiska morskiego (nie HME); warunki prawidła 6.1.2 (m.in. port wyjścia i następny port w obszarze specjalnym, brak odpowiednich urządzeń odbiorczych) – szczegóły do weryfikacji w tekście zał. V",
+    "cond_en": "ship en route, as far as practicable; only substances not harmful to the marine environment (non-HME); regulation 6.1.2 conditions (incl. departure and next port within the special area, no adequate reception facilities) – verify details in the Annex V text"
+   }
+  },
+  {
+   "id": "clean_deck",
+   "name_pl": "Środki czyszczące i dodatki w wodzie z mycia pokładu i burt",
+   "name_en": "Cleaning agents and additives in deck and external surface wash water",
+   "outside": {
+    "rule": "permitted",
+    "cond_pl": "tylko substancje nieszkodliwe dla środowiska morskiego (nie HME)",
+    "cond_en": "only substances not harmful to the marine environment (non-HME)"
+   },
+   "inside": {
+    "rule": "permitted",
+    "cond_pl": "tylko substancje nieszkodliwe dla środowiska morskiego (nie HME)",
+    "cond_en": "only substances not harmful to the marine environment (non-HME)"
+   }
+  },
+  {
+   "id": "carcass",
+   "name_pl": "Zwłoki zwierząt (przewożonych jako ładunek)",
+   "name_en": "Animal carcasses",
+   "outside": {
+    "rule": "carcass",
+    "min_nm": 100,
+    "cond_pl": "statek w drodze, jak najdalej od lądu; wytyczne zalecają >100 Mm i największą głębokość; zwłoki rozcięte, aby od razu zatonęły",
+    "cond_en": "ship en route, as far from land as possible; guidelines recommend >100 NM and maximum depth; carcasses split so they sink immediately"
+   },
+   "inside": {
+    "rule": "prohibited"
+   }
+  },
+  {
+   "id": "other",
+   "name_pl": "Wszystkie inne: tworzywa sztuczne, liny syntetyczne, narzędzia połowowe, olej spożywczy, popiół, opakowania, papier, szkło, metal…",
+   "name_en": "All other garbage: plastics, synthetic ropes, fishing gear, cooking oil, incinerator ashes, packing, paper, glass, metal…",
+   "outside": {
+    "rule": "prohibited"
+   },
+   "inside": {
+    "rule": "prohibited"
+   }
+  }
+ ]
+}

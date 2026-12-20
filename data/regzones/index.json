@@ -1,0 +1,7481 @@
+{
+ "note": "Region manifest. regzones.js loads a file only when its layer is on and its extent is in view (or on the planned route). status: ok | empty.",
+ "layers": {
+  "eca": [
+   {
+    "url": "data/regzones/stage1/eca.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/eca.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35.0,
+     25.0,
+     45.0,
+     82.0
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/eca_atlantic.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -75.0,
+     35.0,
+     40.0,
+     87.5
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage3/eca.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "ok"
+   }
+  ],
+  "special_areas": [
+   {
+    "url": "data/regzones/stage1/special_areas.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/special_areas.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -7.5,
+     30.0,
+     42.0,
+     47.5
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage3/special_areas.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "ok"
+   }
+  ],
+  "loadlines": [
+   {
+    "url": "data/regzones/stage1/loadlines.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/loadlines.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35.0,
+     25.0,
+     45.0,
+     82.0
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage3/loadlines.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "empty",
+    "missing_pl": "Granice stref poza Europą opisano w zał. II ICLL (46 CFR 42.30-5…-30) parametrami i nazwami miejsc bez współrzędnych: Cape Tres Puntas, Valparaíso, Coquimbo, Santos, Cape Grim, Bruny Island, Black Rock Point (Stewart Island), Port Darwin, Cape Wessel, Cape York, Wielka Rafa Koralowa, Cape Catoche, Cape San Antonio (Kuba), Hong Kong, Sual, Sajgon, Cape Kril'on, Wakkanai, Dall Island, Aden, Berbera. Uzupełnij po ustaleniu ich pozycji z oficjalnych publikacji (np. Sailing Directions, mapy morskie).",
+    "missing_en": "Zone limits outside Europe are described in ICLL Annex II (46 CFR 42.30-5…-30) by parallels, meridians and place names without coordinates: Cape Tres Puntas, Valparaíso, Coquimbo, Santos, Cape Grim, Bruny Island, Black Rock Point (Stewart Island), Port Darwin, Cape Wessel, Cape York, the Great Barrier Reef, Cape Catoche, Cape San Antonio (Cuba), Hong Kong, Sual, Saigon, Cape Kril'on, Wakkanai, Dall Island, Aden, Berbera. Fill once their positions are taken from official publications (e.g. Sailing Directions, charts)."
+   }
+  ],
+  "bwm": [
+   {
+    "url": "data/regzones/stage1/bwm.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage1/bwm_north_sea_circ56.geojson",
+    "stage": 1,
+    "region": "north-sea",
+    "extent": [
+     -5,
+     50,
+     10,
+     62
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     -165,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -75,
+     -165,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -60,
+     -165,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -45,
+     -165,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -30,
+     -165,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -15,
+     -165,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     0,
+     -165,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     15,
+     -165,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     30,
+     -165,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     45,
+     -165,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     60,
+     -165,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-180_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     75,
+     -165,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -90,
+     -150,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -75,
+     -150,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -60,
+     -150,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -45,
+     -150,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -30,
+     -150,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -15,
+     -150,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     0,
+     -150,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     15,
+     -150,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     30,
+     -150,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     45,
+     -150,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     60,
+     -150,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-165_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     75,
+     -150,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -90,
+     -135,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -75,
+     -135,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -60,
+     -135,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -45,
+     -135,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -30,
+     -135,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -15,
+     -135,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     0,
+     -135,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     15,
+     -135,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     30,
+     -135,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     45,
+     -135,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     60,
+     -135,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-150_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     75,
+     -135,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -75,
+     -120,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -60,
+     -120,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -45,
+     -120,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -30,
+     -120,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -15,
+     -120,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     0,
+     -120,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     15,
+     -120,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     30,
+     -120,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     45,
+     -120,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     60,
+     -120,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-135_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     75,
+     -120,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -90,
+     -105,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -75,
+     -105,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -60,
+     -105,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -45,
+     -105,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -30,
+     -105,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -15,
+     -105,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     0,
+     -105,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     15,
+     -105,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     30,
+     -105,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     60,
+     -105,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-120_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     75,
+     -105,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -90,
+     -90,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -75,
+     -90,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -60,
+     -90,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -45,
+     -90,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -30,
+     -90,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -15,
+     -90,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     0,
+     -90,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     15,
+     -90,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     30,
+     -90,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     45,
+     -90,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     60,
+     -90,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-105_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     75,
+     -90,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -90,
+     -75,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -75,
+     -75,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -60,
+     -75,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -45,
+     -75,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -30,
+     -75,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -15,
+     -75,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     0,
+     -75,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     15,
+     -75,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     30,
+     -75,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     45,
+     -75,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     60,
+     -75,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-90_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     75,
+     -75,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -90,
+     -60,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -75,
+     -60,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -60,
+     -60,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -45,
+     -60,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -30,
+     -60,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     0,
+     -60,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     15,
+     -60,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     30,
+     -60,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     45,
+     -60,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     60,
+     -60,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-75_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     75,
+     -60,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -90,
+     -45,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -75,
+     -45,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -60,
+     -45,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -45,
+     -45,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -30,
+     -45,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -15,
+     -45,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     0,
+     -45,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     15,
+     -45,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     30,
+     -45,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     45,
+     -45,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     60,
+     -45,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-60_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     75,
+     -45,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -90,
+     -30,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -75,
+     -30,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -60,
+     -30,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -45,
+     -30,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -30,
+     -30,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -15,
+     -30,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     0,
+     -30,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     15,
+     -30,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     30,
+     -30,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     45,
+     -30,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     60,
+     -30,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-45_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     75,
+     -30,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -90,
+     -15,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -75,
+     -15,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -60,
+     -15,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -45,
+     -15,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -30,
+     -15,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -15,
+     -15,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     0,
+     -15,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     15,
+     -15,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_-30_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -30,
+     30,
+     -15,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_-30_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -30,
+     45,
+     -15,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_-30_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -30,
+     60,
+     -15,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-30_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     75,
+     -15,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -75,
+     0,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -60,
+     0,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -45,
+     0,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -30,
+     0,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -15,
+     0,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     0,
+     0,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     15,
+     0,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_-15_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -15,
+     30,
+     0,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_-15_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -15,
+     45,
+     0,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_-15_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -15,
+     60,
+     0,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_-15_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     75,
+     0,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -75,
+     15,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -60,
+     15,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -45,
+     15,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -30,
+     15,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -15,
+     15,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     0,
+     15,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_0_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     0,
+     30,
+     15,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_0_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     0,
+     45,
+     15,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_0_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     0,
+     60,
+     15,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_0_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     75,
+     15,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_15_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -75,
+     30,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_15_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -60,
+     30,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_15_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -45,
+     30,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_15_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -30,
+     30,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_15_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     15,
+     30,
+     30,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_15_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     15,
+     45,
+     30,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_15_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     15,
+     60,
+     30,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_15_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     75,
+     30,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -75,
+     45,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -60,
+     45,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -45,
+     45,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -30,
+     45,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -15,
+     45,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     0,
+     45,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     15,
+     45,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_30_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     30,
+     30,
+     45,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_30_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     30,
+     45,
+     45,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/bwm_30_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     30,
+     60,
+     45,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_30_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     75,
+     45,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -75,
+     60,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -60,
+     60,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -45,
+     60,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -30,
+     60,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -15,
+     60,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     0,
+     60,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     15,
+     60,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     30,
+     60,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     45,
+     60,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     60,
+     60,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_45_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     75,
+     60,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -75,
+     75,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -60,
+     75,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -45,
+     75,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -30,
+     75,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -15,
+     75,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     0,
+     75,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     15,
+     75,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     60,
+     75,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_60_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     75,
+     75,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -75,
+     90,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -60,
+     90,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -45,
+     90,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -30,
+     90,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -15,
+     90,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     0,
+     90,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     15,
+     90,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     60,
+     90,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_75_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     75,
+     90,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -75,
+     105,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -60,
+     105,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -45,
+     105,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -30,
+     105,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -15,
+     105,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     0,
+     105,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     15,
+     105,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_90_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     75,
+     105,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -75,
+     120,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -60,
+     120,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -45,
+     120,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -30,
+     120,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -15,
+     120,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     0,
+     120,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     15,
+     120,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     30,
+     120,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     60,
+     120,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_105_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     75,
+     120,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -75,
+     135,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -60,
+     135,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -45,
+     135,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -30,
+     135,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -15,
+     135,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     0,
+     135,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     15,
+     135,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     30,
+     135,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     60,
+     135,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_120_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     75,
+     135,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -75,
+     150,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -60,
+     150,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -45,
+     150,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -30,
+     150,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -15,
+     150,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     0,
+     150,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     15,
+     150,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     30,
+     150,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     45,
+     150,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     60,
+     150,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_135_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     75,
+     150,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -90,
+     165,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -75,
+     165,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -60,
+     165,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -45,
+     165,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -30,
+     165,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -15,
+     165,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     0,
+     165,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     15,
+     165,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     30,
+     165,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     45,
+     165,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     60,
+     165,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_150_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     75,
+     165,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -90,
+     180,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -75,
+     180,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -60,
+     180,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -45,
+     180,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -30,
+     180,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -15,
+     180,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     0,
+     180,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     15,
+     180,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     30,
+     180,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     45,
+     180,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     60,
+     180,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/bwm_165_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     75,
+     180,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   }
+  ],
+  "garbage": [
+   {
+    "url": "data/regzones/stage1/garbage.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     -165,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -75,
+     -165,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -60,
+     -165,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -45,
+     -165,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -30,
+     -165,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -15,
+     -165,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     0,
+     -165,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     15,
+     -165,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     30,
+     -165,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     45,
+     -165,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     60,
+     -165,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-180_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     75,
+     -165,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -90,
+     -150,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -75,
+     -150,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -60,
+     -150,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -45,
+     -150,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -30,
+     -150,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     -15,
+     -150,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     0,
+     -150,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     15,
+     -150,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     30,
+     -150,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     45,
+     -150,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     60,
+     -150,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-165_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -165,
+     75,
+     -150,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -90,
+     -135,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -75,
+     -135,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -60,
+     -135,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -45,
+     -135,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -30,
+     -135,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     -15,
+     -135,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     0,
+     -135,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     15,
+     -135,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     30,
+     -135,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     45,
+     -135,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     60,
+     -135,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-150_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -150,
+     75,
+     -135,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -75,
+     -120,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -60,
+     -120,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -45,
+     -120,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -30,
+     -120,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     -15,
+     -120,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     0,
+     -120,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     15,
+     -120,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     30,
+     -120,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     45,
+     -120,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     60,
+     -120,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-135_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -135,
+     75,
+     -120,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -90,
+     -105,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -75,
+     -105,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -60,
+     -105,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -45,
+     -105,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -30,
+     -105,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     -15,
+     -105,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     0,
+     -105,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     15,
+     -105,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     30,
+     -105,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     60,
+     -105,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-120_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -120,
+     75,
+     -105,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -90,
+     -90,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -75,
+     -90,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -60,
+     -90,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -45,
+     -90,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -30,
+     -90,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     -15,
+     -90,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     0,
+     -90,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     15,
+     -90,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     30,
+     -90,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     45,
+     -90,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     60,
+     -90,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-105_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -105,
+     75,
+     -90,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -90,
+     -75,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -75,
+     -75,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -60,
+     -75,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -45,
+     -75,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -30,
+     -75,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     -15,
+     -75,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     0,
+     -75,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     15,
+     -75,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     30,
+     -75,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     45,
+     -75,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     60,
+     -75,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-90_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -90,
+     75,
+     -75,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -90,
+     -60,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -75,
+     -60,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -60,
+     -60,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -45,
+     -60,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     -30,
+     -60,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     0,
+     -60,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     15,
+     -60,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     30,
+     -60,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     45,
+     -60,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     60,
+     -60,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-75_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -75,
+     75,
+     -60,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -90,
+     -45,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -75,
+     -45,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -60,
+     -45,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -45,
+     -45,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -30,
+     -45,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     -15,
+     -45,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     0,
+     -45,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     15,
+     -45,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     30,
+     -45,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     45,
+     -45,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     60,
+     -45,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-60_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -60,
+     75,
+     -45,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -90,
+     -30,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -75,
+     -30,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -60,
+     -30,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -45,
+     -30,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -30,
+     -30,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     -15,
+     -30,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     0,
+     -30,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     15,
+     -30,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     30,
+     -30,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     45,
+     -30,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     60,
+     -30,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-45_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -45,
+     75,
+     -30,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -90,
+     -15,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -75,
+     -15,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -60,
+     -15,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -45,
+     -15,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -30,
+     -15,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     -15,
+     -15,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     0,
+     -15,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     15,
+     -15,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_-30_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -30,
+     30,
+     -15,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_-30_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -30,
+     45,
+     -15,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_-30_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -30,
+     60,
+     -15,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-30_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -30,
+     75,
+     -15,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -75,
+     0,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -60,
+     0,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -45,
+     0,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -30,
+     0,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     -15,
+     0,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     0,
+     0,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     15,
+     0,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_-15_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -15,
+     30,
+     0,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_-15_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -15,
+     45,
+     0,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_-15_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -15,
+     60,
+     0,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_-15_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -15,
+     75,
+     0,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -75,
+     15,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -60,
+     15,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -45,
+     15,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -30,
+     15,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     -15,
+     15,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     0,
+     15,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_0_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     0,
+     30,
+     15,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_0_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     0,
+     45,
+     15,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_0_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     0,
+     60,
+     15,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_0_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     0,
+     75,
+     15,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_15_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -75,
+     30,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_15_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -60,
+     30,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_15_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -45,
+     30,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_15_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     -30,
+     30,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_15_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     15,
+     30,
+     30,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_15_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     15,
+     45,
+     30,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_15_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     15,
+     60,
+     30,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_15_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     15,
+     75,
+     30,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -75,
+     45,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -60,
+     45,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -45,
+     45,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -30,
+     45,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     -15,
+     45,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     0,
+     45,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     15,
+     45,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_30_30.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     30,
+     30,
+     45,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_30_45.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     30,
+     45,
+     45,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage2/tiles/garbage_30_60.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     30,
+     60,
+     45,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_30_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     30,
+     75,
+     45,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -75,
+     60,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -60,
+     60,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -45,
+     60,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -30,
+     60,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     -15,
+     60,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     0,
+     60,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     15,
+     60,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     30,
+     60,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     45,
+     60,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     60,
+     60,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_45_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     45,
+     75,
+     60,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -75,
+     75,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -60,
+     75,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -45,
+     75,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -30,
+     75,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     -15,
+     75,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     0,
+     75,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     15,
+     75,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     60,
+     75,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_60_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     60,
+     75,
+     75,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -75,
+     90,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -60,
+     90,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -45,
+     90,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -30,
+     90,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     -15,
+     90,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     0,
+     90,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     15,
+     90,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     60,
+     90,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_75_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     75,
+     75,
+     90,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -75,
+     105,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -60,
+     105,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -45,
+     105,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -30,
+     105,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     -15,
+     105,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     0,
+     105,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     15,
+     105,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_90_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     90,
+     75,
+     105,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -75,
+     120,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -60,
+     120,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -45,
+     120,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -30,
+     120,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     -15,
+     120,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     0,
+     120,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     15,
+     120,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     30,
+     120,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     60,
+     120,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_105_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     105,
+     75,
+     120,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -75,
+     135,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -60,
+     135,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -45,
+     135,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -30,
+     135,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     -15,
+     135,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     0,
+     135,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     15,
+     135,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     30,
+     135,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     60,
+     135,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_120_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     120,
+     75,
+     135,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -75,
+     150,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -60,
+     150,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -45,
+     150,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -30,
+     150,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     -15,
+     150,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     0,
+     150,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     15,
+     150,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     30,
+     150,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     45,
+     150,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     60,
+     150,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_135_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     135,
+     75,
+     150,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -90,
+     165,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -75,
+     165,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -60,
+     165,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -45,
+     165,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -30,
+     165,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     -15,
+     165,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     0,
+     165,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     15,
+     165,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     30,
+     165,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     45,
+     165,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     60,
+     165,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_150_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     150,
+     75,
+     165,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_-90.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -90,
+     180,
+     -75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_-75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -75,
+     180,
+     -60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_-60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -60,
+     180,
+     -45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_-45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -45,
+     180,
+     -30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_-30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -30,
+     180,
+     -15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_-15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     -15,
+     180,
+     0
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_0.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     0,
+     180,
+     15
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_15.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     15,
+     180,
+     30
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_30.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     30,
+     180,
+     45
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_45.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     45,
+     180,
+     60
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_60.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     60,
+     180,
+     75
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   },
+   {
+    "url": "data/regzones/stage3/tiles/garbage_165_75.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     165,
+     75,
+     180,
+     90
+    ],
+    "minzoom": 4,
+    "status": "ok",
+    "tile": true
+   }
+  ]
+ }
+}

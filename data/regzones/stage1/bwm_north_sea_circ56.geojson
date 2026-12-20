@@ -1,0 +1,24 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generator": "tools/build_regzones.py",
+  "stage": 1,
+  "region": "baltic-north-sea",
+  "extent": [
+   -20.0,
+   46.0,
+   31.0,
+   68.0
+  ],
+  "disclaimer_pl": "Mapa ma charakter informacyjny i nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.",
+  "disclaimer_en": "The map is for information only and does not replace official charts, nautical publications or regulations.",
+  "license": "Natural Earth (public domain) + boundaries from IMO convention texts; texts: own summary with sources per feature.",
+  "title_pl": "BWM.2/Circ.56 – obszary wymiany na Morzu Północnym",
+  "title_en": "BWM.2/Circ.56 – North Sea exchange areas",
+  "todo_pl": "Uzupełnij wyłącznie współrzędnymi z aneksu 3 BWM.2/Circ.56 (obszary historyczne – wymiana niedozwolona od 8.09.2024).",
+  "todo_en": "Fill only with coordinates from BWM.2/Circ.56 Annex 3 (historic areas – exchange not permitted since 8 Sep 2024).",
+  "source": "IMO BWM.2/Circ.56 (13 Jul 2015), Annex 3",
+  "status": "EMPTY"
+ },
+ "features": []
+}

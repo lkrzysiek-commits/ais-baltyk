@@ -16,6 +16,11 @@ The portal is plain HTML/CSS with no third-party requests until the map or exter
 - To move to a custom domain, change `BASE` in tools/build_pages.py, run the script, and update robots.txt and the canonical/og tags in map.html.
 - og.png is the image shown when a link is shared (1200×630).
 
+## Regulatory zones and route planner (PL/EN)
+- The "Zones & route" / "Strefy i trasa" button on /map opens five regulatory layers (A: ECA, B: MARPOL special areas with an annex filter, C: load line zones, D: ballast water exchange, E: garbage discharge by distance from land) and a route planner (click points, distance in NM, time at a given speed, zones per leg, load line by date, ballast status, garbage categories allowed, warnings). `/map?rz=1` opens it directly. Informational only.
+- Stage 1: Baltic and North Sea. Stage 2: Europe (Mediterranean, Norwegian Sea and North-East Atlantic ECAs, Mediterranean and Black Sea special areas, European load line zones). Stage 3: North American, US Caribbean and Canadian Arctic ECAs, world special areas, plus ballast and garbage distance bands for the whole world in 15° tiles (loaded from zoom 4 or along a route). data/regzones/index.json lists the files per layer. Generators: tools/build_regzones.py, tools/build_regzones_areas.py, tools/build_regzones_tiles.py, tools/build_regzones_eca.py. Sources, method, gaps and terms to verify: data/regzones/README.md.
+- Code: regzones.js, regzones.css, i18n.js; texts in i18n/pl.json and i18n/en.json. The map has a PL/EN switch (saved in localStorage `aisb-lang`, default from the browser). map.html only exposes `window.AISB={map,ships}`; texts set by the AIS code itself stay in English.
+
 ## Deployment and testing
 - Branch: ais-v2. Keep main unchanged.
 - Cloudflare Workers static assets, using the existing wrangler.jsonc. No Vercel or new paid services.
