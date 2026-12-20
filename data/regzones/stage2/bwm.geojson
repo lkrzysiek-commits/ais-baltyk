@@ -1,0 +1,24 @@
+{
+ "type": "FeatureCollection",
+ "metadata": {
+  "generator": "tools/build_regzones.py",
+  "stage": 2,
+  "region": "europe",
+  "extent": [
+   -20.0,
+   46.0,
+   31.0,
+   68.0
+  ],
+  "disclaimer_pl": "Mapa ma charakter informacyjny i nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.",
+  "disclaimer_en": "The map is for information only and does not replace official charts, nautical publications or regulations.",
+  "license": "Natural Earth (public domain) + boundaries from IMO convention texts; texts: own summary with sources per feature.",
+  "title_pl": "wymiana balastu – Europa (Etap 2)",
+  "title_en": "ballast exchange – Europe (Stage 2)",
+  "todo_pl": "Uzupełnij według data/regzones/catalog.json i README (tylko oficjalne źródła).",
+  "todo_en": "Fill according to data/regzones/catalog.json and README (official sources only).",
+  "source": "see data/regzones/README.md",
+  "status": "EMPTY"
+ },
+ "features": []
+}

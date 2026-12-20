@@ -7,9 +7,9 @@ const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
 const ORIGIN = 'http://ais.test';
 const LEAFLET = path.dirname(require.resolve('leaflet/dist/leaflet.js'));
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json' };
+const TYPES = { '.json': 'application/json', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.geojson': 'application/geo+json' };
 
-async function open(page, query = '?rz=1') {
+async function open(page, query = '?rz=1', lang = 'en') {
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
   await page.route('**/*', route => {
@@ -23,54 +23,82 @@ async function open(page, query = '?rz=1') {
       return route.fulfill({ path: path.join(LEAFLET, url.pathname.endsWith('.js') ? 'leaflet.js' : 'leaflet.css') });
     return route.abort();
   });
-  await page.addInitScript(() => {
+  await page.addInitScript(lang => {
     localStorage.setItem('aisb-eco', '0');
+    localStorage.setItem('aisb-lang', lang);
     localStorage.setItem('aisb-view', JSON.stringify({ c: [57, 12], z: 5 }));
     window.WebSocket = class { constructor() { setTimeout(() => this.onclose && this.onclose(), 0); } send() {} close() {} };
-  });
+  }, lang);
   await page.goto(ORIGIN + '/map.html' + query);
   return errors;
 }
 
-test('zones panel: layers, legend, disclaimer and popup', async ({ page }) => {
+
+const EN = ['A · MARPOL: emission', 'B · MARPOL: special', 'C · Load lines', 'D · Ballast water', 'E · Garbage'];
+const PL = ['A · MARPOL: obszary kontroli', 'B · MARPOL: obszary specjalne', 'C · Linie ładunkowe', 'D · Wody balastowe', 'E · Odpady'];
+async function allOn(page, names) { for (const n of names) await page.locator('#rz').getByLabel(n).check(); }
+async function clickAt(page, ll) {
+  const pt = await page.evaluate(ll => { const p = AISB.map.latLngToContainerPoint(ll); return { x: p.x, y: p.y }; }, ll);
+  const box = await page.locator('#map').boundingBox();
+  await page.mouse.click(box.x + pt.x, box.y + pt.y);
+}
+
+test('zones panel (EN): layers, annex filter, legend, disclaimer and popup', async ({ page }) => {
   const errors = await open(page);
   const pane = page.locator('#rz');
   await expect(pane).toBeVisible();
-  await expect(pane).toContainText('nie zastępuje oficjalnych map');
-  for (const name of ['A · MARPOL', 'B · Linie ładunkowe', 'C · Wody balastowe']) await pane.getByLabel(name).check();
-  await expect(pane.locator('.rz-legend li')).toHaveCount(9);
-  await expect.poll(() => page.locator('.leaflet-rz-pane path').count()).toBeGreaterThan(5);
-  // Click in the Baltic Proper (no ship there): popup lists all three regimes.
-  const pt = await page.evaluate(() => { const p = AISB.map.latLngToContainerPoint([56.5, 18.5]); return { x: p.x, y: p.y }; });
-  const box = await page.locator('#map').boundingBox();
-  await page.mouse.click(box.x + pt.x, box.y + pt.y);
+  await expect(pane).toContainText('does not replace official charts');
+  await allOn(page, EN);
+  await expect(pane.locator('.rz-legend li')).toHaveCount(16);
+  await expect(pane.getByLabel('Annex II')).toBeDisabled();
+  await expect.poll(() => page.locator('.leaflet-rz-pane path').count()).toBeGreaterThan(10);
+  await clickAt(page, [56.5, 18.5]);           // Baltic Proper, far from ships
   const pop = page.locator('.rz-popup');
-  await expect(pop).toContainText('Obszar Morza Bałtyckiego');
-  await expect(pop).toContainText('Morze Bałtyckie (do równoleżnika Skaw)');
-  await expect(pop).toContainText('wymiana niemożliwa');
-  await expect(pop).toContainText('Podstawa prawna');
+  await expect(pop).toContainText('Baltic Sea ECA');
+  await expect(pop).toContainText('Annex IV special area');
+  await expect(pop).toContainText('Baltic Sea (bounded by the parallel of the Skaw)');
+  await expect(pop).toContainText('exchange not possible');
+  await expect(pop).toContainText('Garbage at this location');
+  await expect(pop.locator('tr', { hasText: 'Food waste, comminuted' })).toContainText('yes');
+  await expect(pop.locator('tr', { hasText: 'Food waste, not comminuted' })).toContainText('no');
+  // Annex filter hides Annex IV
+  await page.keyboard.press('Escape');
+  await page.locator('#rz').getByLabel('Annex IV').uncheck();
+  await expect(pane.locator('.rz-legend li.off')).toHaveCount(1);
   expect(errors).toEqual([]);
 });
 
 test('zone lookup matches the regulation boundaries', async ({ page }) => {
   await open(page);
-  await page.evaluate(() => RZ.load());
+  await page.evaluate(() => RZ.ready.then(() => RZ.load()));
   const at = (lat, lon) => page.evaluate(([a, b]) => RZ.zonesAt(a, b), [lat, lon]);
-  expect(await at(55.0, 16.0)).toEqual(expect.arrayContaining(['baltic-sea-area', 'll-baltic', 'bwm-baltic-no']));
-  expect(await at(57.5, 11.5)).toContain('baltic-sea-area');            // Kattegat, south of the Skaw parallel
-  expect(await at(58.0, 10.0)).toEqual(expect.arrayContaining(['north-sea-area', 'll-zone2']));   // Skagerrak
-  expect(await at(58.0, 10.0)).not.toContain('baltic-sea-area');
-  expect(await at(50.0, -5.5)).not.toContain('north-sea-area');          // west of 5°W
-  expect(await at(50.0, -5.5)).toContain('nw-european-waters');
-  expect(await at(61.0, -2.0)).toContain('ll-zone1');                    // west of Greenwich, north of 60°N
+  expect(await at(55.0, 16.0)).toEqual(expect.arrayContaining(['eca-baltic', 'sa-baltic-1', 'sa-baltic-4', 'sa-baltic-5', 'll-baltic', 'bwm-baltic-no', 'garb-12-100']));
+  expect(await at(57.5, 11.5)).toContain('eca-baltic');                 // Kattegat, south of the Skaw parallel
+  expect(await at(58.0, 10.0)).toEqual(expect.arrayContaining(['eca-north-sea', 'sa-north-sea-5', 'll-zone2']));
+  expect(await at(58.0, 10.0)).not.toContain('eca-baltic');
+  expect(await at(50.0, -5.5)).not.toContain('eca-north-sea');          // west of 5°W
+  expect(await at(50.0, -5.5)).toContain('sa-nwew-1');
+  expect(await at(61.0, -2.0)).toContain('ll-zone1');
   expect(await at(61.0, 2.0)).toContain('ll-zone2');
-  expect(await at(66.5, -5.0)).toContain('bwm-b41-200');                 // Norwegian Sea, far from land
+  expect(await at(66.5, -5.0)).toEqual(expect.arrayContaining(['bwm-b41-200', 'garb-100']));
+});
+
+test('garbage rules follow Annex V (outside / inside special areas)', async ({ page }) => {
+  await open(page);
+  await page.evaluate(() => RZ.ready.then(() => RZ.load()));
+  const g = (band, sa) => page.evaluate(([b, s]) => Object.fromEntries(RZ.garbageAt(b, s)), [band, sa]);
+  expect(await g(0, false)).toMatchObject({ food_comminuted: 'no', food_whole: 'no', other: 'no', clean_hold: 'yes' });
+  expect(await g(3, false)).toMatchObject({ food_comminuted: 'yes', food_whole: 'no', cargo_dry: 'no' });
+  expect(await g(12, false)).toMatchObject({ food_whole: 'yes', cargo_dry: 'yes', carcass: 'cond', other: 'no' });
+  expect(await g(100, false)).toMatchObject({ carcass: 'yes' });
+  expect(await g(3, true)).toMatchObject({ food_comminuted: 'no' });
+  expect(await g(12, true)).toMatchObject({ food_comminuted: 'yes', food_whole: 'no', cargo_dry: 'no', cargo_wash: 'cond', clean_hold: 'cond', carcass: 'no', other: 'no' });
 });
 
 test('load line season by date and ship length', async ({ page }) => {
   await open(page);
   const line = (id, date, len) => page.evaluate(async ([id, date, len]) => {
-    await RZ.load(); const f = await (await fetch('data/regzones/loadlines.geojson')).json();
+    const f = await (await fetch('data/regzones/stage1/loadlines.geojson')).json();
     return RZ.seasonLine(f.features.find(x => x.properties.id === id).properties, Date.parse(date), len); }, [id, date, len]);
   expect(await line('ll-baltic', '2026-12-20', 'gt100')).toBe('S');
   expect(await line('ll-baltic', '2026-12-20', 'le100')).toBe('W');
@@ -82,33 +110,41 @@ test('load line season by date and ship length', async ({ page }) => {
   expect(await line('ll-zone1', '2026-04-16', 'gt100')).toBe('S');
 });
 
-test('route planner: Gdańsk → Skagerrak summary and warnings', async ({ page }) => {
-  const errors = await open(page);
-  for (const name of ['A · MARPOL', 'B · Linie ładunkowe', 'C · Wody balastowe']) await page.locator('#rz').getByLabel(name).check();
-  await page.locator('#rz input[type=datetime-local]').fill('2026-12-20T08:00');
-  await page.locator('#rz input[type=datetime-local]').dispatchEvent('change');
-  await page.evaluate(() => RZ.setPoints([[54.6, 18.8], [55.3, 14.6], [57.2, 11.6], [58.0, 10.3], [58.2, 7.0]]));
-  const sum = page.locator('#rz .rz-sum');
-  await expect(sum).toContainText('Mm');
-  await expect(sum).toContainText('Obszar Morza Bałtyckiego');
-  await expect(sum).toContainText('Obszar Morza Północnego');
-  await expect(sum).toContainText('Wymagane paliwo ≤0,10% S');
-  await expect(sum).toContainText('Obowiązuje linia zimowa (W)');        // Zone II in December
-  await expect(sum).toContainText('Niemożliwa / niezalecana');
-  const r = await page.evaluate(() => { const a = RZ.analyse(); return { total: a.total, events: a.events.length }; });
-  expect(r.total).toBeGreaterThan(400);
-  expect(r.total).toBeLessThan(500);
+for (const [lang, names, expectText] of [
+  ['en', EN, ['NM', 'Baltic Sea ECA', 'North Sea ECA', 'Fuel ≤0.10% S required', 'Winter (W) load line applies', 'not possible / not recommended', 'Garbage – allowed:']],
+  ['pl', PL, ['Mm', 'ECA Morza Bałtyckiego', 'ECA Morza Północnego', 'Wymagane paliwo ≤0,10% S', 'Obowiązuje linia zimowa (W)', 'niemożliwa / niezalecana', 'Odpady – wolno:']]]) {
+  test(`route planner (${lang}): Gdańsk → Skagerrak summary and warnings`, async ({ page }) => {
+    const errors = await open(page, '?rz=1', lang);
+    await allOn(page, names);
+    const dep = page.locator('#rz input[type=datetime-local]');
+    await dep.fill('2026-12-20T08:00'); await dep.dispatchEvent('change');
+    await page.evaluate(() => RZ.setPoints([[54.6, 18.8], [55.3, 14.6], [57.2, 11.6], [58.0, 10.3], [58.2, 7.0]]));
+    const sum = page.locator('#rz .rz-sum');
+    for (const s of expectText) await expect(sum).toContainText(s);
+    const r = await page.evaluate(() => RZ.analyse().total);
+    expect(r).toBeGreaterThan(400); expect(r).toBeLessThan(500);
+    expect(errors).toEqual([]);
+  });
+}
+
+test('language switch PL/EN changes the map labels and remembers the choice', async ({ page }) => {
+  const errors = await open(page, '?rz=1', 'en');
+  await expect(page.locator('#rzb')).toHaveText('Zones & route');
+  await expect(page.locator('#wxb')).toHaveText('Precipitation radar');
+  await page.locator('#langToggle').click();
+  await expect(page.locator('#rzb')).toHaveText('Strefy i trasa');
+  await expect(page.locator('#wxb')).toHaveText('Radar opadów');
+  await expect(page.locator('#rz')).toContainText('nie zastępuje oficjalnych map');
+  await expect(page.locator('#note')).toContainText('Tylko informacyjnie');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pl');
+  expect(await page.evaluate(() => localStorage.getItem('aisb-lang'))).toBe('pl');
   expect(errors).toEqual([]);
 });
 
 test('drawing a route by clicking the map', async ({ page }) => {
   await open(page);
-  await page.locator('#rz button', { hasText: 'Rysuj trasę' }).click();
-  const box = await page.locator('#map').boundingBox();
-  for (const ll of [[55.5, 16.0], [56.5, 19.0]]) {
-    const pt = await page.evaluate(ll => { const p = AISB.map.latLngToContainerPoint(ll); return { x: p.x, y: p.y }; }, ll);
-    await page.mouse.click(box.x + pt.x, box.y + pt.y);
-  }
+  await page.locator('#rz button', { hasText: 'Draw route' }).click();
+  for (const ll of [[55.5, 16.0], [56.5, 19.0]]) await clickAt(page, ll);
   await expect(page.locator('.rz-pt')).toHaveCount(2);
-  await expect(page.locator('#rz .rz-sum')).toContainText('Dystans');
+  await expect(page.locator('#rz .rz-sum')).toContainText('Distance');
 });

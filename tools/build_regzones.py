@@ -114,6 +114,12 @@ def far_from_land(nm):
     return bb.difference(transform(inv, land_m.buffer(nm * NM, 32)))
 bwm200 = far_from_land(200).intersection(DEEP)
 bwm50 = far_from_land(50).intersection(DEEP).difference(bwm200)
+# --- MARPOL Annex V distance bands, from Natural Earth coastline (finer land for small distances)
+land_fine = transform(fwd, land_ext.intersection(box(BBOX[0] - 4, BBOX[1] - 2, BBOX[2] + 2, BBOX[3] + 2)).simplify(0.002))
+def far_fine(nm):
+    return bb.difference(transform(inv, land_fine.buffer(nm * NM, 16)))
+g3, g12, g100 = far_fine(3), far_fine(12), far_from_land(100)
+band_3_12, band_12_100 = g3.difference(g12), g12.difference(g100)
 
 def clean(g):
     g = g.difference(LAND).simplify(SIMPLIFY, preserve_topology=True)
@@ -132,160 +138,203 @@ def feat(geom, props, calc=None):
         props = {**props, 'calc': rnd(mapping(calc)['coordinates'])}
     return {'type': 'Feature', 'properties': props, 'geometry': {'type': g['type'], 'coordinates': rnd(g['coordinates'])}}
 
-GEOM_NOTE = ('Granica morska wg tekstu przepisu; linia brzegowa i zamknięcia przez ląd: Natural Earth 1:10m '
-             '(domena publiczna), uproszczone. Geometria przybliżona, wygenerowana przez tools/build_regzones.py.')
-SRC_MARPOL_SA = ['https://www.imo.org/en/ourwork/environment/pages/special-areas-marpol.aspx',
-                 'https://www.law.cornell.edu/cfr/text/33/151.06']
+def bi(key, pl, en):
+    """Bilingual property pair: key_pl / key_en."""
+    return {key + '_pl': pl, key + '_en': en}
+
+GEOM_NOTE = bi('geometry_note',
+    'Granica morska według tekstu przepisu; linia brzegowa i zamknięcia przez ląd: Natural Earth 1:10m (domena publiczna), '
+    'uproszczone o ok. 0,5–0,9 km. Geometria przybliżona (tools/build_regzones.py).',
+    'Sea boundary as described in the regulation; coastline and closing lines over land: Natural Earth 1:10m (public domain), '
+    'simplified by about 0.5–0.9 km. Approximate geometry (tools/build_regzones.py).')
+DIST_NOTE = bi('geometry_note',
+    'Wyliczone z linii brzegowej Natural Earth 1:10m (z wyspami); odległość w odwzorowaniu LAEA Europe (EPSG:3035). '
+    'Przepisy liczą „najbliższy ląd” od linii podstawowych, więc rzeczywista odległość od lądu może być mniejsza. Dokładność rzędu 1–3 km.',
+    'Computed from the Natural Earth 1:10m coastline (with islands); distance in LAEA Europe (EPSG:3035). '
+    'The regulations measure "nearest land" from the baseline, so the legal distance can be smaller. Accuracy about 1–3 km.')
 SRC_CIRC778 = 'https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf'
+SRC_SA = ['https://www.law.cornell.edu/cfr/text/33/151.06', SRC_CIRC778]
 SRC_SOX = 'https://www.imo.org/en/ourwork/environment/pages/sulphur-oxides-(sox)-%E2%80%93-regulation-14.aspx'
-ECA_REQ = ('SOx: paliwo o zawartości siarki ≤0,10% m/m (zał. VI, prawidło 14.4.3, od 1.01.2015) albo metoda równoważna '
-           '(np. płuczka spalin, prawidło 4). NOx: silniki statków zbudowanych od 1.01.2021 muszą spełniać Tier III '
-           '(zał. VI, prawidło 13.5).')
+SRC_GARB = ['https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Simplified%20overview%20of%20the%20discharge%20provisions%20of%20the%20revised%20MARPOL%20Annex%20V.pdf',
+            'https://english.ilent.nl/binaries/ilt-eng/documenten/publications/2015/03/04/summary-of-restrictions-to-discharge-of-garbage-under-marpol-annex-v/Summary+of+restrictions+to+discharge+of+garbage+into+the+sea+under+MARPOL+Annex+V.pdf']
+BALTIC_DEF = bi('boundary',
+    'Morze Bałtyckie właściwe z Zatoką Botnicką, Zatoką Fińską i wejściem do Morza Bałtyckiego do równoleżnika Skaw w Skagerraku (57°44,8′N).',
+    'The Baltic Sea proper with the Gulf of Bothnia, the Gulf of Finland and the entrance to the Baltic Sea bounded by the parallel of the Skaw in the Skagerrak at 57°44.8′N.')
+NS_DEF = bi('boundary',
+    'Morze Północne na południe od 62°N i na wschód od 4°W; Skagerrak do 57°44,8′N na wschód od Skaw; kanał La Manche z podejściami na wschód od 5°W i na północ od 48°30′N.',
+    'The North Sea southwards of 62°N and eastwards of 4°W; the Skagerrak, southern limit east of the Skaw at 57°44.8′N; the English Channel and its approaches eastwards of 5°W and northwards of 48°30′N.')
+NWEW_DEF = bi('boundary',
+    'Punkty: 48°27′N na wybrzeżu Francji; 48°27′N 006°25′W; 49°52′N 007°44′W; 50°30′N 012°W; 56°30′N 012°W; 62°N 003°W; 62°N na wybrzeżu Norwegii; 57°44,8′N na wybrzeżach Danii i Szwecji.',
+    'Points: 48°27′N on the French coast; 48°27′N 006°25′W; 49°52′N 007°44′W; 50°30′N 012°W; 56°30′N 012°W; 62°N 003°W; 62°N on the Norwegian coast; 57°44.8′N on the Danish and Swedish coasts.')
 
-def write(name, features, meta):
-    fc = {'type': 'FeatureCollection', 'metadata': meta, 'features': features}
-    (OUT / name).write_text(json.dumps(fc, ensure_ascii=False, separators=(',', ':')) + '\n')
-    print(name, round((OUT / name).stat().st_size / 1024), 'KB')
+def write(path, features, meta):
+    p = OUT / path; p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({'type': 'FeatureCollection', 'metadata': meta, 'features': features}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(path, round(p.stat().st_size / 1024), 'KB')
 
-OUT.mkdir(parents=True, exist_ok=True)
-COMMON = {'generator': 'tools/build_regzones.py', 'extent': BBOX,
-          'disclaimer': 'Informacyjnie. Nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.',
-          'license': 'Geometria: Natural Earth (domena publiczna) + granice z tekstów konwencji IMO. Teksty: opracowanie własne.'}
+COMMON = {'generator': 'tools/build_regzones.py', 'stage': 1, 'region': 'baltic-north-sea', 'extent': BBOX,
+          **bi('disclaimer', 'Mapa ma charakter informacyjny i nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.',
+               'The map is for information only and does not replace official charts, nautical publications or regulations.'),
+          'license': 'Natural Earth (public domain) + boundaries from IMO convention texts; texts: own summary with sources per feature.'}
+S1 = 'stage1/'
 
-# ---------------------------------------------------------------- A: MARPOL
-write('marpol.geojson', [
-    feat(clean(p_baltic), {
-        'id': 'baltic-sea-area', 'layer': 'marpol', 'style': 'fill', 'rule': 'eca',
-        'name': 'Obszar Morza Bałtyckiego (ECA + obszar specjalny)',
-        'type': 'ECA – SECA (SOx) i NECA (NOx); obszar specjalny MARPOL zał. I, IV i V',
-        'legal_basis': 'MARPOL zał. VI prawidła 13 i 14 (ECA); zał. I prawidło 1.11.2, zał. IV prawidło 1.5bis/11.3, zał. V (obszary specjalne). '
-                       'Granica: Morze Bałtyckie z Zatoką Botnicką, Zatoką Fińską i wejściem do Bałtyku do równoleżnika Skaw 57°44,8′N.',
-        'requirements': [
-            ECA_REQ,
-            'Zał. I: zakaz zrzutu ładunku olejowego z rejonu ładunkowego zbiornikowców; wody zęzowe z maszynowni tylko ≤15 ppm przez urządzenie filtrujące z alarmem i automatycznym zatrzymaniem.',
-            'Zał. IV: statki pasażerskie nie mogą zrzucać ścieków, chyba że przez zatwierdzoną oczyszczalnię spełniającą normy azotu i fosforu.',
-            'Zał. V: zrzut odpadków zakazany z wyjątkiem resztek żywności (≥12 Mm od lądu, statek w drodze, rozdrobnione do ≤25 mm) i ograniczonych pozostałości ładunku.'],
-        'effective': 'Zał. I: od 2.10.1983; zał. V: od 1.10.1989; SECA: od 19.05.2006 (0,10% S od 1.01.2015); NECA: od 1.01.2021; '
-                     'zał. IV: nowe statki pasażerskie od 1.06.2019, istniejące od 1.06.2021, część istniejących od 1.06.2023.',
-        'warn': ['Wymagane paliwo ≤0,10% S (lub metoda równoważna)', 'NOx Tier III dla statków zbudowanych od 1.01.2021',
-                 'Obszar specjalny MARPOL zał. I, IV, V – ograniczenia zrzutów'],
-        'sources': [*SRC_MARPOL_SA, SRC_CIRC778, SRC_SOX],
-        'uncertain': 'Numery prawideł zał. I i IV podano według stanu wiedzy autora; daty według MEPC.1/Circ.778/Rev.5.',
-        'geometry_note': GEOM_NOTE}, p_baltic),
-    feat(clean(p_ns), {
-        'id': 'north-sea-area', 'layer': 'marpol', 'style': 'fill', 'rule': 'eca', 'optional': True,
-        'name': 'Obszar Morza Północnego (ECA + obszar specjalny zał. V)',
-        'type': 'ECA – SECA (SOx) i NECA (NOx); obszar specjalny MARPOL zał. V',
-        'legal_basis': 'MARPOL zał. VI prawidła 13 i 14; zał. V (obszar Morza Północnego): Morze Północne na południe od 62°N i na wschód od 4°W, '
-                       'Skagerrak do 57°44,8′N na wschód od Skaw, kanał La Manche i podejścia na wschód od 5°W i na północ od 48°30′N.',
-        'requirements': [ECA_REQ,
-            'Zał. V: zrzut odpadków zakazany z wyjątkiem resztek żywności (≥12 Mm od lądu, statek w drodze, rozdrobnione do ≤25 mm) i ograniczonych pozostałości ładunku.'],
-        'effective': 'Zał. V: od 18.02.1991; SECA: od 22.11.2007 (0,10% S od 1.01.2015); NECA: od 1.01.2021.',
-        'warn': ['Wymagane paliwo ≤0,10% S (lub metoda równoważna)', 'NOx Tier III dla statków zbudowanych od 1.01.2021',
-                 'Obszar specjalny MARPOL zał. V – ograniczenia zrzutu odpadków'],
-        'sources': [*SRC_MARPOL_SA, SRC_CIRC778, SRC_SOX],
-        'geometry_note': GEOM_NOTE + ' Odcinek 5°W przecina estuarium Fal (Kornwalia) – zgodnie z tekstem przepisu.'}, p_ns),
-    feat(clean(p_nwew), {
-        'id': 'nw-european-waters', 'layer': 'marpol', 'style': 'outline', 'rule': 'annex1', 'optional': True,
-        'name': 'Wody Europy Północno-Zachodniej (obszar specjalny zał. I)',
-        'type': 'Obszar specjalny MARPOL zał. I (olej)',
-        'legal_basis': 'MARPOL zał. I prawidło 1.11.5 (wg MEPC.75(40)). Punkty: 48°27′N na wybrzeżu Francji; 48°27′N 006°25′W; 49°52′N 007°44′W; '
-                       '50°30′N 012°W; 56°30′N 012°W; 62°N 003°W; 62°N na wybrzeżu Norwegii; 57°44,8′N na wybrzeżach Danii i Szwecji.',
-        'requirements': ['Zakaz zrzutu ładunku olejowego z rejonu ładunkowego zbiornikowców; wody zęzowe z maszynowni tylko ≤15 ppm przez urządzenie filtrujące z alarmem i automatycznym zatrzymaniem.'],
-        'effective': 'Od 1.08.1999.',
-        'warn': ['Obszar specjalny MARPOL zał. I – zakaz zrzutów olejowych poza ≤15 ppm'],
-        'sources': ['https://www.law.cornell.edu/cfr/text/33/151.06', SRC_CIRC778],
-        'geometry_note': GEOM_NOTE}, p_nwew),
-], {**COMMON, 'title': 'MARPOL: ECA i obszary specjalne',
-    'missing': 'Nie uwzględniono nowych ECA: Morze Norweskie (MEPC 83) i Północno-Wschodni Atlantyk (MEPC.407(84), wejście w życie 1.09.2027, SOx od 1.09.2028) – brak otwartych współrzędnych w tej wersji; patrz data/regzones/README.md.'})
+# ---------------------------------------------------------------- A: ECA (MARPOL Annex VI)
+ECA_REQ = bi('requirements',
+    ['SOx i PM: paliwo o zawartości siarki ≤0,10% m/m (prawidło 14.4.3, od 1.01.2015) albo metoda równoważna, np. płuczka spalin (prawidło 4).',
+     'NOx: silniki statków zbudowanych od 1.01.2021 muszą spełniać Tier III (prawidło 13.5).'],
+    ['SOx and PM: fuel oil sulphur content ≤0.10% m/m (regulation 14.4.3, since 1 Jan 2015) or an equivalent method such as an exhaust gas cleaning system (regulation 4).',
+     'NOx: engines of ships constructed on or after 1 Jan 2021 must meet Tier III (regulation 13.5).'])
+ECA_WARN = bi('warn', ['Wymagane paliwo ≤0,10% S (lub metoda równoważna)', 'NOx Tier III dla statków zbudowanych od 1.01.2021'],
+              ['Fuel ≤0.10% S required (or equivalent method)', 'NOx Tier III for ships constructed on or after 1 Jan 2021'])
+write(S1 + 'eca.geojson', [
+    feat(clean(p_baltic), {'id': 'eca-baltic', 'layer': 'eca', 'style': 'fill', 'rule': 'eca', 'pollutants': ['SOx', 'PM', 'NOx'],
+        'in_effect': {'SOx': '2006-05-19', 'NOx': '2021-01-01'},
+        **bi('name', 'ECA Morza Bałtyckiego', 'Baltic Sea ECA'),
+        **bi('type', 'Obszar kontroli emisji: SOx i PM (SECA), NOx (NECA)', 'Emission control area: SOx and PM, NOx'),
+        **bi('legal_basis', 'MARPOL zał. VI, prawidła 13.6 i 14.3; obszar Morza Bałtyckiego jak w zał. I.', 'MARPOL Annex VI, regulations 13.6 and 14.3; Baltic Sea area as defined in Annex I.'),
+        **BALTIC_DEF, **ECA_REQ, **ECA_WARN,
+        **bi('effective', 'SOx: od 19.05.2006 (0,10% S od 1.01.2015); NOx: od 1.01.2021 (MEPC.286(71)).', 'SOx: since 19 May 2006 (0.10% S since 1 Jan 2015); NOx: since 1 Jan 2021 (MEPC.286(71)).'),
+        'sources': [SRC_CIRC778, SRC_SOX, SRC_SA[0]], **GEOM_NOTE}, p_baltic),
+    feat(clean(p_ns), {'id': 'eca-north-sea', 'layer': 'eca', 'style': 'fill', 'rule': 'eca', 'pollutants': ['SOx', 'PM', 'NOx'],
+        'in_effect': {'SOx': '2007-11-22', 'NOx': '2021-01-01'},
+        **bi('name', 'ECA Morza Północnego', 'North Sea ECA'),
+        **bi('type', 'Obszar kontroli emisji: SOx i PM (SECA), NOx (NECA)', 'Emission control area: SOx and PM, NOx'),
+        **bi('legal_basis', 'MARPOL zał. VI, prawidła 13.6 i 14.3; obszar Morza Północnego jak w zał. V; MEPC.132(53), MEPC.286(71).',
+             'MARPOL Annex VI, regulations 13.6 and 14.3; North Sea area as defined in Annex V; MEPC.132(53), MEPC.286(71).'),
+        **NS_DEF, **ECA_REQ, **ECA_WARN,
+        **bi('effective', 'SOx: od 22.11.2007 (0,10% S od 1.01.2015); NOx: od 1.01.2021.', 'SOx: since 22 Nov 2007 (0.10% S since 1 Jan 2015); NOx: since 1 Jan 2021.'),
+        'sources': [SRC_CIRC778, SRC_SOX, SRC_SA[0]], **GEOM_NOTE}, p_ns),
+], {**COMMON, **bi('title', 'MARPOL zał. VI: obszary kontroli emisji (ECA)', 'MARPOL Annex VI: emission control areas (ECA)')})
 
-# ---------------------------------------------------------------- B: Load Lines
-LL_SRC = ['https://www.law.cornell.edu/cfr/text/46/42.30-5', 'https://www.law.cornell.edu/cfr/text/46/42.30-30',
-          'https://www.law.cornell.edu/cfr/text/46/42.30-35',
-          'https://www.imo.org/en/About/Conventions/Pages/International-Convention-on-Load-Lines.aspx']
-LL_NOTE = 'Tekst ICLL 1966, zał. II (strefy, obszary i okresy sezonowe) – cytowany za 46 CFR 42.30 (tekst publiczny USA, odpowiada konwencji).'
-write('loadlines.geojson', [
-    feat(clean(p_baltic), {
-        'id': 'll-baltic', 'layer': 'loadline', 'style': 'fill', 'rule': 'll_baltic',
-        'name': 'Morze Bałtyckie (do równoleżnika Skaw)',
-        'type': 'Strefa letnia; dla statków o długości ≤100 m – zimowy obszar sezonowy',
-        'legal_basis': 'ICLL 1966 zał. II, morza zamknięte – Morze Bałtyckie (46 CFR 42.30-30). ' + LL_NOTE,
-        'requirements': ['Statki >100 m: linia letnia przez cały rok. Statki ≤100 m: linia zimowa 1.11–31.03, letnia 1.04–31.10.'],
+# ---------------------------------------------------------------- B: Special areas (one feature per annex)
+A1_REQ = bi('requirements', ['Zakaz zrzutu ładunku olejowego z rejonu ładunkowego zbiornikowców; wody zęzowe z maszynowni tylko ≤15 ppm przez urządzenie filtrujące z alarmem i automatycznym zatrzymaniem.'],
+            ['No discharge of oil from the cargo area of oil tankers; machinery space bilge water only at ≤15 ppm through filtering equipment with alarm and automatic stopping device.'])
+A1_UNC = bi('uncertain', 'Numery prawideł zał. I (15 i 34) podano według najlepszej wiedzy – do weryfikacji w tekście konwencji.',
+            'Annex I regulation numbers (15 and 34) given to the best of knowledge – verify against the convention text.')
+A5_REQ = bi('requirements', ['Zrzut odpadków zakazany z wyjątkiem rozdrobnionych odpadów żywnościowych (>12 Mm od lądu, statek w drodze) oraz – na warunkach prawidła 6.1.2 – niektórych wód z mycia ładowni. Szczegóły w warstwie E.'],
+            ['Garbage discharge prohibited except comminuted food waste (>12 NM from land, ship en route) and, under regulation 6.1.2 conditions, some hold wash water. Details in layer E.'])
+def sa(id_, annex, geom, calc, name_pl, name_en, basis_pl, basis_en, eff_pl, eff_en, req, defn, src, extra=None):
+    return feat(clean(geom), {'id': id_, 'layer': 'special', 'annex': annex, 'style': 'outline' if annex == 'I' and id_ == 'sa-nwew-1' else 'fill', 'rule': 'sa' + annex,
+        **bi('name', name_pl, name_en), **bi('type', f'Obszar specjalny MARPOL, zał. {annex}', f'MARPOL special area, Annex {annex}'),
+        **bi('legal_basis', basis_pl, basis_en), **defn, **req, **bi('effective', eff_pl, eff_en),
+        **bi('warn', [f'Obszar specjalny MARPOL zał. {annex}'], [f'MARPOL Annex {annex} special area']),
+        'sources': src, **GEOM_NOTE, **(extra or {})}, calc)
+write(S1 + 'special_areas.geojson', [
+    sa('sa-baltic-1', 'I', p_baltic, p_baltic, 'Morze Bałtyckie – obszar specjalny zał. I (olej)', 'Baltic Sea – Annex I special area (oil)',
+       'MARPOL zał. I, prawidło 1.11.2.', 'MARPOL Annex I, regulation 1.11.2.', 'Od 2.10.1983.', 'Since 2 Oct 1983.', A1_REQ, BALTIC_DEF, SRC_SA, A1_UNC),
+    sa('sa-baltic-4', 'IV', p_baltic, p_baltic, 'Morze Bałtyckie – obszar specjalny zał. IV (ścieki)', 'Baltic Sea – Annex IV special area (sewage)',
+       'MARPOL zał. IV, prawidło 11.3; MEPC.200(62), MEPC.275(69).', 'MARPOL Annex IV, regulation 11.3; MEPC.200(62), MEPC.275(69).',
+       'Nowe statki pasażerskie od 1.06.2019; istniejące od 1.06.2021; istniejące na trasach bezpośrednich spoza obszaru lub do portów na wschód od 28°10′E od 1.06.2023.',
+       'New passenger ships from 1 Jun 2019; existing ones from 1 Jun 2021; existing ones on direct routes to/from ports outside the area or east of 28°10′E from 1 Jun 2023.',
+       bi('requirements', ['Statki pasażerskie: zakaz zrzutu ścieków, chyba że przez zatwierdzoną oczyszczalnię spełniającą normy azotu i fosforu. Inne statki: zasady ogólne zał. IV.'],
+          ['Passenger ships: no sewage discharge unless through an approved treatment plant meeting nitrogen and phosphorus standards. Other ships: general Annex IV rules.']),
+       BALTIC_DEF, [SRC_CIRC778], bi('uncertain', 'Numer prawidła (11.3) do weryfikacji w tekście konwencji.', 'Regulation number (11.3) to be verified against the convention text.')),
+    sa('sa-baltic-5', 'V', p_baltic, p_baltic, 'Morze Bałtyckie – obszar specjalny zał. V (odpady)', 'Baltic Sea – Annex V special area (garbage)',
+       'MARPOL zał. V, prawidła 1 i 6; MEPC.31(26).', 'MARPOL Annex V, regulations 1 and 6; MEPC.31(26).', 'Od 1.10.1989.', 'Since 1 Oct 1989.', A5_REQ, BALTIC_DEF, [SRC_CIRC778, *SRC_GARB]),
+    sa('sa-north-sea-5', 'V', p_ns, p_ns, 'Morze Północne – obszar specjalny zał. V (odpady)', 'North Sea – Annex V special area (garbage)',
+       'MARPOL zał. V, prawidła 1 i 6; MEPC.36(28), MEPC.37(28).', 'MARPOL Annex V, regulations 1 and 6; MEPC.36(28), MEPC.37(28).', 'Od 18.02.1991.', 'Since 18 Feb 1991.',
+       A5_REQ, NS_DEF, [*SRC_SA, *SRC_GARB]),
+    sa('sa-nwew-1', 'I', p_nwew, p_nwew, 'Wody Europy Północno-Zachodniej – obszar specjalny zał. I (olej)', 'North West European waters – Annex I special area (oil)',
+       'MARPOL zał. I, prawidło 1.11.5; MEPC.75(40).', 'MARPOL Annex I, regulation 1.11.5; MEPC.75(40).', 'Od 1.08.1999.', 'Since 1 Aug 1999.', A1_REQ, NWEW_DEF, SRC_SA, A1_UNC),
+], {**COMMON, **bi('title', 'MARPOL: obszary specjalne (zał. I, II, IV, V)', 'MARPOL: special areas (Annexes I, II, IV, V)'),
+    **bi('missing', 'Zał. II: jedyny obszar specjalny (Antarktyka) leży poza Etapem 1.', 'Annex II: the only special area (Antarctic) is outside Stage 1.')})
+
+# ---------------------------------------------------------------- C: Load Lines
+LL_SRC = ['https://www.law.cornell.edu/cfr/text/46/42.30-5', 'https://www.law.cornell.edu/cfr/text/46/42.30-30', 'https://www.law.cornell.edu/cfr/text/46/42.30-35']
+LL_NOTE = bi('uncertain', 'Tekst Międzynarodowej konwencji o liniach ładunkowych, 1966, zał. II cytowany za 46 CFR 42.30 (tekst publiczny USA odpowiadający konwencji).',
+             'Text of the International Convention on Load Lines, 1966, Annex II quoted from 46 CFR 42.30 (US public text mirroring the convention).')
+write(S1 + 'loadlines.geojson', [
+    feat(clean(p_baltic), {'id': 'll-baltic', 'layer': 'loadline', 'style': 'fill', 'rule': 'll',
+        **bi('name', 'Morze Bałtyckie (do równoleżnika Skaw)', 'Baltic Sea (bounded by the parallel of the Skaw)'),
+        **bi('type', 'Strefa letnia; dla statków o długości ≤100 m – zimowy obszar sezonowy', 'Summer zone; for ships of 100 m and under – winter seasonal area'),
+        **bi('legal_basis', 'ICLL 1966, zał. II, morza zamknięte – Morze Bałtyckie (46 CFR 42.30-30).', 'ICLL 1966, Annex II, enclosed seas – Baltic Sea (46 CFR 42.30-30).'),
+        **bi('requirements', ['Statki >100 m: linia letnia przez cały rok. Statki ≤100 m: linia zimowa 1.11–31.03, letnia 1.04–31.10.'],
+             ['Ships >100 m: summer load line all year. Ships ≤100 m: winter 1 Nov–31 Mar, summer 1 Apr–31 Oct.']),
         'seasons': {'gt100': [{'from': '01-01', 'to': '12-31', 'line': 'S'}],
                     'le100': [{'from': '11-01', 'to': '03-31', 'line': 'W'}, {'from': '04-01', 'to': '10-31', 'line': 'S'}]},
-        'effective': 'Zima: 1 listopada – 31 marca; lato: 1 kwietnia – 31 października (dla statków ≤100 m).',
-        'sources': LL_SRC, 'geometry_note': GEOM_NOTE}, p_baltic),
-    feat(clean(p_z2), {
-        'id': 'll-zone2', 'layer': 'loadline', 'style': 'fill', 'rule': 'll_zone2',
-        'name': 'Północnoatlantycka zimowa strefa sezonowa II',
-        'type': 'Zimowa strefa sezonowa (obejmuje m.in. Morze Północne, Skagerrak, La Manche)',
-        'legal_basis': 'ICLL 1966 zał. II, strefa II: od 68°30′W/wybrzeże USA … 36°N … 25°W … przylądek Toriñana; bez strefy I i bez Bałtyku do równoleżnika Skaw '
-                       '(46 CFR 42.30-5(a)(2)). ' + LL_NOTE,
-        'requirements': ['Linia zimowa 1.11–31.03, letnia 1.04–31.10.'],
+        **bi('effective', 'Okresy sezonowe (≤100 m): zima 1.11–31.03, lato 1.04–31.10.', 'Seasonal periods (≤100 m): winter 1 Nov–31 Mar, summer 1 Apr–31 Oct.'),
+        'sources': LL_SRC, **LL_NOTE, **GEOM_NOTE}, p_baltic),
+    feat(clean(p_z2), {'id': 'll-zone2', 'layer': 'loadline', 'style': 'fill', 'rule': 'll',
+        **bi('name', 'Północnoatlantycka zimowa strefa sezonowa II', 'North Atlantic Winter Seasonal Zone II'),
+        **bi('type', 'Zimowa strefa sezonowa (m.in. Morze Północne, Skagerrak, La Manche)', 'Winter seasonal zone (incl. North Sea, Skagerrak, English Channel)'),
+        **bi('legal_basis', 'ICLL 1966, zał. II, strefa II (46 CFR 42.30-5(a)(2)): 68°30′W … 36°N … 25°W … przylądek Toriñana; bez strefy I i Bałtyku.',
+             'ICLL 1966, Annex II, Zone II (46 CFR 42.30-5(a)(2)): 68°30′W … 36°N … 25°W … Cape Toriñana; excluding Zone I and the Baltic.'),
+        **bi('requirements', ['Linia zimowa 1.11–31.03, letnia 1.04–31.10.'], ['Winter load line 1 Nov–31 Mar, summer 1 Apr–31 Oct.']),
         'seasons': {'all': [{'from': '11-01', 'to': '03-31', 'line': 'W'}, {'from': '04-01', 'to': '10-31', 'line': 'S'}]},
-        'effective': 'Zima: 1 listopada – 31 marca; lato: 1 kwietnia – 31 października.',
-        'sources': LL_SRC, 'geometry_note': GEOM_NOTE + ' Zakres ograniczony do obszaru mapy (46–68°N, 20°W–31°E).'}, p_z2),
-    feat(clean(p_z1), {
-        'id': 'll-zone1', 'layer': 'loadline', 'style': 'fill', 'rule': 'll_zone1',
-        'name': 'Północnoatlantycka zimowa strefa sezonowa I',
-        'type': 'Zimowa strefa sezonowa; dla statków ≤100 m – obszar Winter North Atlantic (WNA)',
-        'legal_basis': 'ICLL 1966 zał. II, strefa I: 50°W od Grenlandii do 45°N, 45°N do 15°W, 15°W do 60°N, 60°N do południka Greenwich i dalej nim na północ '
-                       '(46 CFR 42.30-5(a)(1)); linia WNA: 46 CFR 42.30-35. ' + LL_NOTE,
-        'requirements': ['Linia zimowa 16.10–15.04, letnia 16.04–15.10. Statki ≤100 m w okresie zimowym: linia zimowa północnoatlantycka (WNA).'],
+        **bi('effective', 'Zima 1.11–31.03; lato 1.04–31.10.', 'Winter 1 Nov–31 Mar; summer 1 Apr–31 Oct.'),
+        'sources': LL_SRC, **LL_NOTE, **GEOM_NOTE}, p_z2),
+    feat(clean(p_z1), {'id': 'll-zone1', 'layer': 'loadline', 'style': 'fill', 'rule': 'll',
+        **bi('name', 'Północnoatlantycka zimowa strefa sezonowa I', 'North Atlantic Winter Seasonal Zone I'),
+        **bi('type', 'Zimowa strefa sezonowa; statki ≤100 m – obszar linii WNA', 'Winter seasonal zone; ships ≤100 m – Winter North Atlantic area'),
+        **bi('legal_basis', 'ICLL 1966, zał. II, strefa I (46 CFR 42.30-5(a)(1)); linia WNA: 46 CFR 42.30-35.', 'ICLL 1966, Annex II, Zone I (46 CFR 42.30-5(a)(1)); WNA load line: 46 CFR 42.30-35.'),
+        **bi('requirements', ['Linia zimowa 16.10–15.04, letnia 16.04–15.10. Statki ≤100 m zimą: linia zimowa północnoatlantycka (WNA).'],
+             ['Winter load line 16 Oct–15 Apr, summer 16 Apr–15 Oct. Ships ≤100 m in winter: Winter North Atlantic (WNA) load line.']),
         'seasons': {'gt100': [{'from': '10-16', 'to': '04-15', 'line': 'W'}, {'from': '04-16', 'to': '10-15', 'line': 'S'}],
                     'le100': [{'from': '10-16', 'to': '04-15', 'line': 'WNA'}, {'from': '04-16', 'to': '10-15', 'line': 'S'}]},
-        'effective': 'Zima: 16 października – 15 kwietnia; lato: 16 kwietnia – 15 października.',
-        'sources': LL_SRC, 'geometry_note': GEOM_NOTE + ' Zakres ograniczony do obszaru mapy; wyspy Szetlandzkie traktuje się jako leżące na granicy (42.30-35).'}, p_z1),
-], {**COMMON, 'title': 'Linie ładunkowe: strefy i obszary sezonowe'})
+        **bi('effective', 'Zima 16.10–15.04; lato 16.04–15.10.', 'Winter 16 Oct–15 Apr; summer 16 Apr–15 Oct.'),
+        'sources': LL_SRC, **LL_NOTE, **GEOM_NOTE}, p_z1),
+], {**COMMON, **bi('title', 'Linie ładunkowe: strefy i obszary sezonowe', 'Load lines: zones and seasonal areas'),
+    **bi('missing', 'W zasięgu Etapu 1 nie ma stref tropikalnych ani letnich poza Bałtykiem.', 'Stage 1 extent contains no tropical zones and no summer zones other than the Baltic.')})
 
-# ---------------------------------------------------------------- C: BWM
-BWM_SRC = ['https://www.imo.org/en/ourwork/environment/pages/bwmconventionandguidelines.aspx',
-           'https://www.dma.dk/guides/guidance-on-exchange-and-treatment-of-ballast-water']
-D2 = ('Uwaga: od 8.09.2024 wszystkie statki objęte konwencją BWM muszą spełniać standard D-2 (oczyszczanie); '
-      'wymiana wód balastowych (D-1) jako samodzielna metoda jest wygaszona (wg Duńskiego Urzędu Morskiego). '
-      'Kryteria B-4 mogą nadal mieć znaczenie np. dla wymiany połączonej z oczyszczaniem lub środków awaryjnych – sprawdź u administracji.')
-BWM_NOTE = ('Wyliczone z danych Natural Earth 1:10m (linia brzegowa z wyspami, izobata 200 m), odległość liczona w odwzorowaniu LAEA Europe (EPSG:3035). '
-            '„Najbliższy ląd” przyjęto jako linię brzegową; jeśli liczyć od linii podstawowych, obszar będzie mniejszy. Dokładność rzędu kilku Mm.')
-write('bwm.geojson', [
-    feat(clean(bwm200), {
-        'id': 'bwm-b41-200', 'layer': 'bwm', 'style': 'fill', 'rule': 'bwm_200',
-        'name': 'Wymiana możliwa: ≥200 Mm od lądu i ≥200 m głębokości',
-        'type': 'Spełnia kryteria BWM prawidło B-4.1.1',
-        'legal_basis': 'Konwencja BWM 2004, prawidło B-4.1.1: wymiana co najmniej 200 Mm od najbliższego lądu, na głębokości co najmniej 200 m.',
-        'requirements': ['Pierwszeństwo wymiany w tym obszarze.', D2],
-        'effective': 'Konwencja w mocy od 8.09.2017; D-2 dla wszystkich statków od 8.09.2024.',
-        'warn': ['Kryteria wymiany BWM B-4.1.1 spełnione (≥200 Mm, ≥200 m)'],
-        'sources': BWM_SRC, 'geometry_note': BWM_NOTE}),
-    feat(clean(bwm50), {
-        'id': 'bwm-b41-50', 'layer': 'bwm', 'style': 'fill', 'rule': 'bwm_50',
-        'name': 'Wymiana warunkowo: ≥50 Mm od lądu i ≥200 m głębokości',
-        'type': 'Spełnia kryteria BWM prawidło B-4.1.2 (gdy B-4.1.1 niemożliwe)',
-        'legal_basis': 'Konwencja BWM 2004, prawidło B-4.1.2: gdy wymiana wg B-4.1.1 nie jest możliwa – co najmniej 50 Mm od najbliższego lądu, na głębokości co najmniej 200 m.',
-        'requirements': ['Tylko gdy wymiana ≥200 Mm od lądu nie jest możliwa. Statek nie musi zbaczać z trasy (B-4.4).', D2],
-        'effective': 'Konwencja w mocy od 8.09.2017; D-2 dla wszystkich statków od 8.09.2024.',
-        'warn': ['Kryteria wymiany BWM B-4.1.2 spełnione (≥50 Mm, ≥200 m)'],
-        'sources': BWM_SRC, 'geometry_note': BWM_NOTE}),
-    feat(clean(p_baltic), {
-        'id': 'bwm-baltic-no', 'layer': 'bwm', 'style': 'hatch', 'rule': 'bwm_no',
-        'name': 'Morze Bałtyckie – wymiana niemożliwa / niezalecana',
-        'type': 'Brak obszarów spełniających B-4.1; HELCOM: wymiana nie jest odpowiednią opcją na Bałtyku',
-        'legal_basis': 'Konwencja BWM prawidło B-4.1 (kryteria nie do spełnienia ze względu na głębokość i odległość); HELCOM Guide to Alien Species and Ballast Water Management in the Baltic Sea (2014), s. 22. '
-                       'Granica obszaru HELCOM: równoleżnik Skaw (57°44,43′N); na mapie użyto granicy MARPOL 57°44,8′N.',
-        'requirements': ['Na Bałtyku nie ma obszarów spełniających kryteria wymiany; statki opuszczające Bałtyk – wymiana dopiero na otwartym Atlantyku (wytyczne HELCOM/OSPAR, dobrowolne i przejściowe).', D2],
-        'effective': 'Wytyczne HELCOM/OSPAR od 2008 (dobrowolne, do czasu obowiązku D-2).',
-        'warn': ['Wymiana wód balastowych niemożliwa / niezalecana (Bałtyk)'],
-        'sources': ['https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Guide-to-Alien-Species-and-Ballast-Water-Management-in-the-Baltic-Sea.pdf', *BWM_SRC],
-        'geometry_note': GEOM_NOTE}, p_baltic),
-], {**COMMON, 'title': 'BWM: wymiana wód balastowych',
-    'missing': 'Obszary wymiany na Morzu Północnym (BWM.2/Circ.56, 2015; współrzędne w aneksie 3) nie zostały dodane – brak dostępu do pliku źródłowego w tej sesji. '
-               'Wg Duńskiego Urzędu Morskiego od 8.09.2024 wymiana na Morzu Północnym nie jest już dozwolona. Szablon: data/regzones/bwm_north_sea_circ56.geojson.'})
+# ---------------------------------------------------------------- D: BWM
+BWM_SRC = ['https://www.imo.org/en/ourwork/environment/pages/bwmconventionandguidelines.aspx', 'https://www.dma.dk/guides/guidance-on-exchange-and-treatment-of-ballast-water']
+D2 = bi('d2', 'Od 8.09.2024 wszystkie statki objęte konwencją BWM muszą spełniać standard D-2; sama wymiana (D-1) jest wygaszona (Duński Urząd Morski). Kryteria B-4 mogą mieć znaczenie np. przy środkach awaryjnych – sprawdź u administracji.',
+          'Since 8 Sep 2024 all ships under the BWM Convention must meet the D-2 standard; exchange alone (D-1) is phased out (Danish Maritime Authority). B-4 criteria may still matter e.g. for contingency measures – check with the administration.')
+def bwm(id_, geom, calc, style, rule, name, typ, basis, req, eff, warn, src, note):
+    return feat(clean(geom), {'id': id_, 'layer': 'bwm', 'style': style, 'rule': rule, **bi('name', *name), **bi('type', *typ), **bi('legal_basis', *basis),
+        **bi('requirements', [req[0], D2['d2_pl']], [req[1], D2['d2_en']]), **bi('effective', *eff), **bi('warn', [warn[0]], [warn[1]]), 'sources': src, **note}, calc)
+write(S1 + 'bwm.geojson', [
+    bwm('bwm-b41-200', bwm200, None, 'fill', 'bwm_200', ('Wymiana możliwa: ≥200 Mm od lądu i ≥200 m głębokości', 'Exchange possible: ≥200 NM from land and ≥200 m depth'),
+        ('Spełnia kryteria prawidła B-4.1.1 konwencji BWM', 'Meets BWM Convention regulation B-4.1.1 criteria'),
+        ('Konwencja BWM 2004, prawidło B-4.1.1.', 'BWM Convention 2004, regulation B-4.1.1.'),
+        ('Preferowany obszar wymiany.', 'Preferred exchange area.'), ('Konwencja w mocy od 8.09.2017.', 'Convention in force since 8 Sep 2017.'),
+        ('Kryteria wymiany BWM B-4.1.1 spełnione', 'BWM exchange criteria B-4.1.1 met'), BWM_SRC, DIST_NOTE),
+    bwm('bwm-b41-50', bwm50, None, 'fill', 'bwm_50', ('Wymiana warunkowo: ≥50 Mm od lądu i ≥200 m głębokości', 'Exchange conditional: ≥50 NM from land and ≥200 m depth'),
+        ('Spełnia kryteria prawidła B-4.1.2 (gdy B-4.1.1 niemożliwe)', 'Meets regulation B-4.1.2 criteria (when B-4.1.1 is not possible)'),
+        ('Konwencja BWM 2004, prawidło B-4.1.2; statek nie musi zbaczać z trasy (B-4.4).', 'BWM Convention 2004, regulation B-4.1.2; no deviation from the intended voyage required (B-4.4).'),
+        ('Tylko gdy wymiana ≥200 Mm od lądu nie jest możliwa.', 'Only when exchange ≥200 NM from land is not possible.'), ('Konwencja w mocy od 8.09.2017.', 'Convention in force since 8 Sep 2017.'),
+        ('Kryteria wymiany BWM B-4.1.2 spełnione', 'BWM exchange criteria B-4.1.2 met'), BWM_SRC, DIST_NOTE),
+    bwm('bwm-baltic-no', p_baltic, p_baltic, 'hatch', 'bwm_no', ('Morze Bałtyckie – wymiana niemożliwa / niezalecana', 'Baltic Sea – exchange not possible / not recommended'),
+        ('Brak obszarów spełniających B-4.1; HELCOM: wymiana nie jest odpowiednią opcją na Bałtyku', 'No areas meet B-4.1; HELCOM: exchange is not a suitable option in the Baltic'),
+        ('Konwencja BWM, prawidło B-4.1; HELCOM Guide to Alien Species and Ballast Water Management in the Baltic Sea (2014), s. 22. Granica HELCOM: 57°44,43′N; na mapie 57°44,8′N.',
+         'BWM Convention, regulation B-4.1; HELCOM Guide to Alien Species and Ballast Water Management in the Baltic Sea (2014), p. 22. HELCOM limit: 57°44.43′N; map uses 57°44.8′N.'),
+        ('Na Bałtyku nie ma obszarów spełniających kryteria wymiany; przy wyjściu z Bałtyku wymiana dopiero na otwartym Atlantyku (wytyczne HELCOM/OSPAR, dobrowolne).',
+         'No area in the Baltic meets the exchange criteria; ships leaving the Baltic exchange only in the open Atlantic (voluntary HELCOM/OSPAR guidance).'),
+        ('Wytyczne HELCOM/OSPAR od 2008, do czasu obowiązku D-2.', 'HELCOM/OSPAR guidance since 2008, until D-2 applies.'),
+        ('Wymiana wód balastowych niemożliwa / niezalecana (Bałtyk)', 'Ballast water exchange not possible / not recommended (Baltic)'),
+        ['https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Guide-to-Alien-Species-and-Ballast-Water-Management-in-the-Baltic-Sea.pdf', *BWM_SRC], GEOM_NOTE),
+], {**COMMON, **bi('title', 'BWM: wymiana wód balastowych', 'BWM: ballast water exchange'),
+    **bi('missing', 'Obszary wymiany na Morzu Północnym (BWM.2/Circ.56) – brak dostępu do pliku ze współrzędnymi; od 8.09.2024 wymiana tam nie jest dozwolona. Szablon: stage1/bwm_north_sea_circ56.geojson.',
+         'North Sea exchange areas (BWM.2/Circ.56) – coordinate file not accessible; since 8 Sep 2024 exchange is no longer permitted there. Template: stage1/bwm_north_sea_circ56.geojson.')})
 
-# Empty templates for data that could not be sourced
-for name, title, src in [
-    ('bwm_north_sea_circ56.geojson', 'BWM.2/Circ.56 – obszary wymiany na Morzu Północnym (do uzupełnienia)',
-     'IMO BWM.2/Circ.56 (13.07.2015), aneks 3; kopia: https://www.hbh.bremen.de/sixcms/media.php/13/North-Sea-Ballast-Water-Exchange-Areas.pdf'),
-    ('marpol_new_ecas.geojson', 'Nowe ECA: Morze Norweskie i Północno-Wschodni Atlantyk (do uzupełnienia)',
-     'MEPC 83 (Morze Norweskie), MEPC.407(84) (Płn.-Wsch. Atlantyk) – współrzędne z aneksów rezolucji')]:
-    p = OUT / name
-    p.write_text(json.dumps({'type': 'FeatureCollection', 'metadata': {**COMMON, 'title': title, 'source': src,
-        'status': 'PUSTY – uzupełnij wyłącznie współrzędnymi z oficjalnego źródła'}, 'features': []}, ensure_ascii=False, indent=1) + '\n')
+# ---------------------------------------------------------------- E: Garbage (MARPOL Annex V) distance bands
+def gband(id_, geom, band, name, typ):
+    return feat(clean(geom), {'id': id_, 'layer': 'garbage', 'style': 'fill', 'rule': 'garb', 'band': band, **bi('name', *name), **bi('type', *typ),
+        **bi('legal_basis', 'MARPOL zał. V, prawidła 4 (poza obszarami specjalnymi) i 6 (w obszarach specjalnych). Odległość liczona od najbliższego lądu.',
+             'MARPOL Annex V, regulations 4 (outside special areas) and 6 (within special areas). Distance from the nearest land.'),
+        **bi('requirements', ['Co wolno usuwać zależy od odległości od lądu i od tego, czy to obszar specjalny zał. V – patrz tabela.'],
+             ['What may be discharged depends on the distance from land and on whether this is an Annex V special area – see the table.']),
+        **bi('effective', 'Zmieniony zał. V obowiązuje od 1.01.2013 (MEPC.201(62)).', 'Revised Annex V in force since 1 Jan 2013 (MEPC.201(62)).'),
+        'sources': SRC_GARB, **DIST_NOTE})
+write(S1 + 'garbage.geojson', [
+    gband('garb-3-12', band_3_12, 3, ('Odpady: 3–12 Mm od lądu', 'Garbage: 3–12 NM from land'), ('Strefa odległości zał. V', 'Annex V distance band')),
+    gband('garb-12-100', band_12_100, 12, ('Odpady: 12–100 Mm od lądu', 'Garbage: 12–100 NM from land'), ('Strefa odległości zał. V', 'Annex V distance band')),
+    gband('garb-100', g100, 100, ('Odpady: ≥100 Mm od lądu', 'Garbage: ≥100 NM from land'), ('Strefa odległości zał. V (wytyczne dla zwłok zwierząt)', 'Annex V distance band (guidance for animal carcasses)')),
+], {**COMMON, **bi('title', 'MARPOL zał. V: usuwanie odpadów', 'MARPOL Annex V: garbage discharge'),
+    **bi('missing', 'Morze w odległości <3 Mm od lądu nie jest zaznaczone (tam zrzut odpadów jest zakazany).', 'Sea within 3 NM of land is not shaded (no garbage discharge there).')})
+
+# ---------------------------------------------------------------- empty templates (stage 1 gaps, stages 2–3)
+def template(path, title_pl, title_en, todo_pl, todo_en, src, stage, region):
+    p = OUT / path; p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps({'type': 'FeatureCollection', 'metadata': {**COMMON, 'stage': stage, 'region': region, **bi('title', title_pl, title_en),
+        **bi('todo', todo_pl, todo_en), 'source': src, 'status': 'EMPTY'}, 'features': []}, ensure_ascii=False, indent=1) + '\n')
+template('stage1/bwm_north_sea_circ56.geojson', 'BWM.2/Circ.56 – obszary wymiany na Morzu Północnym', 'BWM.2/Circ.56 – North Sea exchange areas',
+         'Uzupełnij wyłącznie współrzędnymi z aneksu 3 BWM.2/Circ.56 (obszary historyczne – wymiana niedozwolona od 8.09.2024).',
+         'Fill only with coordinates from BWM.2/Circ.56 Annex 3 (historic areas – exchange not permitted since 8 Sep 2024).',
+         'IMO BWM.2/Circ.56 (13 Jul 2015), Annex 3', 1, 'baltic-north-sea')
+for stage, region, rpl, ren in [(2, 'europe', 'Europa', 'Europe'), (3, 'world', 'świat', 'world')]:
+    for layer, lpl, len_ in [('eca', 'ECA', 'ECA'), ('special_areas', 'obszary specjalne', 'special areas'), ('loadlines', 'linie ładunkowe', 'load lines'),
+                             ('bwm', 'wymiana balastu', 'ballast exchange'), ('garbage', 'strefy odległości zał. V', 'Annex V distance bands')]:
+        template(f'stage{stage}/{layer}.geojson', f'{lpl} – {rpl} (Etap {stage})', f'{len_} – {ren} (Stage {stage})',
+                 'Uzupełnij według data/regzones/catalog.json i README (tylko oficjalne źródła).', 'Fill according to data/regzones/catalog.json and README (official sources only).',
+                 'see data/regzones/README.md', stage, region)

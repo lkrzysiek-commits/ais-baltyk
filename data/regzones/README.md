@@ -1,9 +1,26 @@
-# Strefy regulacyjne (data/regzones)
+# Strefy regulacyjne / Regulatory zones (data/regzones)
 
-Dane dla warstw „Strefy i trasa” na mapie (`regzones.js`). **Tylko informacyjnie – nie zastępują
-oficjalnych map, publikacji nautycznych ani przepisów.**
+Dane warstw „Strefy i trasa” na mapie (`regzones.js`, teksty w `i18n/`). **Tylko informacyjnie – nie zastępują
+oficjalnych map, publikacji nautycznych ani przepisów. / For information only – not a substitute for official
+charts, nautical publications or regulations.**
 
-Pliki `marpol.geojson`, `loadlines.geojson` i `bwm.geojson` są generowane:
+## Struktura / Structure
+
+| Plik | Opis |
+|---|---|
+| `index.json` | Manifest regionów: dla każdej warstwy lista plików z etapem, zasięgiem (`extent` = W,S,E,N) i statusem `ok`/`empty`. Mapa wczytuje plik tylko gdy warstwa jest włączona i zasięg jest w widoku albo na trasie. |
+| `catalog.json` | Katalog wszystkich ECA i obszarów specjalnych IMO (daty, status „od [data]”, etap, czy jest geometria). |
+| `garbage_rules.json` | Tabela MARPOL zał. V: kategoria → poza / w obszarze specjalnym → zasada, min. odległość, warunki (PL/EN). |
+| `stage1/*.geojson` | Etap 1 – Bałtyk i Morze Północne (46–68°N, 20°W–31°E). Generowane przez `tools/build_regzones.py`. |
+| `stage1/bwm_north_sea_circ56.geojson` | Pusty – do uzupełnienia (BWM.2/Circ.56). |
+| `stage2/*.geojson`, `stage3/*.geojson` | Puste szablony: Europa i świat. |
+
+Pola cech: `id`, `layer`, `rule`, `style`, `annex` (B), `pollutants` i `in_effect` (A), `seasons` (C), `band` (E),
+`from` (data, od której obszar zacznie obowiązywać – mapa pokaże „od [data]”), `sources`, `calc` (nieprzycięty
+wielokąt dla planera) oraz pary dwujęzyczne `name_pl/name_en`, `type_*`, `legal_basis_*`, `boundary_*`,
+`requirements_*`, `effective_*`, `warn_*`, `uncertain_*`, `geometry_note_*`.
+
+Generowanie Etapu 1:
 
 ```
 git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natural-earth-vector
@@ -13,41 +30,66 @@ pip install shapely pyproj
 python3 tools/build_regzones.py natural-earth-vector
 ```
 
-Każda cecha ma w `properties`: `name`, `type`, `legal_basis`, `requirements`, `effective`, `sources`,
-`geometry_note`, opcjonalnie `uncertain`, `warn` (ostrzeżenia planera), `seasons` (linie ładunkowe)
-i `calc` (nieprzycięty wielokąt używany przez planer, żeby trasy przy brzegu i w kanałach nie wypadały ze strefy).
+## Metoda i dokładność
 
-## Jak powstała geometria
+- Granice morskie wyłącznie z tekstu przepisów (współrzędne w `tools/build_regzones.py` obok cytatu). Zamknięcia
+  „po wybrzeżu” to punkty pomocnicze na lądzie (skrypt sprawdza, że leżą na lądzie), potem przycięcie linią brzegową.
+- Linia brzegowa: Natural Earth 1:10m (domena publiczna), dokładność położenia rzędu 1 km; geometria wyświetlana
+  uproszczona o ok. 0,5–0,9 km. Granica w Limfjordzie umowna.
+- Odległości od lądu (BWM 50/200 Mm, odpady 3/12/100 Mm): bufor wokół lądu z wyspami w odwzorowaniu LAEA Europe
+  (EPSG:3035), błąd odwzorowania <1–2%. Przepisy liczą „najbliższy ląd” od linii podstawowych, mapa – od linii
+  brzegowej, więc prawna odległość bywa mniejsza. Łącznie błąd rzędu 1–3 km (strefy 3/12 Mm) i kilku Mm (50/200 Mm).
+- Głębokość 200 m: izobata Natural Earth (`ne_10m_bathymetry_K_200`), generalizowana.
 
-- Granice morskie wzięto **wyłącznie z tekstu przepisów** (równoleżnik Skaw 57°44,8′N, 62°N/4°W,
-  5°W/48°30′N, punkty wód Europy Północno-Zachodniej, granice stref LL I i II). Współrzędne są w
-  `tools/build_regzones.py` obok cytatu z przepisu.
-- Tam, gdzie przepis mówi „wybrzeże”, wielokąt jest zamknięty punktami pomocniczymi na lądzie
-  (skrypt sprawdza, że leżą na lądzie), a następnie przycięty linią brzegową Natural Earth 1:10m
-  i uproszczony (~0,5–0,9 km). Granica Limfjordu jest umowna.
-- Obszary BWM (B-4.1) są **wyliczone**: odległość od lądu (Natural Earth z wyspami, bufor w EPSG:3035)
-  i izobata 200 m z Natural Earth. „Najbliższy ląd” = linia brzegowa; liczony od linii podstawowych
-  obszar byłby mniejszy. Dokładność rzędu kilku mil.
-- Zakres danych: 46–68°N, 20°W–31°E. Poza nim planer pokazuje „poza zakresem danych”.
+## Źródła / Sources
 
-## Źródła
+| Warstwa | Źródło | Link | Licencja | Zasięg | Status |
+|---|---|---|---|---|---|
+| wszystkie | Natural Earth 1:10m (ląd, wyspy, batymetria) | https://github.com/nvkelso/natural-earth-vector | domena publiczna | świat | jest |
+| A, B | MARPOL – definicje obszarów (Bałtyk, M. Północne, wody NW Europy), tekst za 33 CFR 151.06 | https://www.law.cornell.edu/cfr/text/33/151.06 | tekst urzędowy USA | Etap 1 | jest |
+| A, B | MEPC.1/Circ.778/Rev.5 – daty wszystkich ECA i obszarów specjalnych | https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf | dokument IMO (cytowane fakty) | świat (bez geometrii) | jest |
+| A | IMO – prawidło 14 (0,10% S) | https://www.imo.org/en/ourwork/environment/pages/sulphur-oxides-(sox)-%E2%80%93-regulation-14.aspx | j.w. | – | jest |
+| A | ECA Płn.-Wsch. Atlantyku (MEPC.407(84)) – daty | https://www.dnv.com/news/2026/north-east-atlantic-joins-the-expanding-network-of-ecas/ | artykuł DNV | Etap 2 | daty: jest (do potwierdzenia w rezolucji); geometria: brakuje |
+| A | ECA: Morze Śródziemne, Norweskie, Ameryka Płn., Karaiby USA, Arktyka kanadyjska – współrzędne z aneksów rezolucji MEPC | – | – | Etap 2–3 | brakuje |
+| B | Pozostałe obszary specjalne (Śródziemne, Czarne, Czerwone, Zatoki, Zat. Adeńska, Antarktyka, Oman, płd. Afryka, Karaiby) | – | – | Etap 2–3 | brakuje |
+| C | ICLL 1966 zał. II – tekst za 46 CFR 42.30-5 / 42.30-30 / 42.30-35 | https://www.law.cornell.edu/cfr/text/46/42.30-5 | tekst urzędowy USA | Etap 1 | jest |
+| C | Pozostałe strefy (tropikalne, letnie, sezonowe) – 46 CFR 42.30 | https://www.law.cornell.edu/cfr/46/part-42/subpart-42.30 | tekst urzędowy USA | świat | brakuje (do zbudowania) |
+| D | Konwencja BWM, prawidło B-4.1 | https://www.imo.org/en/ourwork/environment/pages/bwmconventionandguidelines.aspx | cytowane fakty | – | jest |
+| D | D-2 od 8.09.2024, koniec wymiany – Duński Urząd Morski | https://www.dma.dk/guides/guidance-on-exchange-and-treatment-of-ballast-water | cytowane fakty | – | jest |
+| D | HELCOM Guide to Alien Species and BWM (2014), s. 22–25 | https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Guide-to-Alien-Species-and-Ballast-Water-Management-in-the-Baltic-Sea.pdf | cytowane fakty | Bałtyk | jest |
+| D | BWM.2/Circ.56 – obszary wymiany na Morzu Północnym | https://www.hbh.bremen.de/sixcms/media.php/13/North-Sea-Ballast-Water-Exchange-Areas.pdf | dokument IMO | M. Północne | brakuje |
+| E | IMO – Simplified overview of the discharge provisions of the revised MARPOL Annex V | https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Simplified%20overview%20of%20the%20discharge%20provisions%20of%20the%20revised%20MARPOL%20Annex%20V.pdf | dokument IMO | świat | jest |
+| E | ILT (NL) – Summary of restrictions to discharge of garbage | https://english.ilent.nl/topics/developments-legislation-seagoing-vessels/annex-v-marpol | dokument administracji | świat | jest |
 
-| Warstwa | Źródło | Licencja / status |
+## Etapy 2–3 – co uzupełnić
+
+- A/B: geometria każdego obszaru z `catalog.json` z `geometry: MISSING` – współrzędne wyłącznie z aneksów rezolucji MEPC
+  lub tekstu MARPOL. Pliki: `stage2/eca.geojson`, `stage2/special_areas.geojson`, `stage3/…`.
+- C: strefy z 46 CFR 42.30 / ICLL zał. II (tropikalne, letnie, sezonowe) – granice opisane współrzędnymi w tekście.
+- D, E: obszary odległości można wyliczyć tym samym skryptem dla większego zasięgu (Natural Earth jest globalny);
+  dla dużych obszarów rozważyć kafelkowanie (np. 30°×30°) w `index.json`.
+- Wydajność: przy danych globalnych dzielić pliki na regiony/kafelki w `index.json`, upraszczać geometrię do
+  wyświetlania zależnie od skali i ewentualnie ładować warstwy dopiero od zadanego powiększenia.
+
+## Terminy do weryfikacji tłumaczenia (PL)
+
+| EN (IMO) | PL użyte na mapie | Status |
 |---|---|---|
-| Wszystkie | [Natural Earth 1:10m](https://github.com/nvkelso/natural-earth-vector) – ląd, małe wyspy, batymetria 200 m | domena publiczna |
-| A | MARPOL zał. I, V, VI – definicje obszaru Bałtyku, Morza Północnego, wód NW Europy: tekst za [33 CFR 151.06](https://www.law.cornell.edu/cfr/text/33/151.06) | tekst urzędowy USA (domena publiczna) |
-| A | Daty: [MEPC.1/Circ.778/Rev.5 (9.05.2025)](https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf), [IMO: Special Areas](https://www.imo.org/en/ourwork/environment/pages/special-areas-marpol.aspx) | dokument IMO, cytowane fakty |
-| A | Limit 0,10% S: [IMO: SOx – prawidło 14](https://www.imo.org/en/ourwork/environment/pages/sulphur-oxides-(sox)-%E2%80%93-regulation-14.aspx) | j.w. |
-| B | ICLL 1966 zał. II – tekst za [46 CFR 42.30-5](https://www.law.cornell.edu/cfr/text/46/42.30-5), [42.30-30](https://www.law.cornell.edu/cfr/text/46/42.30-30), [42.30-35](https://www.law.cornell.edu/cfr/text/46/42.30-35) | tekst urzędowy USA (domena publiczna) |
-| C | Konwencja BWM 2004, prawidło B-4.1 ([IMO](https://www.imo.org/en/ourwork/environment/pages/bwmconventionandguidelines.aspx)); D-2 od 8.09.2024 i koniec wymiany: [Duński Urząd Morski](https://www.dma.dk/guides/guidance-on-exchange-and-treatment-of-ballast-water) | cytowane fakty |
-| C | [HELCOM Guide to Alien Species and Ballast Water Management in the Baltic Sea (2014)](https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Guide-to-Alien-Species-and-Ballast-Water-Management-in-the-Baltic-Sea.pdf), s. 22–25 | cytowane fakty |
-
-## Braki (pliki do uzupełnienia)
-
-- `bwm_north_sea_circ56.geojson` – obszary wymiany na Morzu Północnym z IMO **BWM.2/Circ.56** (2015, aneks 3).
-  Plik źródłowy był niedostępny dla tej sesji, a według Duńskiego Urzędu Morskiego od 8.09.2024 wymiana
-  na Morzu Północnym nie jest już dozwolona. Uzupełniać tylko współrzędnymi z aneksu 3.
-- `marpol_new_ecas.geojson` – nowe ECA: Morze Norweskie (MEPC 83) i Północno-Wschodni Atlantyk
-  (MEPC.407(84), wejście w życie 1.09.2027, SOx od 1.09.2028). Współrzędne są w aneksach rezolucji.
-- Numery prawideł MARPOL zał. I i IV w opisach podano według najlepszej wiedzy – zaznaczone jako niepewne.
-- Sezony linii ładunkowych liczone są według daty UTC w danym punkcie trasy.
+| International Convention for the Prevention of Pollution from Ships (MARPOL) | Międzynarodowa konwencja o zapobieganiu zanieczyszczaniu morza przez statki (MARPOL) | do weryfikacji |
+| Emission Control Area (ECA) | obszar kontroli emisji (ECA) | do weryfikacji |
+| Special Area | obszar specjalny | do weryfikacji |
+| North West European waters | wody Europy Północno-Zachodniej | do weryfikacji |
+| International Convention on Load Lines, 1966 | Międzynarodowa konwencja o liniach ładunkowych, 1966 | do weryfikacji |
+| Summer zone / Winter seasonal zone / seasonal area | strefa letnia / zimowa strefa sezonowa / obszar sezonowy | do weryfikacji |
+| Summer (S) / Winter (W) / Winter North Atlantic (WNA) load line | linia letnia (S) / zimowa (W) / zimowa północnoatlantycka (WNA) | do weryfikacji |
+| BWM Convention (Ballast Water Management) | konwencja BWM (o kontroli i postępowaniu ze statkowymi wodami balastowymi i osadami) | do weryfikacji |
+| ballast water exchange / D-1, D-2 standard | wymiana wód balastowych / standard D-1, D-2 | do weryfikacji |
+| nearest land | najbliższy ląd | do weryfikacji |
+| en route | statek w drodze | do weryfikacji |
+| comminuted or ground food waste | odpady żywnościowe rozdrobnione lub zmielone | do weryfikacji |
+| cargo residues | pozostałości ładunku | do weryfikacji |
+| cleaning agents and additives | środki czyszczące i dodatki | do weryfikacji |
+| animal carcasses | zwłoki zwierząt | do weryfikacji |
+| harmful to the marine environment (HME) | szkodliwe dla środowiska morskiego (HME) | do weryfikacji |
+| exhaust gas cleaning system | płuczka spalin | do weryfikacji |
+| adequate reception facilities | odpowiednie urządzenia odbiorcze | do weryfikacji |

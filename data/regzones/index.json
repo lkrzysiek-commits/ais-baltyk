@@ -1,0 +1,207 @@
+{
+ "note": "Region manifest. regzones.js loads a file only when its layer is on and its extent is in view (or on the planned route). status: ok | empty.",
+ "layers": {
+  "eca": [
+   {
+    "url": "data/regzones/stage1/eca.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/eca.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35,
+     25,
+     45,
+     82
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage3/eca.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "empty"
+   }
+  ],
+  "special_areas": [
+   {
+    "url": "data/regzones/stage1/special_areas.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/special_areas.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35,
+     25,
+     45,
+     82
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage3/special_areas.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "empty"
+   }
+  ],
+  "loadlines": [
+   {
+    "url": "data/regzones/stage1/loadlines.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/loadlines.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35,
+     25,
+     45,
+     82
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage3/loadlines.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "empty"
+   }
+  ],
+  "bwm": [
+   {
+    "url": "data/regzones/stage1/bwm.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage1/bwm_north_sea_circ56.geojson",
+    "stage": 1,
+    "region": "north-sea",
+    "extent": [
+     -5,
+     50,
+     10,
+     62
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage2/bwm.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35,
+     25,
+     45,
+     82
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage3/bwm.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "empty"
+   }
+  ],
+  "garbage": [
+   {
+    "url": "data/regzones/stage1/garbage.geojson",
+    "stage": 1,
+    "region": "baltic-north-sea",
+    "extent": [
+     -20,
+     46,
+     31,
+     68
+    ],
+    "status": "ok"
+   },
+   {
+    "url": "data/regzones/stage2/garbage.geojson",
+    "stage": 2,
+    "region": "europe",
+    "extent": [
+     -35,
+     25,
+     45,
+     82
+    ],
+    "status": "empty"
+   },
+   {
+    "url": "data/regzones/stage3/garbage.geojson",
+    "stage": 3,
+    "region": "world",
+    "extent": [
+     -180,
+     -90,
+     180,
+     90
+    ],
+    "status": "empty"
+   }
+  ]
+ }
+}
