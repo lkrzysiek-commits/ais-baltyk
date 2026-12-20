@@ -129,5 +129,8 @@
  "yes": "tak",
  "no": "nie",
  "cond": "warunkowo",
- "garb_min": "> {n} Mm od lądu"
+ "garb_min": "> {n} Mm od lądu",
+ "line_T": "tropikalna (T)",
+ "stage": "Etap {s}",
+ "zoom_tiles": "Przybliż mapę (poziom 4+), aby zobaczyć strefy odległości poza Bałtykiem i Morzem Północnym."
 }

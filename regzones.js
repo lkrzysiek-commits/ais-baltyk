@@ -14,7 +14,12 @@ const ANNEXES = ['I', 'II', 'IV', 'V'];
 const COLORS = {
   'eca-baltic': '#1f6feb', 'eca-north-sea': '#58a6ff',
   'sa-baltic-1': '#8d5524', 'sa-nwew-1': '#8d5524', 'sa-baltic-4': '#c2185b', 'sa-baltic-5': '#2e7d32', 'sa-north-sea-5': '#66bb6a',
-  'll-baltic': '#8e44ad', 'll-zone2': '#c39bd3', 'll-zone1': '#5b2c6f',
+  'll-baltic': '#8e44ad', 'll-zone2': '#c39bd3', 'll-zone2-wna': '#a569bd', 'll-zone1': '#5b2c6f',
+  'eca-mediterranean': '#3b82f6',
+  'sa-med-1': '#8d5524', 'sa-med-5': '#43a047', 'sa-black-1': '#8d5524', 'sa-black-5': '#43a047', 'sa-red-1': '#8d5524', 'sa-red-5': '#43a047',
+  'sa-gulfs-1': '#8d5524', 'sa-gulfs-5': '#43a047', 'sa-aden-1': '#8d5524', 'sa-antarctic-1': '#8d5524', 'sa-antarctic-2': '#ef6c00', 'sa-antarctic-5': '#43a047',
+  'sa-oman-1': '#8d5524', 'sa-safr-1': '#8d5524', 'sa-caribbean-5': '#43a047',
+  'll-summer-atl': '#f4d03f', 'll-tropical': '#e67e22', 'll-med': '#f7dc6f', 'll-med-winter': '#a9cce3', 'll-black': '#f9e79f', 'll-black-winter': '#aed6f1',
   'bwm-b41-200': '#0f9d8a', 'bwm-b41-50': '#7fd3c5', 'bwm-baltic-no': '#d62f2f',
   'garb-3-12': '#fcd34d', 'garb-12-100': '#f59e0b', 'garb-100': '#b45309' };
 
@@ -94,22 +99,38 @@ const getJSON = u => fetch(u).then(r => { if (!r.ok) throw Error(u + ': HTTP ' +
 let initP = null;
 function init() { return initP || (initP = Promise.all([getJSON('data/regzones/index.json'), getJSON('data/regzones/garbage_rules.json')])
   .then(([m, g]) => { manifest = m; garbRules = g; }).catch(e => { initP = null; status(t('load_error', { e: e.message })); throw e; })); }
-/* Loads every non-empty file of the given layers that overlaps the extent [w, s, e, n]. */
-function ensure(layers, ext) {
+/* Loads every non-empty file of the given layers that overlaps one of the boxes [w, s, e, n].
+   Tiled files (world distance bands) have a minzoom: from the map view they load only when zoomed in;
+   for a route, boxes along the route are passed with zoom = Infinity. */
+function ensure(layers, ext, zoom = Infinity) {
+  const boxes = typeof ext[0] === 'number' ? [ext] : ext;
   return init().then(() => Promise.all(layers.flatMap(k => (manifest.layers[FILE_KEY[k]] || [])
-    .filter(f => f.status === 'ok' && boxHit(ext, f.extent)).map(f => {
+    .filter(f => f.status === 'ok' && !(f.minzoom > zoom) && boxes.some(b => boxHit(b, f.extent))).map(f => {
       if (!files.has(f.url)) files.set(f.url, getJSON(f.url).then(fc => addFeatures(k, fc))
         .catch(e => { files.delete(f.url); status(t('load_error', { e: e.message })); throw e; }));
       return files.get(f.url); }))))
     .then(() => {}, () => {}); }
-const viewExt = () => { const b = map.getBounds(); return [b.getWest(), b.getSouth(), b.getEast(), b.getNorth()]; };
+/* Map view as one or two boxes in -180…180 (split at the antimeridian). */
+function viewExt() { const b = map.getBounds(), s = Math.max(-90, b.getSouth()), n = Math.min(90, b.getNorth());
+  if (b.getEast() - b.getWest() >= 360) return [[-180, s, 180, n]];
+  const w = L.Util.wrapNum(b.getWest(), [-180, 180], true), e = w + (b.getEast() - b.getWest());
+  return e <= 180 ? [[w, s, e, n]] : [[w, s, 180, n], [-180, s, e - 360, n]]; }
+const ensureView = layers => ensure(layers, viewExt(), map.getZoom());
+/* Small boxes every ~60 NM along the route, so only the tiles it crosses are loaded. */
+function routeBoxes() { const out = [];
+  for (let i = 1; i < st.pts.length; i++) { const a = st.pts[i - 1], b = st.pts[i], n = Math.max(1, Math.ceil(gcDist(a, b) / 60));
+    for (let j = 0; j <= n; j++) { const [la, lo] = gcInterp(a, b, j / n), x = L.Util.wrapNum(lo, [-180, 180], true); out.push([x - .6, la - .6, x + .6, la + .6]); } }
+  return out; }
 function routeExt() { if (!st.pts.length) return null; let e = [180, 90, -180, -90];
   for (const [la, lo] of st.pts) e = [Math.min(e[0], lo), Math.min(e[1], la), Math.max(e[2], lo), Math.max(e[3], la)]; return e; }
+const byId = new Map();
 function addFeatures(k, fc) {
-  (meta[k] = meta[k] || []).push(fc.metadata || {});
+  if (!fc.metadata || !fc.metadata.tile) (meta[k] = meta[k] || []).push(fc.metadata || {});
   for (const f of fc.features) { const p = f.properties;
     const calc = p.calc ? prep({ type: typeof p.calc[0][0][0] === 'number' ? 'Polygon' : 'MultiPolygon', coordinates: p.calc }) : prep(f.geometry);
     const z = { k, p, calc, disp: prep(f.geometry) };
+    // Pieces of one zone from several files (stages, tiles) share an id: the first one represents them.
+    const id = k + '|' + p.id; if (byId.has(id)) z.rep = byId.get(id); else byId.set(id, z);
     z.layer = L.geoJSON(f.geometry, { ...styleOf(z), style: () => styleOf(z) });
     zones.push(z); }
   applyLayers(); }
@@ -117,8 +138,10 @@ function styleOf(z) { const c = COLORS[z.p.id] || '#555', base = { pane: 'rzPane
   if (z.k === 'special' && z.p.annex === 'I') return { ...base, color: c, weight: 2, dashArray: '8 6', fill: false };
   if (z.k === 'special' && z.p.annex === 'IV') return { ...base, color: c, weight: 2, dashArray: '2 5', fill: false };
   if (z.p.style === 'hatch') return { ...base, color: c, weight: 1.5, fillColor: c, fillOpacity: .12, dashArray: '4 4', className: 'rz-hatch' };
-  if (from(z.p)) return { ...base, color: c, weight: 1.5, dashArray: '3 6', fillColor: c, fillOpacity: .08 };
+  if (from(z.p) || z.p.not_in_effect) return { ...base, color: c, weight: 1.5, dashArray: '3 6', fillColor: c, fillOpacity: .08 };
+  if (z.p.tile) return { ...base, stroke: false, fillColor: c, fillOpacity: z.k === 'garbage' ? .18 : .22 };   // no seams between tiles
   return { ...base, color: c, weight: 1, opacity: .7, fillColor: c, fillOpacity: z.k === 'garbage' ? .18 : .22 }; }
+const later = p => from(p) ? ' (' + t('from', { d: fmtD(from(p)) }) + ')' : p.not_in_effect ? ' (' + t('status_not_in_effect') + ')' : '';
 function visible(z) { return st.on[z.k] && (z.k !== 'special' || st.annex[z.p.annex]); }
 function applyLayers() {
   for (const k of LAYERS) { if (st.on[k]) groups[k].addTo(map); else groups[k].remove(); }
@@ -128,7 +151,8 @@ function addHatch() {
   if (document.getElementById('rzHatchDef')) return;
   const svg = map.getPane('rzPane').querySelector('svg'); if (!svg) return;
   svg.insertAdjacentHTML('afterbegin', '<defs id="rzHatchDef"><pattern id="rzHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#d62f2f" fill-opacity=".08"/><line x1="0" y1="0" x2="0" y2="8" stroke="#d62f2f" stroke-width="2.5" stroke-opacity=".45"/></pattern></defs>'); }
-map.on('moveend', () => { const on = LAYERS.filter(k => st.on[k]); if (on.length) ensure(on, viewExt()); });
+map.on('moveend', () => { const on = LAYERS.filter(k => st.on[k]); if (on.length) ensureView(on); });
+map.on('zoomend', () => legend());
 
 /* ---------- click: popup with every visible zone at the point ---------- */
 const panelEl = document.getElementById('panel');
@@ -157,12 +181,13 @@ function garbageTable(lon, lat) {
   return box; }
 function popupHtml(hit, garb) {
   const box = $('div');
-  for (const z of hit) { const p = z.p, s = $('section'), f = from(p);
-    s.append($('h3', {}, $('i', { style: 'background:' + COLORS[p.id] }), P(p, 'name') + (f ? ' (' + t('from', { d: fmtD(f) }) + ')' : '')),
+  for (const z of hit) { const p = z.p, s = $('section');
+    s.append($('h3', {}, $('i', { style: 'background:' + COLORS[p.id] }), P(p, 'name') + later(p)),
       $('p', { class: 'rz-type', text: P(p, 'type') + (p.pollutants ? ' · ' + p.pollutants.join(', ') : '') }),
       $('p', {}, $('b', { text: t('legal_basis') + ': ' }), P(p, 'legal_basis')));
     if (P(p, 'boundary')) s.append($('p', { class: 'rz-geo' }, $('b', { text: t('boundary') + ': ' }), P(p, 'boundary')));
     s.append($('ul', {}, ...(P(p, 'requirements') || []).map(r => $('li', { text: r }))), $('p', {}, $('b', { text: t('effective') + ': ' }), P(p, 'effective') || '–'));
+    if (P(p, 'not_in_effect_note')) s.append($('p', { class: 'rz-unc', text: P(p, 'not_in_effect_note') }));
     if (P(p, 'uncertain')) s.append($('p', { class: 'rz-unc', text: '⚠ ' + t('uncertain') + ': ' + P(p, 'uncertain') }));
     s.append($('p', { class: 'rz-src' }, t('sources') + ': ', ...srcLinks(p.sources)), $('p', { class: 'rz-geo', text: P(p, 'geometry_note') || '' }));
     box.append(s); }
@@ -206,7 +231,7 @@ function legend() {
   if (!el.layers) return;
   el.layers.replaceChildren(...LAYERS.map(k => {
     const box = $('div', { class: 'rz-layer' });
-    const cb = $('input', { type: 'checkbox', onchange: e => { st.on[k] = e.target.checked; save(); applyLayers(); if (st.on[k]) ensure([k], viewExt()); routeChanged(false); } });
+    const cb = $('input', { type: 'checkbox', onchange: e => { st.on[k] = e.target.checked; save(); applyLayers(); if (st.on[k]) ensureView([k]); routeChanged(false); } });
     cb.checked = st.on[k];
     box.append($('label', { class: 'f rz-main' }, cb, t('layer_' + k)));
     if (k === 'special') box.append($('div', { class: 'rz-annex' }, t('annex_filter') + ' ', ...ANNEXES.map(a => {
@@ -214,12 +239,15 @@ function legend() {
       const c = $('input', { type: 'checkbox', disabled: known && !has, onchange: e => { st.annex[a] = e.target.checked; save(); applyLayers(); routeChanged(false); } });
       c.checked = st.annex[a];
       return $('label', { class: 'f', title: known && !has ? t('annex_none') : '' }, c, t('annex', { a })); })));
-    const mine = zones.filter(z => z.k === k);
-    if (mine.length) box.append($('ul', { class: 'rz-legend' }, ...mine.map(z => { const f = from(z.p);
-      return $('li', { class: visible(z) ? '' : 'off' }, $('i', { class: 'rz-sw ' + swClass(z), style: '--c:' + COLORS[z.p.id] }), P(z.p, 'name') + (f ? ' (' + t('from', { d: fmtD(f) }) + ')' : '')); })));
+    const mine = zones.filter(z => z.k === k && !z.rep);
+    if (mine.length) box.append($('ul', { class: 'rz-legend' }, ...mine.map(z =>
+      $('li', { class: visible(z) ? '' : 'off' }, $('i', { class: 'rz-sw ' + swClass(z), style: '--c:' + COLORS[z.p.id] }), P(z.p, 'name') + later(z.p)))));
+    if ((k === 'bwm' || k === 'garbage') && st.on[k] && map.getZoom() < 4) box.append($('p', { class: 'rz-note', text: t('zoom_tiles') }));
     return box; }));
   if (el.missing) { while (el.missing.children.length > 1) el.missing.lastChild.remove();
     for (const k of LAYERS) for (const m of meta[k] || []) if (P(m, 'missing')) el.missing.append($('p', { text: t('layer_' + k) + ': ' + P(m, 'missing') }));
+    if (manifest) for (const k of LAYERS) for (const f of manifest.layers[FILE_KEY[k]] || []) if (f.status === 'empty' && P(f, 'missing'))
+      el.missing.append($('p', { text: t('layer_' + k) + ' (' + t('stage', { s: f.stage }) + '): ' + P(f, 'missing') }));
     el.missing.append($('p', { text: t('missing_info') })); } }
 let catalogData = null;
 function catalog() {
@@ -255,7 +283,7 @@ function routeChanged(redraw = true) {
   const ext = routeExt(), seq = ++calcSeq;
   if (st.pts.length < 2 || !ext) { lastCalc = null; summary(null); return Promise.resolve(); }
   summary('loading');
-  return ensure(LAYERS, ext).then(() => { if (seq !== calcSeq) return; lastCalc = analyse(); summary(lastCalc); }); }
+  return ensure(LAYERS, routeBoxes()).then(() => { if (seq !== calcSeq) return; lastCalc = analyse(); summary(lastCalc); }); }
 
 /* Walks the route in STEP-NM samples: zones of every layer, load line by date, ballast status, garbage band. */
 function analyse() {
@@ -269,7 +297,7 @@ function analyse() {
       const mid = gcInterp(a, b, (j + .5) / n), at = nm + seg * (j + .5), ms = t0 + at / spd * 3600e3;
       const lat = mid[0], lon = mid[1], inNow = new Set();
       let llZone = null, bw = 'bwm_none', band = 0, sa5 = false;
-      for (const z of zones) { if (!inPolys(z.calc, lon, lat)) continue; inNow.add(z);
+      for (const z0 of zones) { if (!inPolys(z0.calc, lon, lat)) continue; const z = z0.rep || z0; if (inNow.has(z)) continue; inNow.add(z);
         if (z.k === 'garbage') { band = Math.max(band, z.p.band); continue; }
         const r = res.per.get(z) || { d: 0 }; r.d += seg; res.per.set(z, r);
         leg.zones.set(z, (leg.zones.get(z) || 0) + seg);
@@ -280,8 +308,10 @@ function analyse() {
       if (llZone) { const line = seasonLine(llZone.p, ms, st.len) || 'unknown', key = llZone.p.id + '|' + line;
         leg.lines.set(key, (leg.lines.get(key) || 0) + seg);
         if (prevLine !== key) { res.events.push({ at, ms, z: llZone, kind: 'line', line }); prevLine = key; }
-        for (const g of garbageAt(band, sa5)) if (g.ok !== 'no') { const k2 = g.c.id + '|' + g.ok; leg.garb.set(k2, (leg.garb.get(k2) || 0) + seg); } }
+      }
       else { leg.noData += seg; prevLine = null; }
+      if (inExtent(lon, lat)) { for (const g of garbageAt(band, sa5)) if (g.ok !== 'no') { const k2 = g.c.id + '|' + g.ok; leg.garb.set(k2, (leg.garb.get(k2) || 0) + seg); } }
+      else leg.garbNoData = (leg.garbNoData || 0) + seg;
       leg.bwm.set(bw, (leg.bwm.get(bw) || 0) + seg);
       prevIn = inNow; }
     nm += d; res.legs.push(leg); }
@@ -315,14 +345,15 @@ function summary(r) {
     if (st.on.bwm) li.append($('div', { text: t('bwm_leg', { z: [...g.bwm].map(([k, d]) => t(k) + ' (' + fmt(d) + ' ' + NMU + ')').join('; ') }) }));
     if (st.on.garbage) { const yes = [], cond = [];
       for (const [k, d] of g.garb) { const [id, ok] = k.split('|'), c = garbRules.categories.find(x => x.id === id); (ok === 'yes' ? yes : cond).push(P(c, 'name') + ' (' + fmt(d) + ' ' + NMU + ')'); }
-      li.append($('div', { class: 'rz-garb-leg', text: t('garb_leg', { y: yes.join('; ') || t('garb_nothing') }) + (cond.length ? ' · ' + t('garb_cond', { c: cond.join('; ') }) : '') })); }
+      li.append($('div', { class: 'rz-garb-leg', text: t('garb_leg', { y: yes.join('; ') || t('garb_nothing') }) + (cond.length ? ' · ' + t('garb_cond', { c: cond.join('; ') }) : '')
+        + (g.garbNoData > .01 ? '; ' + t('out_of_data', { d: fmt(g.garbNoData) }) : '') })); }
     legs.append(li); }
   if (shown.length) s.append($('h3', { text: t('legs') }), legs);
   const ev = r.events.filter(e => st.on[e.z.k] && visible(e.z));
   if (ev.length) { const ul = $('ul', { class: 'rz-warn' });
-    for (const e of ev) { const when = (isFinite(e.ms) ? fmtT(e.ms) + ' · ' : '') + fmt(e.at) + ' ' + NMU, f = from(e.z.p);
+    for (const e of ev) { const when = (isFinite(e.ms) ? fmtT(e.ms) + ' · ' : '') + fmt(e.at) + ' ' + NMU;
       if (e.kind === 'line') ul.append($('li', {}, $('small', { text: when }), ' ', $('b', { text: t('line_now', { l: t('line_' + e.line) }) }), ' – ' + P(e.z.p, 'name')));
-      else if (P(e.z.p, 'warn')) ul.append($('li', {}, $('small', { text: when }), ' ', $('b', { text: t('enter', { z: P(e.z.p, 'name') }) + (f ? ' (' + t('from', { d: fmtD(f) }) + ')' : '') }), $('br'), P(e.z.p, 'warn').join(' · '))); }
+      else if (P(e.z.p, 'warn')) ul.append($('li', {}, $('small', { text: when }), ' ', $('b', { text: t('enter', { z: P(e.z.p, 'name') }) + later(e.z.p) }), $('br'), P(e.z.p, 'warn').join(' · '))); }
     s.append($('h3', { text: t('warnings') }), ul); }
   s.append($('p', { class: 'rz-disc', text: t('disclaimer') })); }
 
@@ -336,9 +367,9 @@ function shipsTick() {
   for (const s of A.ships.values()) {
     if (s.lat == null || !s.t || now - s.t > 2 * 3600e3) continue;
     let first = null;
-    for (const z of vis) if (inPolys(z.calc, s.lon, s.lat)) { count.set(z, (count.get(z) || 0) + 1); first = first || z; }
+    for (const z of vis) if (inPolys(z.calc, s.lon, s.lat)) { const r = z.rep || z; count.set(r, (count.get(r) || 0) + 1); first = first || z; }
     if (first && drawn < 3000) { drawn++; L.circleMarker([s.lat, s.lon], { pane: 'rzRoute', radius: 8, color: COLORS[first.p.id], weight: 2, fill: false, interactive: false }).addTo(shipLayer); } }
-  el.shipsOut.replaceChildren(...vis.map(z => $('div', { text: P(z.p, 'name') + ': ' + (count.get(z) || 0) })), $('small', { text: t('ships_note') }));
+  el.shipsOut.replaceChildren(...vis.filter(z => !z.rep).map(z => $('div', { text: P(z.p, 'name') + ': ' + (count.get(z) || 0) })), $('small', { text: t('ships_note') }));
   shipTimer = setTimeout(shipsTick, 30000); }
 
 /* ---------- start ---------- */
@@ -346,11 +377,12 @@ const started = I.ready.then(() => {
   buildPane(); drawRoute();
   document.addEventListener('aisb:lang', () => { buildPane(); if (catalogData && el.catalog.open) catalog(); map.closePopup(); });
   if (new URLSearchParams(location.search).has('rz')) setOpen(true);
-  const on = LAYERS.filter(k => st.on[k]); if (on.length) ensure(on, viewExt());
+  const on = LAYERS.filter(k => st.on[k]); if (on.length) ensureView(on);
   if (st.pts.length > 1) routeChanged(false);
 });
 window.RZ = { ready: started, analyse: () => lastCalc, seasonLine, gcDist,
   garbageAt: (band, sa) => { if (!garbRules) return []; return garbageAt(band, sa).map(g => [g.c.id, g.ok]); },
-  load: () => ensure(LAYERS, [-180, -90, 180, 90]), zonesAt: (lat, lon) => zones.filter(z => inPolys(z.calc, lon, lat)).map(z => z.p.id),
+  load: (ext = [-180, -90, 180, 90]) => ensure(LAYERS, ext), zonesAt: (lat, lon) => [...new Set(zones.filter(z => inPolys(z.calc, lon, lat)).map(z => z.p.id))],
+  loadAt: (lat, lon) => ensure(LAYERS, [lon - .1, lat - .1, lon + .1, lat + .1]),
   setPoints: p => { st.pts = p; return routeChanged(); } };
 })();

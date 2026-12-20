@@ -1,23 +1,23 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generator": "tools/build_regzones.py",
+  "generator": "tools/build_regzones_areas.py",
   "stage": 3,
   "region": "world",
   "extent": [
-   -20.0,
-   46.0,
-   31.0,
-   68.0
+   -180,
+   -90,
+   180,
+   90
   ],
   "disclaimer_pl": "Mapa ma charakter informacyjny i nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.",
   "disclaimer_en": "The map is for information only and does not replace official charts, nautical publications or regulations.",
-  "license": "Natural Earth (public domain) + boundaries from IMO convention texts; texts: own summary with sources per feature.",
-  "title_pl": "linie ładunkowe – świat (Etap 3)",
-  "title_en": "load lines – world (Stage 3)",
-  "todo_pl": "Uzupełnij według data/regzones/catalog.json i README (tylko oficjalne źródła).",
-  "todo_en": "Fill according to data/regzones/catalog.json and README (official sources only).",
-  "source": "see data/regzones/README.md",
+  "license": "Natural Earth (public domain) + limits from IMO convention texts (via 33 CFR 151.06, 46 CFR 42.30, MEPC.361(79)); texts: own summary with sources per feature.",
+  "title_pl": "Linie ładunkowe – świat (Etap 3)",
+  "title_en": "Load lines – world (Stage 3)",
+  "todo_pl": "Granice stref poza Europą opisano w zał. II ICLL (46 CFR 42.30-5…-30) parametrami i nazwami miejsc bez współrzędnych: Cape Tres Puntas, Valparaíso, Coquimbo, Santos, Cape Grim, Bruny Island, Black Rock Point (Stewart Island), Port Darwin, Cape Wessel, Cape York, Wielka Rafa Koralowa, Cape Catoche, Cape San Antonio (Kuba), Hong Kong, Sual, Sajgon, Cape Kril'on, Wakkanai, Dall Island, Aden, Berbera. Uzupełnij po ustaleniu ich pozycji z oficjalnych publikacji (np. Sailing Directions, mapy morskie).",
+  "todo_en": "Zone limits outside Europe are described in ICLL Annex II (46 CFR 42.30-5…-30) by parallels, meridians and place names without coordinates: Cape Tres Puntas, Valparaíso, Coquimbo, Santos, Cape Grim, Bruny Island, Black Rock Point (Stewart Island), Port Darwin, Cape Wessel, Cape York, the Great Barrier Reef, Cape Catoche, Cape San Antonio (Cuba), Hong Kong, Sual, Saigon, Cape Kril'on, Wakkanai, Dall Island, Aden, Berbera. Fill once their positions are taken from official publications (e.g. Sailing Directions, charts).",
+  "source": "ICLL 1966 Annex II; 46 CFR 42.30",
   "status": "EMPTY"
  },
  "features": []

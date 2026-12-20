@@ -129,5 +129,8 @@
  "yes": "yes",
  "no": "no",
  "cond": "conditional",
- "garb_min": "> {n} NM from land"
+ "garb_min": "> {n} NM from land",
+ "line_T": "Tropical (T)",
+ "stage": "Stage {s}",
+ "zoom_tiles": "Zoom in (level 4+) to see the distance bands outside the Baltic and North Sea."
 }

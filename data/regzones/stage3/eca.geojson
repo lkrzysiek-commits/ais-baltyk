@@ -1,23 +1,23 @@
 {
  "type": "FeatureCollection",
  "metadata": {
-  "generator": "tools/build_regzones.py",
+  "generator": "tools/build_regzones_areas.py",
   "stage": 3,
   "region": "world",
   "extent": [
-   -20.0,
-   46.0,
-   31.0,
-   68.0
+   -180,
+   -90,
+   180,
+   90
   ],
   "disclaimer_pl": "Mapa ma charakter informacyjny i nie zastępuje oficjalnych map, publikacji nautycznych ani przepisów.",
   "disclaimer_en": "The map is for information only and does not replace official charts, nautical publications or regulations.",
-  "license": "Natural Earth (public domain) + boundaries from IMO convention texts; texts: own summary with sources per feature.",
+  "license": "Natural Earth (public domain) + limits from IMO convention texts (via 33 CFR 151.06, 46 CFR 42.30, MEPC.361(79)); texts: own summary with sources per feature.",
   "title_pl": "ECA – świat (Etap 3)",
   "title_en": "ECA – world (Stage 3)",
-  "todo_pl": "Uzupełnij według data/regzones/catalog.json i README (tylko oficjalne źródła).",
-  "todo_en": "Fill according to data/regzones/catalog.json and README (official sources only).",
-  "source": "see data/regzones/README.md",
+  "todo_pl": "Brak geometrii ECA Ameryki Północnej, ECA Morza Karaibskiego USA i ECA Arktyki Kanadyjskiej. Ich granice to setki punktów z dodatku VII zał. VI MARPOL (MEPC.190(60), MEPC.202(62), MEPC.392(82)); w USA także 40 CFR 1043, dodatki I–II (strona ecfr.gov niedostępna z tego środowiska). Uzupełnij wyłącznie współrzędnymi z tych tekstów.",
+  "todo_en": "No geometry for the North American ECA, the United States Caribbean Sea ECA and the Canadian Arctic ECA. Their limits are hundreds of points in MARPOL Annex VI Appendix VII (MEPC.190(60), MEPC.202(62), MEPC.392(82)); for the US also 40 CFR 1043 Appendices I–II (ecfr.gov not reachable from this environment). Fill only with coordinates from these texts.",
+  "source": "MARPOL Annex VI Appendix VII; 40 CFR part 1043 appendices",
   "status": "EMPTY"
  },
  "features": []

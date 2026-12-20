@@ -13,7 +13,10 @@ charts, nautical publications or regulations.**
 | `garbage_rules.json` | Tabela MARPOL zał. V: kategoria → poza / w obszarze specjalnym → zasada, min. odległość, warunki (PL/EN). |
 | `stage1/*.geojson` | Etap 1 – Bałtyk i Morze Północne (46–68°N, 20°W–31°E). Generowane przez `tools/build_regzones.py`. |
 | `stage1/bwm_north_sea_circ56.geojson` | Pusty – do uzupełnienia (BWM.2/Circ.56). |
-| `stage2/*.geojson`, `stage3/*.geojson` | Puste szablony: Europa i świat. |
+| `stage2/eca.geojson`, `stage2/special_areas.geojson`, `stage2/loadlines.geojson` | Etap 2 – Europa: ECA Morza Śródziemnego; obszary specjalne Morza Śródziemnego i Czarnego (zał. I, V); linie ładunkowe 35°W–45°E, 25–82°N (bez obszaru Etapu 1). `tools/build_regzones_areas.py`. |
+| `stage3/special_areas.geojson` | Etap 3 – świat: Morze Czerwone, Zatoki, Zatoka Adeńska, Antarktyka (zał. I, II, V), obszar Omanu, wody płd. Afryki Płd., Szersze Karaiby. `tools/build_regzones_areas.py`. |
+| `stage3/eca.geojson`, `stage3/loadlines.geojson` | Puste – opis braków w `metadata.todo_*` i w `index.json` (`missing_*`). |
+| `stage2/tiles/*.geojson`, `stage3/tiles/*.geojson` | Warstwy D i E dla całego świata w kaflach 15°×15° (bez obszaru Etapu 1), ładowane od powiększenia 4 (`minzoom`) albo wzdłuż trasy. `tools/build_regzones_tiles.py`. |
 
 Pola cech: `id`, `layer`, `rule`, `style`, `annex` (B), `pollutants` i `in_effect` (A), `seasons` (C), `band` (E),
 `from` (data, od której obszar zacznie obowiązywać – mapa pokaże „od [data]”), `sources`, `calc` (nieprzycięty
@@ -27,8 +30,13 @@ git clone --depth 1 --filter=blob:none --sparse https://github.com/nvkelso/natur
 git -C natural-earth-vector sparse-checkout set --no-cone /geojson/ne_10m_land.geojson \
     /geojson/ne_10m_minor_islands.geojson /geojson/ne_10m_bathymetry_K_200.geojson
 pip install shapely pyproj
-python3 tools/build_regzones.py natural-earth-vector
+python3 tools/build_regzones.py natural-earth-vector          # Etap 1 (~1,5 min)
+python3 tools/build_regzones_areas.py natural-earth-vector    # Etapy 2–3: obszary z granic w przepisach (~10 s)
+python3 tools/build_regzones_tiles.py natural-earth-vector    # Etapy 2–3: kafle D i E, przepisuje wpisy w index.json (~3 min, 4 rdzenie)
 ```
+
+Etapy 2–3 używają tych samych plików Natural Earth. Koniec granicy Szerszych Karaibów (4,039°N 51,683°W) odczytano
+raz z `ne_10m_admin_0_countries.geojson` i wpisano do skryptu.
 
 ## Metoda i dokładność
 
@@ -40,6 +48,12 @@ python3 tools/build_regzones.py natural-earth-vector
   (EPSG:3035), błąd odwzorowania <1–2%. Przepisy liczą „najbliższy ląd” od linii podstawowych, mapa – od linii
   brzegowej, więc prawna odległość bywa mniejsza. Łącznie błąd rzędu 1–3 km (strefy 3/12 Mm) i kilku Mm (50/200 Mm).
 - Głębokość 200 m: izobata Natural Earth (`ne_10m_bathymetry_K_200`), generalizowana.
+- Etapy 2–3, obszary: linia z przepisu (odcinek między punktami, równoleżnik, południk; loksodromy rysowane w
+  odwzorowaniu Merkatora) przecina wodę Natural Earth i jest przedłużona do lądu na obu końcach; obszar = część wody
+  z punktem kontrolnym w środku. Wieloboki podane listą punktów (Oman, płd. Afryka) = wielobok minus ląd. Geometria
+  wyświetlana uproszczona o ok. 1 km; `calc` = obszar poszerzony o ok. 5 km i odcięty na liniach prawnych (porty).
+- Etapy 2–3, kafle D i E: bufor wokół lądu w odwzorowaniu azymutalnym równoodległościowym ze środkiem w każdym kaflu
+  15° (błąd skali <0,5%); ląd uproszczony o ok. 1 km (3 i 12 Mm) lub 5 km (50–200 Mm). Dokładność rzędu 2–5 km.
 
 ## Źródła / Sources
 
@@ -50,26 +64,38 @@ python3 tools/build_regzones.py natural-earth-vector
 | A, B | MEPC.1/Circ.778/Rev.5 – daty wszystkich ECA i obszarów specjalnych | https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf | dokument IMO (cytowane fakty) | świat (bez geometrii) | jest |
 | A | IMO – prawidło 14 (0,10% S) | https://www.imo.org/en/ourwork/environment/pages/sulphur-oxides-(sox)-%E2%80%93-regulation-14.aspx | j.w. | – | jest |
 | A | ECA Płn.-Wsch. Atlantyku (MEPC.407(84)) – daty | https://www.dnv.com/news/2026/north-east-atlantic-joins-the-expanding-network-of-ecas/ | artykuł DNV | Etap 2 | daty: jest (do potwierdzenia w rezolucji); geometria: brakuje |
-| A | ECA: Morze Śródziemne, Norweskie, Ameryka Płn., Karaiby USA, Arktyka kanadyjska – współrzędne z aneksów rezolucji MEPC | – | – | Etap 2–3 | brakuje |
-| B | Pozostałe obszary specjalne (Śródziemne, Czarne, Czerwone, Zatoki, Zat. Adeńska, Antarktyka, Oman, płd. Afryka, Karaiby) | – | – | Etap 2–3 | brakuje |
+| A | ECA Morza Śródziemnego – MARPOL zał. VI dodatek VII ust. 4, rezolucja MEPC.361(79) | https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/annex/resolution%20MEPC%20361(79).pdf (kopia: https://www.bundeskanzleramt.gv.at/dam/jcr:0b836a09-0902-4a15-b6e4-c9d2d3126a15/61_10_beilage_en_3_6.pdf) | dokument IMO | Etap 2 | jest |
+| A | ECA: Morze Norweskie, Płn.-Wsch. Atlantyk, Ameryka Płn., Karaiby USA, Arktyka kanadyjska – współrzędne z dodatku VII zał. VI (MEPC.392(82), MEPC.407(84), MEPC.190(60), MEPC.202(62)); USA: 40 CFR 1043 dodatki I–II | – | – | Etap 2–3 | brakuje (brak dostępu do tekstu ze współrzędnymi) |
+| B | Obszary specjalne: Morze Śródziemne, Czarne, Czerwone, Zatoki, Zatoka Adeńska, Antarktyka, obszar Omanu, wody płd. Afryki Płd., Szersze Karaiby – tekst za 33 CFR 151.06 | https://www.law.cornell.edu/cfr/text/33/151.06 | tekst urzędowy USA | Etap 2–3 | jest |
+| B | Koniec granicy Szerszych Karaibów („wschodnia granica Gujany Francuskiej”) – granica państw Natural Earth admin-0 | https://github.com/nvkelso/natural-earth-vector | domena publiczna | Etap 3 | jest (do weryfikacji) |
 | C | ICLL 1966 zał. II – tekst za 46 CFR 42.30-5 / 42.30-30 / 42.30-35 | https://www.law.cornell.edu/cfr/text/46/42.30-5 | tekst urzędowy USA | Etap 1 | jest |
-| C | Pozostałe strefy (tropikalne, letnie, sezonowe) – 46 CFR 42.30 | https://www.law.cornell.edu/cfr/46/part-42/subpart-42.30 | tekst urzędowy USA | świat | brakuje (do zbudowania) |
+| C | Strefy Europy: strefy I/II, WNA, letnia, tropikalna, Morze Śródziemne i Czarne – 46 CFR 42.30-5, -15, -25, -30, -35 | https://www.law.cornell.edu/cfr/46/part-42/subpart-42.30 | tekst urzędowy USA | Etap 2 | jest |
+| C | Przylądek Toriñana (Cabo Touriñán) 43°02′N 9°18′W | https://en.wikipedia.org/wiki/List_of_extreme_points_of_Spain | CC BY-SA | Etap 2 | jest (do weryfikacji na mapie) |
+| C | Przylądek Sicié 43,0461°N 5,8589°E | https://sea-seek.com/en/Cap-Sicie | cytowane fakty | Etap 2 | jest (do weryfikacji na mapie) |
+| C | Strefy poza Europą – granice opisane nazwami miejsc bez współrzędnych (lista w `stage3/loadlines.geojson`) | https://www.law.cornell.edu/cfr/46/part-42/subpart-42.30 | tekst urzędowy USA | Etap 3 | brakuje |
 | D | Konwencja BWM, prawidło B-4.1 | https://www.imo.org/en/ourwork/environment/pages/bwmconventionandguidelines.aspx | cytowane fakty | – | jest |
 | D | D-2 od 8.09.2024, koniec wymiany – Duński Urząd Morski | https://www.dma.dk/guides/guidance-on-exchange-and-treatment-of-ballast-water | cytowane fakty | – | jest |
 | D | HELCOM Guide to Alien Species and BWM (2014), s. 22–25 | https://helcom.fi/wp-content/uploads/2019/08/HELCOM-Guide-to-Alien-Species-and-Ballast-Water-Management-in-the-Baltic-Sea.pdf | cytowane fakty | Bałtyk | jest |
 | D | BWM.2/Circ.56 – obszary wymiany na Morzu Północnym | https://www.hbh.bremen.de/sixcms/media.php/13/North-Sea-Ballast-Water-Exchange-Areas.pdf | dokument IMO | M. Północne | brakuje |
 | E | IMO – Simplified overview of the discharge provisions of the revised MARPOL Annex V | https://wwwcdn.imo.org/localresources/en/OurWork/Environment/Documents/Simplified%20overview%20of%20the%20discharge%20provisions%20of%20the%20revised%20MARPOL%20Annex%20V.pdf | dokument IMO | świat | jest |
 | E | ILT (NL) – Summary of restrictions to discharge of garbage | https://english.ilent.nl/topics/developments-legislation-seagoing-vessels/annex-v-marpol | dokument administracji | świat | jest |
+| D, E | Kafle odległości od lądu – wyliczone z Natural Earth | https://github.com/nvkelso/natural-earth-vector | domena publiczna | świat | jest |
 
-## Etapy 2–3 – co uzupełnić
+## Etapy 2–3 – co zrobiono i czego brakuje
 
-- A/B: geometria każdego obszaru z `catalog.json` z `geometry: MISSING` – współrzędne wyłącznie z aneksów rezolucji MEPC
-  lub tekstu MARPOL. Pliki: `stage2/eca.geojson`, `stage2/special_areas.geojson`, `stage3/…`.
-- C: strefy z 46 CFR 42.30 / ICLL zał. II (tropikalne, letnie, sezonowe) – granice opisane współrzędnymi w tekście.
-- D, E: obszary odległości można wyliczyć tym samym skryptem dla większego zasięgu (Natural Earth jest globalny);
-  dla dużych obszarów rozważyć kafelkowanie (np. 30°×30°) w `index.json`.
-- Wydajność: przy danych globalnych dzielić pliki na regiony/kafelki w `index.json`, upraszczać geometrię do
-  wyświetlania zależnie od skali i ewentualnie ładować warstwy dopiero od zadanego powiększenia.
+Zrobione: ECA Morza Śródziemnego; wszystkie obszary specjalne z MEPC.1/Circ.778/Rev.5; linie ładunkowe Europy;
+warstwy D i E dla całego świata (kafle).
+
+Brakuje (pliki puste lub opis w `metadata.missing_*`):
+- A: ECA Morza Norweskiego, Płn.-Wsch. Atlantyku, Ameryki Płn., Karaibów USA, Arktyki kanadyjskiej – setki punktów
+  z dodatku VII zał. VI; nie było dostępu do tekstu (imo.org i ecfr.gov zablokowane w środowisku budowania).
+- C: strefy poza Europą – zał. II ICLL opisuje je m.in. nazwami miejsc bez współrzędnych (Cape Tres Puntas, Valparaíso,
+  Santos, Cape Grim, Port Darwin, Hong Kong, Wakkanai i inne – lista w `stage3/loadlines.geojson`). Potrzebne pozycje
+  z oficjalnych publikacji (Sailing Directions, mapy morskie).
+- D: BWM.2/Circ.56 (historyczne obszary wymiany na Morzu Północnym) – plik ze współrzędnymi niedostępny.
+- Do weryfikacji: Ras si Ane (33 CFR podaje 12°8,5′N i 12°28,5′N – użyto 12°28,5′N), punkt Kanału Sueskiego
+  „32°32′62″E” (literówka w źródle – użyto 32°33′02″E), Morze Azowskie w obszarze Morza Czarnego, granice Morza
+  Śródziemnego dla linii ładunkowych (przyjęto granice obszaru specjalnego), data zał. II w Antarktyce.
 
 ## Terminy do weryfikacji tłumaczenia (PL)
 
@@ -93,3 +119,9 @@ python3 tools/build_regzones.py natural-earth-vector
 | harmful to the marine environment (HME) | szkodliwe dla środowiska morskiego (HME) | do weryfikacji |
 | exhaust gas cleaning system | płuczka spalin | do weryfikacji |
 | adequate reception facilities | odpowiednie urządzenia odbiorcze | do weryfikacji |
+| Tropical (T) load line / Tropical zone | linia tropikalna (T) / strefa tropikalna | do weryfikacji |
+| Wider Caribbean region | region Szerszych Karaibów | do weryfikacji |
+| Gulfs area | obszar Zatok | do weryfikacji |
+| Southern South African waters | wody południowej Afryki Południowej | do weryfikacji |
+| Oman area of the Arabian Sea | obszar Omanu na Morzu Arabskim | do weryfikacji |
+| noxious liquid substances (NLS) | substancje ciekłe szkodliwe (NLS) | do weryfikacji |

@@ -95,14 +95,17 @@ must_be_land([(-4.4, dm(48, 27)), (9.5, 62.0)], 'NWEW')
 
 # --- Load Lines (ICLL 1966 Annex II, text: 46 CFR 42.30-5, 42.30-30, 42.30-35) ---------------
 # Zone I: 50°W from Greenland to 45°N, 45°N to 15°W, 15°W to 60°N, 60°N to the Greenwich
-# meridian, then that meridian northwards. Within BBOX: west of 0°, north of 60°N, east of 15°W.
-ZONE1 = [(-15.0, 60.0), (0.0, 60.0), (0.0, BBOX[3]), (-15.0, BBOX[3])]
+# meridian, then that meridian northwards. Within BBOX: west of 15°W, and west of 0° north of 60°N.
+ZONE1 = [(BBOX[0], BBOX[1]), (-15.0, BBOX[1]), (-15.0, 60.0), (0.0, 60.0), (0.0, BBOX[3]), (BBOX[0], BBOX[3])]   # west of 15°W from 45°N, west of 0° from 60°N
 # Zone II: north/east of 68°30'W … 36°N … 25°W … Cape Torinana, excluding Zone I and the
 # Baltic Sea bounded by the parallel of the Skaw. Within BBOX (all north of that line):
-# everything except Zone I and the Baltic (Zone I's 15°W–20°W strip south of 60°N is Zone II).
+# everything except Zone I and the Baltic (inside BBOX, Zone II has no part west of 15°W, so the WNA strip of Zone II lies in Stage 2).
 bb = box(*BBOX)
 p_baltic, p_ns, p_nwew, p_z1 = (Polygon(r) for r in (BALTIC, NORTH_SEA, NWEW, ZONE1))
-p_z2 = bb.difference(p_z1).difference(p_baltic)
+p_z2 = bb.difference(p_z1).difference(p_baltic).difference(box(27.0, 44.0, 42.0, 48.0))   # the Black Sea (enclosed sea) is mapped in Stage 2
+# 46 CFR 42.30-35(a)(1): the WNA load line also applies in Zone II between 15°W and 50°W.
+p_z2e = p_z2.difference(box(-50, 0, -15, 90))
+assert p_z2.intersection(box(-50, 0, -15, 90)).area < 1e-9
 for n, p in (('baltic', p_baltic), ('ns', p_ns), ('nwew', p_nwew)):
     assert p.is_valid, n
 
@@ -254,7 +257,7 @@ write(S1 + 'loadlines.geojson', [
                     'le100': [{'from': '11-01', 'to': '03-31', 'line': 'W'}, {'from': '04-01', 'to': '10-31', 'line': 'S'}]},
         **bi('effective', 'Okresy sezonowe (≤100 m): zima 1.11–31.03, lato 1.04–31.10.', 'Seasonal periods (≤100 m): winter 1 Nov–31 Mar, summer 1 Apr–31 Oct.'),
         'sources': LL_SRC, **LL_NOTE, **GEOM_NOTE}, p_baltic),
-    feat(clean(p_z2), {'id': 'll-zone2', 'layer': 'loadline', 'style': 'fill', 'rule': 'll',
+    feat(clean(p_z2e), {'id': 'll-zone2', 'layer': 'loadline', 'style': 'fill', 'rule': 'll',
         **bi('name', 'Północnoatlantycka zimowa strefa sezonowa II', 'North Atlantic Winter Seasonal Zone II'),
         **bi('type', 'Zimowa strefa sezonowa (m.in. Morze Północne, Skagerrak, La Manche)', 'Winter seasonal zone (incl. North Sea, Skagerrak, English Channel)'),
         **bi('legal_basis', 'ICLL 1966, zał. II, strefa II (46 CFR 42.30-5(a)(2)): 68°30′W … 36°N … 25°W … przylądek Toriñana; bez strefy I i Bałtyku.',
@@ -262,7 +265,7 @@ write(S1 + 'loadlines.geojson', [
         **bi('requirements', ['Linia zimowa 1.11–31.03, letnia 1.04–31.10.'], ['Winter load line 1 Nov–31 Mar, summer 1 Apr–31 Oct.']),
         'seasons': {'all': [{'from': '11-01', 'to': '03-31', 'line': 'W'}, {'from': '04-01', 'to': '10-31', 'line': 'S'}]},
         **bi('effective', 'Zima 1.11–31.03; lato 1.04–31.10.', 'Winter 1 Nov–31 Mar; summer 1 Apr–31 Oct.'),
-        'sources': LL_SRC, **LL_NOTE, **GEOM_NOTE}, p_z2),
+        'sources': LL_SRC, **LL_NOTE, **GEOM_NOTE}, p_z2e),
     feat(clean(p_z1), {'id': 'll-zone1', 'layer': 'loadline', 'style': 'fill', 'rule': 'll',
         **bi('name', 'Północnoatlantycka zimowa strefa sezonowa I', 'North Atlantic Winter Seasonal Zone I'),
         **bi('type', 'Zimowa strefa sezonowa; statki ≤100 m – obszar linii WNA', 'Winter seasonal zone; ships ≤100 m – Winter North Atlantic area'),
@@ -332,9 +335,4 @@ template('stage1/bwm_north_sea_circ56.geojson', 'BWM.2/Circ.56 – obszary wymia
          'Uzupełnij wyłącznie współrzędnymi z aneksu 3 BWM.2/Circ.56 (obszary historyczne – wymiana niedozwolona od 8.09.2024).',
          'Fill only with coordinates from BWM.2/Circ.56 Annex 3 (historic areas – exchange not permitted since 8 Sep 2024).',
          'IMO BWM.2/Circ.56 (13 Jul 2015), Annex 3', 1, 'baltic-north-sea')
-for stage, region, rpl, ren in [(2, 'europe', 'Europa', 'Europe'), (3, 'world', 'świat', 'world')]:
-    for layer, lpl, len_ in [('eca', 'ECA', 'ECA'), ('special_areas', 'obszary specjalne', 'special areas'), ('loadlines', 'linie ładunkowe', 'load lines'),
-                             ('bwm', 'wymiana balastu', 'ballast exchange'), ('garbage', 'strefy odległości zał. V', 'Annex V distance bands')]:
-        template(f'stage{stage}/{layer}.geojson', f'{lpl} – {rpl} (Etap {stage})', f'{len_} – {ren} (Stage {stage})',
-                 'Uzupełnij według data/regzones/catalog.json i README (tylko oficjalne źródła).', 'Fill according to data/regzones/catalog.json and README (official sources only).',
-                 'see data/regzones/README.md', stage, region)
+# Stage 2 and 3 files are written by tools/build_regzones_areas.py and tools/build_regzones_tiles.py.

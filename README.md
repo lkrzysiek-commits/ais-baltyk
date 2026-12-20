@@ -18,7 +18,7 @@ The portal is plain HTML/CSS with no third-party requests until the map or exter
 
 ## Regulatory zones and route planner (PL/EN)
 - The "Zones & route" / "Strefy i trasa" button on /map opens five regulatory layers (A: ECA, B: MARPOL special areas with an annex filter, C: load line zones, D: ballast water exchange, E: garbage discharge by distance from land) and a route planner (click points, distance in NM, time at a given speed, zones per leg, load line by date, ballast status, garbage categories allowed, warnings). `/map?rz=1` opens it directly. Informational only.
-- Stage 1 covers the Baltic and North Sea; data/regzones/index.json lists regions per layer, so Stage 2 (Europe) and 3 (world) only add files. Sources, method, gaps and terms to verify: data/regzones/README.md.
+- Stage 1: Baltic and North Sea. Stage 2: Europe (Mediterranean ECA, Mediterranean and Black Sea special areas, European load line zones). Stage 3: world special areas, plus ballast and garbage distance bands for the whole world in 15° tiles (loaded from zoom 4 or along a route). data/regzones/index.json lists the files per layer. Generators: tools/build_regzones.py, tools/build_regzones_areas.py, tools/build_regzones_tiles.py. Sources, method, gaps and terms to verify: data/regzones/README.md.
 - Code: regzones.js, regzones.css, i18n.js; texts in i18n/pl.json and i18n/en.json. The map has a PL/EN switch (saved in localStorage `aisb-lang`, default from the browser). map.html only exposes `window.AISB={map,ships}`; texts set by the AIS code itself stay in English.
 
 ## Deployment and testing

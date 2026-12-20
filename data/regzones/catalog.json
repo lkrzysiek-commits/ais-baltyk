@@ -75,7 +75,7 @@
    "in_effect": "2025-05-01",
    "status": "in_effect",
    "stage": 2,
-   "geometry": "MISSING",
+   "geometry": "stage2/eca.geojson#eca-mediterranean",
    "resolution": "MEPC.361(79)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -234,7 +234,7 @@
    "in_effect": "1983-10-02",
    "status": "in_effect",
    "stage": 2,
-   "geometry": "MISSING",
+   "geometry": "stage2/special_areas.geojson#sa-med-1",
    "resolution": null,
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -258,7 +258,7 @@
    "in_effect": null,
    "status": "not_in_effect",
    "stage": 2,
-   "geometry": "MISSING",
+   "geometry": "stage2/special_areas.geojson#sa-black-1",
    "resolution": null,
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
    "note_pl": "Wymogi jeszcze nie obowiązują: nie wszystkie państwa zgłosiły odpowiednie urządzenia odbiorcze",
@@ -272,7 +272,7 @@
    "in_effect": "2025-01-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-red-1",
    "resolution": "MEPC.381(80)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -284,7 +284,7 @@
    "in_effect": "2008-08-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-gulfs-1",
    "resolution": "MEPC.168(56)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -296,7 +296,7 @@
    "in_effect": "2025-01-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-aden-1",
    "resolution": "MEPC.381(80)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -308,7 +308,7 @@
    "in_effect": "1992-03-17",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-antarctic-1",
    "resolution": "MEPC.42(30)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -332,7 +332,7 @@
    "in_effect": null,
    "status": "not_in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-oman-1",
    "resolution": "MEPC.117(52)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
    "note_pl": "Wymogi jeszcze nie obowiązują: nie wszystkie państwa zgłosiły odpowiednie urządzenia odbiorcze",
@@ -346,7 +346,7 @@
    "in_effect": "2008-08-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-safr-1",
    "resolution": "MEPC.154(55)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -358,7 +358,7 @@
    "in_effect": null,
    "status": "unverified",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-antarctic-2",
    "resolution": null,
    "source": null,
    "note_pl": "Brak w MEPC.1/Circ.778/Rev.5 w użytej wersji – data do weryfikacji w zał. II, prawidło 13",
@@ -386,7 +386,7 @@
    "in_effect": "2009-05-01",
    "status": "in_effect",
    "stage": 2,
-   "geometry": "MISSING",
+   "geometry": "stage2/special_areas.geojson#sa-med-5",
    "resolution": "MEPC.172(57)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -410,7 +410,7 @@
    "in_effect": null,
    "status": "not_in_effect",
    "stage": 2,
-   "geometry": "MISSING",
+   "geometry": "stage2/special_areas.geojson#sa-black-5",
    "resolution": null,
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf",
    "note_pl": "Wymogi jeszcze nie obowiązują: nie wszystkie państwa zgłosiły odpowiednie urządzenia odbiorcze",
@@ -424,7 +424,7 @@
    "in_effect": "2025-01-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-red-5",
    "resolution": "MEPC.382(80)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -436,7 +436,7 @@
    "in_effect": "2008-08-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-gulfs-5",
    "resolution": "MEPC.168(56)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -460,7 +460,7 @@
    "in_effect": "1992-03-17",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-antarctic-5",
    "resolution": "MEPC.42(30)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   },
@@ -472,7 +472,7 @@
    "in_effect": "2011-05-01",
    "status": "in_effect",
    "stage": 3,
-   "geometry": "MISSING",
+   "geometry": "stage3/special_areas.geojson#sa-caribbean-5",
    "resolution": "MEPC.191(60)",
    "source": "https://www.register-iri.com/wp-content/uploads/MEPC.1-Circ.778-Rev.5.pdf"
   }
@@ -490,23 +490,63 @@
    "id": "ll-zone1",
    "name_pl": "Północnoatlantycka zimowa strefa sezonowa I",
    "name_en": "North Atlantic Winter Seasonal Zone I",
-   "stage": 1,
-   "geometry": "stage1/loadlines.geojson#ll-zone1",
+   "stage": "1-2",
+   "geometry": "stage1/loadlines.geojson#ll-zone1; stage2/loadlines.geojson#ll-zone1",
    "source": "https://www.law.cornell.edu/cfr/text/46/42.30-5"
   },
   {
    "id": "ll-zone2",
    "name_pl": "Północnoatlantycka zimowa strefa sezonowa II",
    "name_en": "North Atlantic Winter Seasonal Zone II",
-   "stage": 1,
-   "geometry": "stage1/loadlines.geojson#ll-zone2",
+   "stage": "1-2",
+   "geometry": "stage1/loadlines.geojson#ll-zone2; stage2/loadlines.geojson#ll-zone2",
    "source": "https://www.law.cornell.edu/cfr/text/46/42.30-5"
   },
   {
-   "id": "ll-other",
-   "name_pl": "Pozostałe strefy (tropikalne, letnie, sezonowe: Morze Śródziemne, Czarne, Pacyfik, Ocean Indyjski…)",
-   "name_en": "Other zones (tropical, summer, seasonal: Mediterranean, Black Sea, Pacific, Indian Ocean…)",
-   "stage": "2-3",
+   "id": "ll-zone2-wna",
+   "name_pl": "Strefa II między 15°W a 50°W (linia WNA)",
+   "name_en": "Zone II between 15°W and 50°W (WNA line)",
+   "stage": "1-2",
+   "geometry": "stage1/loadlines.geojson#ll-zone2-wna; stage2/loadlines.geojson#ll-zone2-wna",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-35"
+  },
+  {
+   "id": "ll-summer-atl",
+   "name_pl": "Strefa letnia (Atlantyk – Europa i Afryka Płn.)",
+   "name_en": "Summer zone (Atlantic – Europe and North Africa)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-summer-atl",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-25"
+  },
+  {
+   "id": "ll-tropical",
+   "name_pl": "Strefa tropikalna (Kanary, Sahara Zach.; Morze Czerwone)",
+   "name_en": "Tropical zone (Canaries, Western Sahara; Red Sea)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-tropical",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-15"
+  },
+  {
+   "id": "ll-med",
+   "name_pl": "Morze Śródziemne (strefa letnia; obszar zimowy ≤100 m)",
+   "name_en": "Mediterranean (summer zone; winter area ≤100 m)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-med; #ll-med-winter",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-30"
+  },
+  {
+   "id": "ll-black",
+   "name_pl": "Morze Czarne (strefa letnia; obszar zimowy ≤100 m na N od 44°N)",
+   "name_en": "Black Sea (summer zone; winter area ≤100 m north of 44°N)",
+   "stage": 2,
+   "geometry": "stage2/loadlines.geojson#ll-black; #ll-black-winter",
+   "source": "https://www.law.cornell.edu/cfr/text/46/42.30-30"
+  },
+  {
+   "id": "ll-world",
+   "name_pl": "Strefy poza Europą (tropikalna, letnia, sezonowe, Morze Japońskie)",
+   "name_en": "Zones outside Europe (tropical, summer, seasonal, Sea of Japan)",
+   "stage": 3,
    "geometry": "MISSING",
    "source": "https://www.law.cornell.edu/cfr/46/part-42/subpart-42.30"
   }
