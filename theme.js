@@ -20,14 +20,14 @@
 })();
 
 // Cloudflare Web Analytics. Paste the token from Cloudflare > Web Analytics > Manage site (JS snippet).
-// The token is public (it is visible in every page's source). Empty = analytics off.
+// The token is public (it is visible in every page's source). Empty = analytics off. Same as Cloudflare's snippet (type=module).
 // Not loaded on localhost, so local tests are not counted.
 (function(){
-  var TOKEN='';
+  var TOKEN='90890476842b4061b180e8e88f0b5afb';
   var h=location.hostname;
   if(!TOKEN||h==='localhost'||h==='127.0.0.1'||location.protocol==='file:')return;
   var s=document.createElement('script');
-  s.defer=true;
+  s.type='module';
   s.src='https://static.cloudflareinsights.com/beacon.min.js';
   s.setAttribute('data-cf-beacon',JSON.stringify({token:TOKEN}));
   document.head.appendChild(s);
