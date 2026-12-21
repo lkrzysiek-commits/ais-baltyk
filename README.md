@@ -16,6 +16,10 @@ The portal is plain HTML/CSS with no third-party requests until the map or exter
 - To move to a custom domain, change `BASE` in tools/build_pages.py, run the script, and update robots.txt and the canonical/og tags in map.html.
 - og.png is the image shown when a link is shared (1200×630).
 
+## Visitor statistics
+- Cloudflare Web Analytics (free, no cookies, no personal data). The beacon is loaded by theme.js, so it runs on every portal page and on /map (not on vf.html or offline.html). Set `TOKEN` in theme.js to the token from Cloudflare > Web Analytics > Manage site; empty means off. It is not loaded on localhost.
+- Statistics: Cloudflare dashboard > Web Analytics > the site. If the hostname changes (custom domain), edit it in Manage site.
+
 ## Deployment and testing
 - Branch: ais-v2. Keep main unchanged.
 - Cloudflare Workers static assets, using the existing wrangler.jsonc. No Vercel or new paid services.
