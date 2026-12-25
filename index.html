@@ -1,2 +1,53 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Baltic AIS 2.0</title><meta http-equiv="refresh" content="0;url=https://ais-baltyk.l-krzysiek.workers.dev/"><link rel="canonical" href="https://ais-baltyk.l-krzysiek.workers.dev/"></head><body><p>Baltic AIS has moved. <a href="https://ais-baltyk.l-krzysiek.workers.dev/">Open Baltic AIS 2.0</a>.</p><script>location.replace('https://ais-baltyk.l-krzysiek.workers.dev/'+location.search+location.hash);</script></body></html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baltic AIS 2.0</title>
+<style>
+body {
+  margin: 0;
+  padding: 24px;
+  background: #0b273c;
+  color: white;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+main {
+  max-width: 480px;
+  margin: 60px auto;
+}
+a {
+  display: block;
+  padding: 18px;
+  margin: 15px 0;
+  border-radius: 12px;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.primary { background: #176b99; }
+.backup { border: 1px solid #5eead4; }
+</style>
+</head>
+<body>
+<main>
+  <h1>⚓ Baltic AIS 2.0</h1>
+
+  <a id="main-map" class="primary"
+     href="https://ais-baltyk.l-krzysiek.workers.dev/">
+    Main AIS Map
+  </a>
+
+  <a class="backup" href="./vf.html">
+    Backup AIS Map
+  </a>
+</main>
+<script>
+document.getElementById('main-map').href =
+  'https://ais-baltyk.l-krzysiek.workers.dev/' +
+  location.search + location.hash;
+</script>
+</body>
+</html>
