@@ -124,3 +124,46 @@ test('a 9-digit MMSI the free feeds miss opens the VesselFinder map on that ship
   await expect(page.locator('#vf')).toHaveAttribute('src', 'vf.html?mmsi=224000123');
   expect(errors).toEqual([]);
 });
+
+test('ferries filter: /map?only=pass and tapping the chip show only ferries', async ({ page }) => {
+  await page.addInitScript(() => {
+    // One ferry (passenger type 60) and one cargo ship (type 70) from the Open Waters stream.
+    window.EventSource = class {
+      constructor() {
+        setTimeout(() => {
+          this.onopen && this.onopen();
+          const t = Math.floor(Date.now() / 1000);
+          for (const f of [
+            { type: 'event', mmsi: 261000001, msg_type: 1, lat: 59.8, lon: 22.5, time: t, message: { Sog: 18, Type: 60 } },
+            { type: 'event', mmsi: 261000002, msg_type: 1, lat: 59.9, lon: 22.6, time: t, message: { Sog: 11, Type: 70 } },
+          ]) this.onmessage && this.onmessage({ data: JSON.stringify(f) });
+        }, 0);
+      }
+      addEventListener() {} close() {}
+    };
+  });
+  const { errors } = await openMap(page, { eco: false });
+  // The map script is block-scoped, so count what the "Fleet in view" list shows (both ships are in the default view).
+  const title = page.locator('#fleetTitle');
+  const shown = async n => expect(title).toHaveText('Fleet in view · ' + n, { timeout: 10_000 });
+  const ferryChip = page.locator('#chips .chip', { hasText: 'Ferries' });
+  const allChip = page.locator('#chips .chip', { hasText: 'All ships' });
+
+  await shown(2);
+  // Tapping "Ferries" while everything shows keeps only ferries; tapping it again shows all ships.
+  await ferryChip.click();
+  await shown(1);
+  await expect(page.locator('#chips .chip[aria-pressed=true]')).toHaveCount(1);
+  await ferryChip.click();
+  await shown(2);
+  await expect(allChip).toHaveAttribute('aria-pressed', 'true');
+
+  // The ferry pages link to /map?only=pass: ferries only, without overwriting the saved choice.
+  await page.goto(ORIGIN + '/map.html?only=pass');
+  await shown(1);
+  await expect(allChip).toHaveAttribute('aria-pressed', 'false');
+  expect(await page.evaluate(() => JSON.parse(localStorage.getItem('aisb-cats')).cargo)).toBe(true);
+  await allChip.click();
+  await shown(2);
+  expect(errors).toEqual([]);
+});
